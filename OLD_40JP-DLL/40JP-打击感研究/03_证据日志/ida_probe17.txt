@@ -1,0 +1,193 @@
+### 004D4D40 entry=55 8b ec 83 ec 08 56 8b f1 8b 06 ff 90 34 01 00 00 84 c0 0f size=589
+### 004D49E0 entry=55 8b ec 56 8b f1 8b 0d 20 85 8f 00 8b 01 57 ff 50 78 8b 16 size=58
+
+### sub_495A70 本体
+char __thiscall sub_495A70(_BYTE *this, int a2, int ArgList, int a4)
+{
+  char result; // al
+  int v5; // eax
+  int v6; // edi
+  int v7; // eax
+  int v8; // edi
+  int v9; // eax
+
+  result = *(this + 1004);
+  if ( result != 0 )
+  {
+    v5 = *(_DWORD *)(dword_8F7A24 + 12);
+    if ( v5 == 4 )
+    {
+      if ( sub_48F5E0(a4) == -1 )
+      {
+        return off_77F3FC(aPvp_2, ArgList);
+      }
+      else
+      {
+        (*(void (__thiscall **)(int, int, _DWORD))(*(_DWORD *)dword_8F8520 + 8))(dword_8F8520, 35, 0);
+        (*(void (__thiscall **)(int, int))(*(_DWORD *)dword_8F8520 + 36))(dword_8F8520, a4);
+        (*(void (__thiscall **)(int, int))(*(_DWORD *)dword_8F8520 + 32))(dword_8F8520, ArgList);
+        (*(void (__thiscall **)(int, int))(*(_DWORD *)dword_8F8520 + 40))(dword_8F8520, a2);
+        v6 = *(_DWORD *)dword_8F8520;
+        v7 = sub_48F5E0(a4);
+        return (*(int (__thiscall **)(int, int, int))(v6 + 60))(dword_8F8520, 1, v7);
+      }
+    }
+    else if ( v5 == 6 )
+    {
+      if ( sub_48FCE0(a4) == -1 )
+      {
+        return off_77F3FC(aWarroom, ArgList);
+      }
+      else
+      {
+        (*(void (__thiscall **)(int, int, _DWORD))(*(_DWORD *)dword_8F8520 + 8))(dword_8F8520, 35, 0);
+        (*(void (__thiscall **)(int, int))(*(_DWORD *)dword_8F8520 + 36))(dword_8F8520, a4);
+        (*(void (__thiscall **)(int, int))(*(_DWORD *)dword_8F8520 + 32))(dword_8F8520, ArgList);
+        (*(void (__thiscall **)(int, int))(*(_DWORD *)dword_8F8520 + 40))(dword_8F8520, a2);
+        v8 = *(_DWORD *)dword_8F8520;
+        v9 = sub_48FCE0(a4);
+        return (*(int (__thiscall **)(int, int, int))(v8 + 60))(dword_8F8520, 1, v9);
+      }
+    }
+    else
+    {
+      (*(void (__thiscall **)(int, int, int))(*(_DWORD *)dword_8F8520 + 8))(dword_8F8520, 35, 2);
+      (*(void (__thiscall **)(int, int))(*(_DWORD *)dword_8F8520 + 36))(dword_8F8520, a4);
+      (*(void (__thiscall **)(int, int))(*(_DWORD *)dword_8F8520 + 32))(dword_8F8520, ArgList);
+      (*(void (__thiscall **)(int, int))(*(_DWORD *)dword_8F8520 + 40))(dword_8F8520, a2);
+      return (*(int (__thiscall **)(int, int, int))(*(_DWORD *)dword_8F8520 + 60))(dword_8F8520, 1, -1);
+    }
+  }
+  return result;
+}
+
+
+### sub_495A70 代码调用点=6 函数=5: 004271B0 004B9720 004D4D40 004E5CE0 004E6770
+
+### sub_496010（广播 6/7 = 评分点来源）
+int __thiscall sub_496010(int this, int a2, int a3, int a4)
+{
+  int v4; // eax
+  int result; // eax
+  int v7; // eax
+  int v8; // eax
+  int v9; // eax
+  int v10; // eax
+  unsigned __int64 v11; // rax
+  int v12; // eax
+  int v13; // eax
+  float v14; // [esp-8h] [ebp-18h]
+  int v15; // [esp-8h] [ebp-18h]
+  int v16; // [esp-8h] [ebp-18h]
+  float v17; // [esp+8h] [ebp-8h]
+  float v18; // [esp+8h] [ebp-8h]
+  float v19; // [esp+Ch] [ebp-4h]
+  float v20; // [esp+Ch] [ebp-4h]
+  int v21; // [esp+18h] [ebp+8h]
+  float v22; // [esp+20h] [ebp+10h]
+  float v23; // [esp+20h] [ebp+10h]
+  float v24; // [esp+20h] [ebp+10h]
+  float v25; // [esp+20h] [ebp+10h]
+
+  v4 = *(_DWORD *)(dword_8F7A24 + 12);
+  if ( v4 == 4 )
+  {
+    result = dword_99FEC0;
+    if ( dword_99FEC0 == 0 )
+      return result;
+    v7 = sub_48F5E0(a2);
+  }
+  else if ( v4 == 6 )
+  {
+    result = dword_99FF08;
+    if ( dword_99FF08 == 0 )
+      return result;
+    v7 = sub_48FCE0(a2);
+  }
+  else
+  {
+    result = sub_429830(a2);
+    if ( result == 0 )
+      return result;
+    result = sub_429830(a2);
+    if ( *(_DWORD *)(result + 196) == 0 )
+      return result;
+    v8 = sub_429830(a2);
+    v7 = (*(int (__thiscall **)(_DWORD))(**(_DWORD **)(v8 + 196) + 1216))(*(_DWORD *)(v8 + 196));
+  }
+  v21 = v7;
+  *(float *)(this + 4 * (a3 + 24 * v7) + 48) = (double)a4 + *(float *)(this + 4 * (a3 + 24 * v7) + 48);
+  sub_495DC0(this);
+  v22 = *(float *)(this + 776) + *(float *)(this + 772) + *(float *)(this + 768);
+  sub_41A590(LODWORD(v22));
+  v23 = *(float *)(this + 788) + *(float *)(this + 784) + *(float *)(this + 780);
+  sub_41A590(LODWORD(v23));
+  sub_41A590(*(_DWORD *)(this + 792));
+  sub_41A590(*(_DWORD *)(this + 840));
+  if ( *(_DWORD *)(this + 964) != -956156672 )
+    sub_41A590(*(_DWORD *)(this + 964));
+  if ( *(_DWORD *)(this + 968) != -956156672 )
+    sub_41A590(*(_DWORD *)(this + 968));
+  v9 = *(_DWORD *)(this + 972);
+  if ( v9 != -956156672 )
+    sub_41A590(v9);
+  v10 = *(_DWORD *)(dword_8F7A24 + 12);
+  if ( v10 == 4 || v10 == 6 )
+  {
+    v20 = COERCE_FLOAT(sub_41A5E0(this + 878));
+    v18 = COERCE_FLOAT(sub_41A5E0(this + 906));
+    v25 = *(float *)(this + 812)
+        + *(float *)(this + 808)
+        + *(float *)(this + 804)
+        + *(float *)(this + 800)
+        + *(float *)(this + 796)
+        + COERCE_FLOAT(sub_41A5E0(this + 934))
+        + v18
+        + v20;
+    v14 = v25;
+  }
+  else
+  {
+    v17 = COERCE_FLOAT(sub_41A5E0(this + 878));
+    v19 = COERCE_FLOAT(sub_41A5E0(this + 906));
+    v24 = COERCE_FLOAT(sub_41A5E0(this + 934)) + v19 + v17;
+    v14 = v24;
+  }
+  sub_41A590(LODWORD(v14));
+  if ( COERCE_FLOAT(sub_41A5E0(this + 976)) < 0.0 )
+    sub_41A590(0);
+  result = dword_8F8500;
+  if ( dword_8F8500 != 0 )
+  {
+    result = sub_456420(dword_8F850C);
+    if ( result == v21 && dword_8F8520 != 0 )
+    {
+      result = (*(int (__thiscall **)(int))(*(_DWORD *)dword_8F8520 + 120))(dword_8F8520);
+      if ( result != 0 )
+      {
+        result = a3;
+        switch ( a3 )
+        {
+          case 0:
+          case 1:
+          case 2:
+            v16 = (unsigned __int64)sub_43B5A0(this + 878);
+            v13 = (*(int (__thiscall **)(int))(*(_DWORD *)dword_8F8520 + 120))(dword_8F8520);
+            result = sub_426820(v13, 6, v16);
+            break;
+          case 3:
+          case 4:
+          case 5:
+            v11 = (unsigned __int64)sub_43B5A0(this + 906);
+            v15 = v11;
+            v12 = (*(int (__fastcall **)(int, _DWORD))(*(_DWORD *)dword_8F8520 + 120))(dword_8F8520, HIDWORD(v11));
+            result = sub_426820(v12, 7, v15);
+            break;
+          default:
+            return result;
+        }
+      }
+    }
+  }
+  return result;
+}

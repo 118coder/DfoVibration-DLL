@@ -1,0 +1,222 @@
+            auto drawIcon = [&](uint32_t id, float x, float y, float cell) {
+                IconEntry& e = g_icons[id];
+                if (!LoadItemIcon(id, e)) return;
+                if (e.frame < 0 || (size_t)e.frame >= e.img.Count()) return;
+                const ImgFrame& f = e.img.Frame((size_t)e.frame);
+                if (f.rgba.empty()) return;
+                IDirect3DTexture9* tex =
+                    g_render.Texture(((uint64_t)(uint32_t)e.assetId << 32) | (uint32_t)e.frame, f);
+                if (!tex) return;
+                SpriteRect d;
+                d.x = x; d.y = y; d.w = cell; d.h = cell;
+                g_render.Draw(tex, d);
+            };
+            const float cell = 40.0f;
+            const float step = cell + 4.0f;
+            const float bagX = 30.0f, bagY = 466.0f;
+            const float eqX = 320.0f, eqY = 466.0f;
+            const float avX = eqX + 3 * step + 16.0f, avY = eqY;
+            g_ui.DrawNine(22.0f, 438.0f, 6 * step + 12.0f, 4 * step + 26.0f, 0xE0181820);
+            g_ui.DrawNine(eqX - 10.0f, 438.0f, 3 * step + 16.0f, 3 * step + 26.0f, 0xE0181820);
+            g_ui.DrawNine(avX - 10.0f, 438.0f, 3 * step + 16.0f, 3 * step + 26.0f, 0xE0181820);
+            for (int i = 0; i < 24; ++i)
+                FillRect(g_render, bagX + (i % 6) * step, bagY + (i / 6) * step, cell, cell, 0xC0202028);
+            for (int i = 0; i < 9; ++i) {
+                FillRect(g_render, eqX + (i % 3) * step, eqY + (i / 3) * step, cell, cell, 0xC0202028);
+                FillRect(g_render, avX + (i % 3) * step, avY + (i / 3) * step, cell, cell, 0xC0202028);
+            }
+            for (size_t i = 0; i < g_bagItems.size() && i < 24; ++i) {
+                int col = (int)(i % 6), row = (int)(i / 6);
+                float cx = bagX + col * step, cy = bagY + row * step;
+                drawIcon(g_bagItems[i].itemId, cx, cy, cell);
+                if (g_bagItems[i].count > 1 && g_text.PixelSize() > 0) {
+                    char cnt[16];
+                    snprintf(cnt, sizeof(cnt), "%u", (unsigned)g_bagItems[i].count);
+                    g_text.DrawText(cx + 22.0f, cy + 24.0f, cnt, D3DCOLOR_ARGB(255, 255, 240, 180));
+                }
+            }
+            for (size_t i = 0; i < g_ownChar.equips.size() && i < 9; ++i) {
+                int col = (int)(i % 3), row = (int)(i / 3);
+                drawIcon(g_ownChar.equips[i].itemId, eqX + col * step, eqY + row * step, cell);
+            }
+            RECT rcClient = {0, 0, W, H};
+            GetClientRect(g_hwnd, &rcClient);
+            float k = (rcClient.right > rcClient.left)
+                          ? (float)W / (float)(rcClient.right - rcClient.left) : 1.0f;
+            float mx = g_mx * k, my = g_my * k;
+            uint32_t hid = 0;
+            unsigned hcount = 0;
+            for (size_t i = 0; i < g_bagItems.size() && i < 24 && !hid; ++i) {
+                float cx = bagX + (float)(i % 6) * step, cy = bagY + (float)(i / 6) * step;
+                if (mx >= cx && mx < cx + cell && my >= cy && my < cy + cell) {
+                    hid = g_bagItems[i].itemId;
+                    hcount = g_bagItems[i].count;
+                }
+            }
+            for (size_t i = 0; i < g_ownChar.equips.size() && i < 9 && !hid; ++i) {
+                float cx = eqX + (float)(i % 3) * step, cy = eqY + (float)(i / 3) * step;
+                if (mx >= cx && mx < cx + cell && my >= cy && my < cy + cell)
+                    hid = g_ownChar.equips[i].itemId;
+            }
+            if (hid && g_text.PixelSize() > 0) {
+                ItemInfo& inf = GetItemInfo(hid);
+                std::string nm = inf.name.empty() ? std::string("(no name)") : inf.name;
+                D3DCOLOR nameColor = 0xFFFFFFFF;
+                switch (inf.rarity) {
+                    case 1: nameColor = D3DCOLOR_ARGB(255, 120, 170, 255); break;
+                    case 2: nameColor = D3DCOLOR_ARGB(255, 190, 130, 255); break;
+                    case 3: nameColor = D3DCOLOR_ARGB(255, 255, 190, 80); break;
+                    case 4: nameColor = D3DCOLOR_ARGB(255, 255, 120, 120); break;
+                    default: break;
+                }
+                std::vector<std::string> lines;
+                std::vector<D3DCOLOR> colors;
+                lines.push_back(nm + (hcount > 1 ? "  x" + std::to_string(hcount) : std::string()));
+                colors.push_back(nameColor);
+                if (!inf.type.empty()) {
+                    char b[80];
+                    snprintf(b, sizeof(b), "%s  Lv%d", inf.type.c_str(), inf.level);
+                    lines.push_back(b);
+                    colors.push_back(D3DCOLOR_ARGB(255, 190, 200, 210));
+                }
+                if (!inf.stats.empty()) {
+                    size_t p = 0;
+                    while (p <= inf.stats.size()) {
+                        size_t e = inf.stats.find('\n', p);
+                        if (e == std::string::npos) e = inf.stats.size();
+                        lines.push_back(inf.stats.substr(p, e - p));
+                        colors.push_back(D3DCOLOR_ARGB(255, 150, 230, 170));
+                        p = e + 1;
+                    }
+                }
+                if (inf.weight > 0 || inf.price > 0) {
+                    char b[80];
+                    snprintf(b, sizeof(b), "重量 %.2fkg   价格 %d", inf.weight / 100.0, inf.price);
+                    lines.push_back(b);
+                    colors.push_back(D3DCOLOR_ARGB(255, 170, 170, 170));
+                }
+                float maxw = 0.0f;
+                for (const auto& l : lines) maxw = std::max(maxw, g_text.MeasureText(l));
+                float bw = maxw + 26.0f, bh = 12.0f + (float)lines.size() * 26.0f;
+                float bx = mx + 10.0f, by = my + 10.0f;
+                FillRect(g_render, bx, by, bw, bh, 0xF00C0C14);
+                FillRect(g_render, bx, by, bw, 1.0f, 0xFF6A6A80);
+                FillRect(g_render, bx, by + bh - 1.0f, bw, 1.0f, 0xFF6A6A80);
+                for (size_t i = 0; i < lines.size(); ++i)
+                    g_text.DrawText(bx + 13.0f, by + 8.0f + (float)i * 26.0f, lines[i], colors[i]);
+            }
+        }
+
+        if (g_world.Loaded() && g_text.PixelSize() > 0) {
+            char b1[64];
+            snprintf(b1, sizeof(b1), "bag %zu", g_bagItems.size());
+            g_text.DrawText(30.0f, 414.0f, b1, D3DCOLOR_ARGB(255, 220, 220, 160));
+            snprintf(b1, sizeof(b1), "equip %zu", g_ownChar.equips.size());
+            g_text.DrawText(320.0f, 414.0f, b1, D3DCOLOR_ARGB(255, 220, 220, 160));
+            g_text.DrawText(468.0f, 414.0f, "avatar 0", D3DCOLOR_ARGB(255, 180, 180, 180));
+        }
+
+        // 小地图
+        if (g_world.Loaded()) {
+            const auto& rects = g_world.VirtualMovable().empty() ? g_world.Movable()
+                                                                 : g_world.VirtualMovable();
+            if (!rects.empty()) {
+                const float viewW = 900.0f, viewH = 600.0f;
+                float mw = 170.0f, mh = 120.0f;
+                float sc = std::min(mw / viewW, mh / viewH);
+                float minX = g_px - viewW * 0.5f, minY = g_py - viewH * 0.5f;
+                float ox = W - mw - 20.0f, oy = 20.0f;
+                FillRect(g_render, ox - 4, oy - 4, mw + 8, mh + 8, 0xE60C0C14);
+                for (const auto& r : rects)
+                    FillRect(g_render, ox + (r[0] - minX) * sc, oy + (r[1] - minY) * sc, r[2] * sc,
+                             r[3] * sc, 0x80304058);
+                FillRect(g_render, ox + (g_px - minX) * sc - 2, oy + (g_py - minY) * sc - 2, 5, 5,
+                         0xFFFFE066);
+                for (const auto& u : g_townUsers) {
+                    if (u.id == g_ownChar.actorId) continue;
+                    FillRect(g_render, ox + (u.x - minX) * sc - 2, oy + (u.y - minY) * sc - 2, 4, 4,
+                             0xFF6FA8FF);
+                }
+                if (g_text.PixelSize() > 0)
+                    g_text.DrawText(ox, oy + mh + 4.0f, "小地图", D3DCOLOR_ARGB(255, 190, 200, 210));
+            }
+        }
+
+        // 角色属性面板（Tab）
+        if (g_showStats && g_text.PixelSize() > 0) {
+            LoadBaseStats();
+            int epa = 0, ema = 0, epd = 0, emd = 0;
+            for (const auto& eq : g_ownChar.equips) {
+                ItemInfo& ii = GetItemInfo(eq.itemId);
+                epa += ii.pa; ema += ii.ma; epd += ii.pd; emd += ii.md;
+            }
+            auto baseOf = [&](const char* kk) {
+                auto it2 = g_baseStats.find(kk);
+                return it2 == g_baseStats.end() ? 0.0f : it2->second;
+            };
+            char l0[64], l1[64], l2[64], l3[64], l4[64], l5[64];
+            snprintf(l0, sizeof(l0), "角色属性（剑士）");
+            snprintf(l1, sizeof(l1), "HP %.0f    MP %.0f", baseOf("HP MAX"), baseOf("MP MAX"));
+            snprintf(l2, sizeof(l2), "物理攻击 %.0f + %d = %.0f", baseOf("physical attack"), epa,
+                     baseOf("physical attack") + epa);
+            snprintf(l3, sizeof(l3), "魔法攻击 %.0f + %d = %.0f", baseOf("magical attack"), ema,
+                     baseOf("magical attack") + ema);
+            snprintf(l4, sizeof(l4), "物理防御 %.0f + %d = %.0f", baseOf("physical defense"), epd,
+                     baseOf("physical defense") + epd);
+            snprintf(l5, sizeof(l5), "移动速度 %.0f", baseOf("move speed"));
+            const char* rows[6] = {l0, l1, l2, l3, l4, l5};
+            float pw2 = 0.0f;
+            for (const char* rr : rows) pw2 = std::max(pw2, g_text.MeasureText(rr));
+            float px0 = 640.0f, py0 = 60.0f;
+            FillRect(g_render, px0, py0, pw2 + 26.0f, 12.0f + 6 * 26.0f, 0xE60C0C14);
+            FillRect(g_render, px0, py0, pw2 + 26.0f, 1.0f, 0xFF6A6A80);
+            FillRect(g_render, px0, py0 + 12.0f + 6 * 26.0f - 1.0f, pw2 + 26.0f, 1.0f, 0xFF6A6A80);
+            for (int i = 0; i < 6; ++i)
+                g_text.DrawText(px0 + 13.0f, py0 + 8.0f + i * 26.0f, rows[i],
+                                i == 0 ? D3DCOLOR_ARGB(255, 255, 236, 180)
+                                       : D3DCOLOR_ARGB(255, 200, 210, 220));
+        }
+
+        if (g_text.PixelSize() > 0) {
+            for (const auto& npc : g_world.Npcs()) {
+                if (npc.name.empty()) continue;
+                float sx = npc.x - g_camX, sy = npc.y - g_camY - 118.0f;
+                if (sx < -100 || sx > W + 100) continue;
+                float tw = g_text.MeasureText(npc.name);
+                g_text.DrawText(sx - tw * 0.5f, sy, npc.name, D3DCOLOR_ARGB(255, 255, 235, 160));
+            }
+        }
+
+        g_render.End();
+        g_dev->EndScene();
+        g_dev->Present(nullptr, nullptr, nullptr, nullptr);
+
+        ++frames;
+        {
+            static DWORD fpsT0 = GetTickCount();
+            static unsigned fpsFrames = 0;
+            ++fpsFrames;
+            DWORD el = now - fpsT0;
+            if (el >= 500) {
+                g_fps = fpsFrames * 1000.0f / (float)el;
+                fpsFrames = 0;
+                fpsT0 = now;
+            }
+        }
+        if (frames == 1)
+            LogLine("first frame: drawcalls=%zu quads=%zu", g_render.DrawCalls(), g_render.Quads());
+        if (frames % 600 == 0) {
+            DWORD dt2 = now - t0;
+            LogLine("frames=%u fps=%.1f animFrame=%u drawcalls=%zu", frames,
+                    dt2 ? frames * 1000.0 / dt2 : 0.0, lastAnimFrame, g_render.DrawCalls());
+            g_render.ResetStats();
+        }
+        Sleep(1);
+    }
+
+    LogLine("shutdown frames=%u", frames);
+    g_render.Shutdown();
+    if (g_dev) { g_dev->Release(); g_dev = nullptr; }
+    if (g_d3d) { g_d3d->Release(); g_d3d = nullptr; }
+    return 0;
+}

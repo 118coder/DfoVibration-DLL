@@ -1,0 +1,783 @@
+### 1) 全部 [tag] 样式字符串（ASCII）
+  '[ACTIVESTATUS_TOLERANCE_ALL]'                  x1  first @ 006F9EA4
+  '[ACTIVESTATUS_TOLERANCE_BLEEDING]'             x1  first @ 006F9F48
+  '[ACTIVESTATUS_TOLERANCE_BLIND]'                x1  first @ 006FA018
+  '[ACTIVESTATUS_TOLERANCE_BURN]'                 x1  first @ 006F9F94
+  '[ACTIVESTATUS_TOLERANCE_CONFUSE]'              x1  first @ 006F9EE4
+  '[ACTIVESTATUS_TOLERANCE_CURSE]'                x1  first @ 006FA038
+  '[ACTIVESTATUS_TOLERANCE_DEADLYSTRIKE]'         x1  first @ 006F9F6C
+  '[ACTIVESTATUS_TOLERANCE_FREEZE]'               x1  first @ 006FA098
+  '[ACTIVESTATUS_TOLERANCE_HOLD]'                 x1  first @ 006F9EC4
+  '[ACTIVESTATUS_TOLERANCE_LIGHTNING]'            x1  first @ 006F9FF4
+  '[ACTIVESTATUS_TOLERANCE_PIERCE]'               x1  first @ 006F9F28
+  '[ACTIVESTATUS_TOLERANCE_POISON]'               x1  first @ 006FA078
+  '[ACTIVESTATUS_TOLERANCE_SLEEP]'                x1  first @ 006F9FB4
+  '[ACTIVESTATUS_TOLERANCE_SLOW]'                 x1  first @ 006FA0B8
+  '[ACTIVESTATUS_TOLERANCE_STONE]'                x1  first @ 006F9FD4
+  '[ACTIVESTATUS_TOLERANCE_STUCK]'                x1  first @ 006F9F08
+  '[ACTIVESTATUS_TOLERANCE_STUN]'                 x1  first @ 006FA058
+  '[ATTACK BOX]'                                  x1  first @ 006CAF34
+  '[ATTACK_SPEED]'                                x1  first @ 006F9E30
+  '[Alfhlyra]'                                    x1  first @ 006C8030
+  '[CAST_SPEED]'                                  x1  first @ 006F9E20
+  '[CRITICAL]'                                    x1  first @ 006F9DF4
+  '[DAMAGE BOX]'                                  x1  first @ 006CAF24
+  '[DAMAGE TYPE]'                                 x1  first @ 006CAF64
+  '[DELAY]'                                       x1  first @ 006CAF74
+  '[ELEMENT_TOLERANCE_ALL]'                       x1  first @ 006FA0D8
+  '[ELEMENT_TOLERANCE_DARK]'                      x1  first @ 006FA10C
+  '[ELEMENT_TOLERANCE_FIRE]'                      x1  first @ 006FA144
+  '[ELEMENT_TOLERANCE_LIGHT]'                     x1  first @ 006FA0F0
+  '[ELEMENT_TOLERANCE_WATER]'                     x1  first @ 006FA128
+  '[EMOTICON TAG]'                                x1  first @ 006FB490
+  '[EQUIPMENT_MAGICAL_ATTACK]'                    x1  first @ 006FA17C
+  '[EQUIPMENT_MAGICAL_DEFENSE]'                   x1  first @ 006FA160
+  '[EQUIPMENT_PHYSICAL_ATTACK]'                   x1  first @ 006FA1B8
+  '[EQUIPMENT_PHYSICAL_DEFENSE]'                  x1  first @ 006FA198
+  '[FRAME MAX]'                                   x1  first @ 006CB01C
+  '[FRAME000]'                                    x1  first @ 006CB010
+  '[GRAPHIC EFFECT]'                              x1  first @ 006CAFB0
+  '[HIT_RECOVERY]'                                x1  first @ 006F9E10
+  '[HP MAX]'                                      x1  first @ 006FA230
+  '[HP drain]'                                    x1  first @ 006FAAA0
+  '[HP regen speed]'                              x1  first @ 006FAC88
+  '[HP_REGENRATE]'                                x1  first @ 006F9E7C
+  '[IMAGE POS]'                                   x1  first @ 006CAFFC
+  '[IMAGE RATE]'                                  x1  first @ 006CAFEC
+  '[IMAGE ROTATE]'                                x1  first @ 006CAFDC
+  '[IMAGE]'                                       x1  first @ 006CB008
+  '[INTERPOLATION]'                               x1  first @ 006CAFC4
+  '[INVENTORY_MAX_WEIGHT]'                        x1  first @ 006F9E8C
+  '[JUMP_POWER]'                                  x1  first @ 006F9E00
+  '[LAYER]'                                       x1  first @ 006FB204
+  '[LOOP]'                                        x1  first @ 006CB034
+  '[MAGICAL_ATTACK]'                              x1  first @ 006FA1E8
+  '[MAGICAL_DEFENSE]'                             x1  first @ 006FA1D4
+  '[MOVE_SPEED]'                                  x1  first @ 006F9E40
+  '[MP MAX]'                                      x1  first @ 006FA224
+  '[MP drain]'                                    x1  first @ 006FAA94
+  '[MP regen speed rate]'                         x1  first @ 006FAC5C
+  '[MP regen speed]'                              x1  first @ 006FAC74
+  '[MP_REGENRATE]'                                x1  first @ 006F9E6C
+  '[MP_REGENRATE_PERCENT_UP]'                     x1  first @ 006F9E50
+  '[MTU]'                                         x1  first @ 006C7078
+  '[NPC]'                                         x1  first @ 006FBD28
+  '[PHYSICAL_ATTACK]'                             x1  first @ 006FA210
+  '[PHYSICAL_DEFENSE]'                            x1  first @ 006FA1FC
+  '[PVP CHANNEL INFO]'                            x1  first @ 006FB408
+  '[PVP RANK]'                                    x1  first @ 006FBBEC
+  '[PVP equalization]'                            x1  first @ 006C47AC
+  '[PVP slave hp equalization]'                   x1  first @ 006C4790
+  '[RGBA]'                                        x1  first @ 006CAFD4
+  '[SHADOW]'                                      x1  first @ 006CB028
+  '[SKILL_LEVEL]'                                 x1  first @ 006F9DE4
+  '[SLANG]'                                       x1  first @ 006FB4A0
+  '[STUCK]'                                       x1  first @ 0073ACBC
+  '[ability category]'                            x1  first @ 006FCB14
+  '[ability table]'                               x1  first @ 006FCB04
+  '[absolute damage]'                             x1  first @ 006FC374
+  '[active status]'                               x1  first @ 006FABE4
+  '[active]'                                      x1  first @ 006FC1A0
+  '[additional result const]'                     x1  first @ 0073AC34
+  '[additional result]'                           x1  first @ 0073AC50
+  '[all activestatus resistance]'                 x1  first @ 006FAD08
+  '[all elemental resistance]'                    x1  first @ 006FAE28
+  '[all]'                                         x1  first @ 006C5B10
+  '[amulet]'                                      x1  first @ 006FB22C
+  '[ancient dungeon]'                             x1  first @ 006FA314
+  '[animation]'                                   x1  first @ 006FBD88
+  '[appear map]'                                  x1  first @ 006FBB80
+  '[applying range]'                              x1  first @ 006FA830
+  '[area]'                                        x1  first @ 006FB948
+  '[artifact slot]'                               x1  first @ 006FCC50
+  '[attach type]'                                 x1  first @ 006FA9C8
+  '[attack delay]'                                x1  first @ 006FC918
+  '[attack direction]'                            x1  first @ 006FC284
+  '[attack enemy]'                                x1  first @ 006FC2F8
+  '[attack friend]'                               x1  first @ 006FC308
+  '[attack info]'                                 x1  first @ 006FC84C
+  '[attack kind]'                                 x1  first @ 006FC890
+  '[attack motion]'                               x1  first @ 006FB058
+  '[attack myself]'                               x1  first @ 006FC318
+  '[attack speed]'                                x1  first @ 006FAC3C
+  '[attack type]'                                 x1  first @ 006FC354
+  '[auto cooltime apply]'                         x1  first @ 006FC0D0
+  '[avatar select ability]'                       x1  first @ 006FAA6C
+  '[avatar]'                                      x1  first @ 006C8DE4
+  '[background animation]'                        x1  first @ 006FC53C
+  '[basic motion]'                                x1  first @ 006FCB64
+  '[basic]'                                       x1  first @ 006FC438
+  '[basis level]'                                 x1  first @ 006FA6F8
+  '[basis of equipment rarity dicision]'          x1  first @ 006FB724
+  '[basis of item dicision]'                      x1  first @ 006FB74C
+  '[basis of stackable rarity dicision]'          x1  first @ 006FB6FC
+  '[beast]'                                       x1  first @ 006FC778
+  '[behemoth]'                                    x1  first @ 006C803C
+  '[below]'                                       x1  first @ 006FC418
+  '[bg appear]'                                   x1  first @ 006CB900
+  '[bg disappear]'                                x1  first @ 006CB8F0
+  '[big face]'                                    x1  first @ 006FBAB0
+  '[bleeding resistance]'                         x1  first @ 006FAD28
+  '[bleeding]'                                    x1  first @ 006FAB6C
+  '[bless]'                                       x1  first @ 006FAB5C
+  '[blind resistance]'                            x1  first @ 006FADB0
+  '[blind]'                                       x1  first @ 006FABAC
+  '[blood]'                                       x1  first @ 006FC228
+  '[blow]'                                        x1  first @ 006FC244
+  '[blue team]'                                   x1  first @ 006FB998
+  '[boss exp const]'                              x1  first @ 006FA3A4
+  '[boss item drop list]'                         x1  first @ 006FA328
+  '[boss item drop prob]'                         x1  first @ 006FA40C
+  '[boss map specification]'                      x1  first @ 006FA66C
+  '[boss map]'                                    x1  first @ 006FA654
+  '[boss]'                                        x1  first @ 006FC5AC
+  '[bottom]'                                      x1  first @ 006C5DCC
+  '[breast avatar]'                               x1  first @ 006FB290
+  '[buff motion]'                                 x1  first @ 006FB068
+  '[burn resistance]'                             x1  first @ 006FAD5C
+  '[burn]'                                        x1  first @ 006FAB88
+  '[cash]'                                        x1  first @ 006C8DAC
+  '[cast speed]'                                  x1  first @ 006FAC2C
+  '[casting time]'                                x1  first @ 006FC160
+  '[category]'                                    x1  first @ 006FCB28
+  '[champion]'                                    x1  first @ 006FA6CC
+  '[changing term]'                               x1  first @ 006FBF60
+  '[changing type]'                               x1  first @ 006FBF50
+  '[chaos team]'                                  x1  first @ 006FB9B0
+  '[chaos zone]'                                  x1  first @ 006FC464
+  '[chemistry]'                                   x1  first @ 0073AFCC
+  '[circle]'                                      x1  first @ 006FBE00
+  '[clear exp bonusrate]'                         x1  first @ 006FB8F4
+  '[clear map]'                                   x1  first @ 006FBB2C
+  '[clear rank exp bonusrate]'                    x1  first @ 006FB878
+  '[clear reward item]'                           x1  first @ 006FBBA8
+  '[close]'                                       x1  first @ 006C5DE4
+  '[closeback]'                                   x1  first @ 006C5DC0
+  '[coat avatar]'                                 x1  first @ 006FB2C0
+  '[coat]'                                        x1  first @ 006FB25C
+  '[coin limit]'                                  x1  first @ 006FA708
+  '[coin]'                                        x1  first @ 006FB5FC
+  '[collision quest]'                             x1  first @ 006FBBF8
+  '[command disable]'                             x1  first @ 006CB8CC
+  '[command enable]'                              x1  first @ 006CB8B8
+  '[command key explain]'                         x1  first @ 006FC0B8
+  '[command]'                                     x1  first @ 006FC0AC
+  '[commands]'                                    x1  first @ 006CB9E4
+  '[common champion drop item]'                   x1  first @ 006FC8E4
+  '[common champion elemental property]'          x1  first @ 006FC8BC
+  '[common champion exp const]'                   x1  first @ 006FA3D4
+  '[common champion item drop list]'              x1  first @ 006FA360
+  '[common champion item drop prob]'              x1  first @ 006FA444
+  '[common monster exp const]'                    x1  first @ 006FA3F0
+  '[common monster item drop list]'               x1  first @ 006FA384
+  '[common monster item drop prob]'               x1  first @ 006FA468
+  '[common unique]'                               x1  first @ 006FBC7C
+  '[common]'                                      x1  first @ 006FA824
+  '[complete npc index]'                          x1  first @ 006FBC3C
+  '[condition message]'                           x1  first @ 006FBCB0
+  '[condition under clear]'                       x1  first @ 006FBB48
+  '[confuse resistance]'                          x1  first @ 006FACC4
+  '[confuse]'                                     x1  first @ 006FAB3C
+  '[consume MP]'                                  x1  first @ 006FC118
+  '[consume item]'                                x1  first @ 006FC108
+  '[content]'                                     x1  first @ 006C8C64
+  '[cool time]'                                   x1  first @ 006FA8E8
+  '[cooltime group]'                              x1  first @ 006FA8D4
+  '[cos]'                                         x1  first @ 006FBF98
+  '[cost]'                                        x1  first @ 006FB590
+  '[counter]'                                     x1  first @ 006FB41C
+  '[craftmanship]'                                x1  first @ 0073AFF0
+  '[create area rotation angle]'                  x1  first @ 006FBE34
+  '[create area size]'                            x1  first @ 006FBE54
+  '[create pos correct]'                          x1  first @ 006FBDA4
+  '[creation frequency]'                          x1  first @ 006FBE98
+  '[creation pos]'                                x1  first @ 006FBFF0
+  '[creation rate]'                               x1  first @ 006FA98C
+  '[critical hit]'                                x1  first @ 006FC2CC
+  '[cube creation const]'                         x1  first @ 0073AC64
+  '[cube index]'                                  x1  first @ 0073ACAC
+  '[curse resistance]'                            x1  first @ 006FADC4
+  '[curse]'                                       x1  first @ 006FABB4
+  '[custom animation]'                            x1  first @ 006FB328
+  '[custom wav]'                                  x1  first @ 006FB038
+  '[cut]'                                         x1  first @ 006FC23C
+  '[cutscene image]'                              x1  first @ 006FA764
+  '[damage bonus]'                                x1  first @ 006FC364
+  '[damage fomula constant]'                      x1  first @ 006C4804
+  '[damage motion 1]'                             x1  first @ 006FB1BC
+  '[damage motion 2]'                             x1  first @ 006FB1A8
+  '[damage reaction]'                             x1  first @ 006FC2E4
+  '[damage]'                                      x1  first @ 006FC388
+  '[dark element]'                                x1  first @ 006C5E28
+  '[dark resistance]'                             x1  first @ 006FAE58
+  '[dash motion]'                                 x1  first @ 006FB0A0
+  '[dashattack info]'                             x1  first @ 006FCCDC
+  '[dashattack motion]'                           x1  first @ 006FB08C
+  '[deadlystrike resistance]'                     x1  first @ 006FAD40
+  '[deadlystrike]'                                x1  first @ 006FAB78
+  '[delete npc index]'                            x1  first @ 006FBBBC
+  '[depend give item]'                            x1  first @ 006FBB6C
+  '[depend message]'                              x1  first @ 006FBCC4
+  '[destroy particle]'                            x1  first @ 006FCB50
+  '[devil]'                                       x1  first @ 006FC738
+  '[die effect]'                                  x1  first @ 006FC880
+  '[direction correct]'                           x1  first @ 006FCBBC
+  '[disjoint item]'                               x1  first @ 006FBA08
+  '[disjoint shop]'                               x1  first @ 006FBCF0
+  '[display effect rate]'                         x1  first @ 006FBDBC
+  '[distantback]'                                 x1  first @ 006C5DA0
+  '[divine armor defense constant]'               x1  first @ 006C47C0
+  '[divine armor]'                                x1  first @ 006FC68C
+  '[do not pass]'                                 x1  first @ 006FCB88
+  '[door fee]'                                    x1  first @ 006FB428
+  '[down motion]'                                 x1  first @ 006FB198
+  '[down]'                                        x1  first @ 006FC2DC
+  '[dragon]'                                      x1  first @ 006FC720
+  '[drop bonusrate of monster kind]'              x1  first @ 006FB7EC
+  '[drop prob number]'                            x1  first @ 006FB864
+  '[drop prob]'                                   x1  first @ 006FB858
+  '[dungeon difficulty drop bonusrate]'           x1  first @ 006FB834
+  '[dungeon difficulty exp bonusrate]'            x1  first @ 006FB894
+  '[dungeon difficulty reward bonusrate]'         x1  first @ 006FB790
+  '[dungeon gate]'                                x1  first @ 006FB918
+  '[dungeon index]'                               x1  first @ 006C8E1C
+  '[dungeon start area]'                          x1  first @ 006FC4E8
+  '[dungeon what must be cleared]'                x1  first @ 006FB950
+  '[dungeon]'                                     x1  first @ 006FB970
+  '[durability decrease rate]'                    x1  first @ 006C483C
+  '[durability]'                                  x1  first @ 006FB20C
+  '[dwVersion1]'                                  x1  first @ 006C2875
+  '[dwVersion2]'                                  x1  first @ 006C282D
+  '[dwVersion3]'                                  x2  first @ 006C27E5
+  '[dwVersion4]'                                  x1  first @ 006C279D
+  '[effect after clear quest]'                    x1  first @ 006FBBD0
+  '[element]'                                     x1  first @ 006FAB50
+  '[elemental property]'                          x1  first @ 006FABF4
+  '[elven_guard]'                                 x1  first @ 006C8064
+  '[end]'                                         x1  first @ 006C8C54
+  '[entering title]'                              x1  first @ 006FA778
+  '[epic]'                                        x1  first @ 006FBC74
+  '[equipment magical attack]'                    x1  first @ 006FAF54
+  '[equipment magical defense]'                   x1  first @ 006FAF38
+  '[equipment physical attack]'                   x1  first @ 006FAF90
+  '[equipment physical defense]'                  x1  first @ 006FAF70
+  '[equipment type]'                              x1  first @ 006FB300
+  '[equipment weight constant]'                   x1  first @ 006C4820
+  '[etc attack info]'                             x1  first @ 006FC838
+  '[etc motion]'                                  x1  first @ 006FB048
+  '[etc shop]'                                    x1  first @ 006FBD10
+  '[etc]'                                         x1  first @ 006FA904
+  '[exceptional grow type]'                       x1  first @ 006FBC24
+  '[experience increasing point]'                 x1  first @ 006FA6D8
+  '[explain]'                                     x1  first @ 006FA78C
+  '[extended rarity weight]'                      x1  first @ 006FB4DC
+  '[extended tile]'                               x1  first @ 006FC594
+  '[extended]'                                    x1  first @ 006FC42C
+  '[face avatar]'                                 x1  first @ 006FB2D0
+  '[face image]'                                  x1  first @ 006FC870
+  '[far sight scroll]'                            x1  first @ 006FC580
+  '[fatigue result]'                              x1  first @ 006FA584
+  '[fatigue]'                                     x1  first @ 006FA598
+  '[field animation]'                             x1  first @ 006FBA8C
+  '[field image]'                                 x1  first @ 006FA8A8
+  '[field name]'                                  x1  first @ 006FBACC
+  '[field wav]'                                   x1  first @ 006FBA80
+  '[fighter]'                                     x1  first @ 006C5E00
+  '[finish point price]'                          x1  first @ 006FA880
+  '[fire element]'                                x1  first @ 006C5E48
+  '[fire resistance]'                             x1  first @ 006FAE80
+  '[fishing place]'                               x1  first @ 006FB930
+  '[fixed]'                                       x1  first @ 006FC4D8
+  '[flavor text]'                                 x1  first @ 006FA9E0
+  '[floating height]'                             x1  first @ 006FCB34
+  '[for china]'                                   x1  first @ 006C5D20
+  '[for japan]'                                   x1  first @ 006C5D3C
+  '[for korea]'                                   x1  first @ 006C5D58
+  '[fort armor]'                                  x1  first @ 006FC69C
+  '[fort damage rate]'                            x1  first @ 006FAAAC
+  '[free]'                                        x1  first @ 006FA9C0
+  '[freeze resistance]'                           x1  first @ 006FAE00
+  '[freeze]'                                      x1  first @ 006FABD0
+  '[fullset explain]'                             x1  first @ 006FB348
+  '[gate]'                                        x1  first @ 006FB940
+  '[getitem motion]'                              x1  first @ 006FB078
+  '[goblin]'                                      x1  first @ 006FC680
+  '[gold drop prob]'                              x1  first @ 006FA488
+  '[gold limit from level]'                       x1  first @ 006FB360
+  '[grade]'                                       x1  first @ 006FA9D8
+  '[granfloris]'                                  x1  first @ 006C8054
+  '[gravity]'                                     x1  first @ 006FBF14
+  '[greed]'                                       x1  first @ 006FA69C
+  '[grow type]'                                   x1  first @ 006C8DF0
+  '[growtype 1]'                                  x1  first @ 006FCD30
+  '[growtype 2]'                                  x1  first @ 006FCD20
+  '[growtype 3]'                                  x1  first @ 006FCD10
+  '[growtype 4]'                                  x1  first @ 006FCD00
+  '[growtype 5]'                                  x1  first @ 006FCCF0
+  '[growtype fitness]'                            x1  first @ 006FC170
+  '[growtype maximum level]'                      x1  first @ 006FC144
+  '[growtype name]'                               x1  first @ 006FC788
+  '[guild create cost]'                           x1  first @ 006FB6D0
+  '[guild levelup cost]'                          x1  first @ 006FB6B8
+  '[guild point acquirement ratio]'               x1  first @ 006FB698
+  '[guild]'                                       x1  first @ 006FBA28
+  '[gunner]'                                      x1  first @ 006C5DF4
+  '[hair avatar]'                                 x1  first @ 006FB2E0
+  '[half]'                                        x1  first @ 006FC4D0
+  '[haste]'                                       x1  first @ 006FAB64
+  '[hat avatar]'                                  x1  first @ 006FB2F0
+  '[hit down]'                                    x1  first @ 006FC258
+  '[hit horizon]'                                 x1  first @ 006FC264
+  '[hit info]'                                    x1  first @ 006FC24C
+  '[hit lift up]'                                 x1  first @ 006FC274
+  '[hit recovery]'                                x1  first @ 006FAC1C
+  '[hit wav]'                                     x1  first @ 006FC298
+  '[hold resistance]'                             x1  first @ 006FACB0
+  '[hold]'                                        x1  first @ 006FAB48
+  '[how to create object]'                        x1  first @ 006FBD5C
+  '[human armor]'                                 x1  first @ 006FC6AC
+  '[human damage rate]'                           x1  first @ 006FAAC0
+  '[human]'                                       x1  first @ 006FC780
+  '[hunt monster]'                                x1  first @ 006FBB38
+  '[hybrid]'                                      x1  first @ 006FC74C
+  '[icon]'                                        x1  first @ 006FA8B8
+  '[ignore defense]'                              x1  first @ 006FAAD4
+  '[image]'                                       x1  first @ 006C8C5C
+  '[img]'                                         x1  first @ 006CB9C8
+  '[in order]'                                    x1  first @ 006FBD44
+  '[initial value]'                               x1  first @ 006FCD40
+  '[insect]'                                      x1  first @ 006FC764
+  '[int data]'                                    x1  first @ 006FA854
+  '[integer]'                                     x1  first @ 006F74EC
+  '[inventory limit]'                             x1  first @ 006FAC9C
+  '[item shop]'                                   x1  first @ 006FBA50
+  '[item storage]'                                x1  first @ 006FB9E8
+  '[item]'                                        x2  first @ 006C8698
+  '[job change quest]'                            x1  first @ 006FBC60
+  '[job]'                                         x1  first @ 006C8DFC
+  '[join cost gold]'                              x1  first @ 006FA49C
+  '[jump motion]'                                 x1  first @ 006FB174
+  '[jump power]'                                  x1  first @ 006FAC0C
+  '[jump speed]'                                  x1  first @ 006FCAD4
+  '[jumpattack info]'                             x1  first @ 006FC85C
+  '[jumpattack motion]'                           x1  first @ 006FB160
+  '[keep changing]'                               x1  first @ 006FBF40
+  '[keep last value]'                             x1  first @ 006FBF2C
+  '[kill count const]'                            x1  first @ 006FA4B0
+  '[knuck back]'                                  x1  first @ 006FC2A4
+  '[landing type]'                                x1  first @ 006FBEE4
+  '[layer]'                                       x1  first @ 006FBD30
+  '[learn overskill level]'                       x1  first @ 006FCC38
+  '[left face appear]'                            x1  first @ 006CB950
+  '[left face disappear]'                         x1  first @ 006CB938
+  '[left]'                                        x1  first @ 006FC490
+  '[legacy info]'                                 x1  first @ 0073AC9C
+  '[legacy]'                                      x1  first @ 006FA914
+  '[level info]'                                  x1  first @ 006FC06C
+  '[level property]'                              x1  first @ 006FC058
+  '[level]'                                       x1  first @ 006C8C78
+  '[life time]'                                   x1  first @ 006FBEF4
+  '[lift up]'                                     x1  first @ 006FAB20
+  '[light element]'                               x1  first @ 006C5E18
+  '[light resistance]'                            x1  first @ 006FAE44
+  '[lightning resistance]'                        x1  first @ 006FAD98
+  '[lightning]'                                   x1  first @ 006FABA0
+  '[look around]'                                 x1  first @ 006FBA64
+  '[lugaru]'                                      x1  first @ 006FC66C
+  '[machinary]'                                   x1  first @ 0073AFD8
+  '[machine]'                                     x1  first @ 006FC758
+  '[mage]'                                        x1  first @ 006C5DEC
+  '[magic]'                                       x1  first @ 006FC340
+  '[magical absolute damage]'                     x1  first @ 006FAEC8
+  '[magical absolute defense]'                    x1  first @ 006FAE94
+  '[magical attack]'                              x1  first @ 006FAFC0
+  '[magical critical hit]'                        x1  first @ 006FAAF0
+  '[magical damage reduce]'                       x1  first @ 006FAEB0
+  '[magical defense]'                             x1  first @ 006FAFAC
+  '[map image]'                                   x1  first @ 006FB97C
+  '[map index]'                                   x1  first @ 006C8E10
+  '[map name]'                                    x1  first @ 006FC604
+  '[map specification]'                           x1  first @ 006FA688
+  '[material]'                                    x1  first @ 006FA93C
+  '[max monster]'                                 x1  first @ 006FA574
+  '[maximum create number]'                       x1  first @ 006FBE80
+  '[maximum create time]'                         x1  first @ 006FBE68
+  '[maximum level]'                               x1  first @ 006FC218
+  '[maze info]'                                   x1  first @ 006FA6AC
+  '[medal]'                                       x1  first @ 006FA878
+  '[meet npc]'                                    x1  first @ 006FBB20
+  '[melee combat]'                                x1  first @ 006FC710
+  '[message show]'                                x1  first @ 006CB8E0
+  '[message]'                                     x1  first @ 006FBD1C
+  '[middle sight scroll]'                         x1  first @ 006FC568
+  '[middleback]'                                  x1  first @ 006C5DB0
+  '[minimap image]'                               x1  first @ 006FA754
+  '[minimum level]'                               x1  first @ 006FA8F4
+  '[minimum required level]'                      x1  first @ 006FA728
+  '[mirror]'                                      x1  first @ 006FC5C4
+  '[monster exp bonusrate]'                       x1  first @ 006FB8DC
+  '[monster reward item]'                         x1  first @ 006FBB90
+  '[monster spawn base interval]'                 x1  first @ 006FA5C4
+  '[monster spawn pos]'                           x1  first @ 006FC474
+  '[monster spawn random interval]'               x1  first @ 006FA5A4
+  '[monster type spawn cost]'                     x1  first @ 006FA608
+  '[monster type spawn interval rate]'            x1  first @ 006FA5E4
+  '[monster type spawn prob]'                     x1  first @ 006FA624
+  '[monster]'                                     x1  first @ 006FC40C
+  '[more darker]'                                 x1  first @ 006FC5B4
+  '[mounted equipment]'                           x1  first @ 006C8DBC
+  '[move motion]'                                 x1  first @ 006FB1E0
+  '[move speed]'                                  x1  first @ 006FAC4C
+  '[move type]'                                   x1  first @ 006FBFC0
+  '[move variable 1]'                             x1  first @ 006FBF84
+  '[move variable 2]'                             x1  first @ 006FBF70
+  '[move wav]'                                    x1  first @ 006FA86C
+  '[name2]'                                       x1  first @ 006FA9F0
+  '[name]'                                        x1  first @ 006FA798
+  '[nation code]'                                 x1  first @ 006C48A0
+  '[near sight scroll]'                           x1  first @ 006FC554
+  '[neutral team]'                                x1  first @ 006FB988
+  '[no blood]'                                    x1  first @ 006FC230
+  '[no element]'                                  x1  first @ 006C5E58
+  '[none]'                                        x1  first @ 006C7A38
+  '[normal]'                                      x1  first @ 006C5DD8
+  '[normaly repeat]'                              x1  first @ 006FBC8C
+  '[notice]'                                      x1  first @ 006FB55C
+  '[npc index]'                                   x1  first @ 006FBC54
+  '[npc info]'                                    x1  first @ 006FB604
+  '[object type]'                                 x1  first @ 006FBD94
+  '[object]'                                      x1  first @ 006FBD38
+  '[on appear]'                                   x1  first @ 006FC7D4
+  '[on attack]'                                   x1  first @ 006FC814
+  '[on damage]'                                   x1  first @ 006FC808
+  '[on die]'                                      x1  first @ 006FC7FC
+  '[on disappear]'                                x1  first @ 006FC7C4
+  '[on etc]'                                      x1  first @ 006FC7E0
+  '[on go to help]'                               x1  first @ 006FC7B4
+  '[on revenge]'                                  x1  first @ 006FC7EC
+  '[on stand]'                                    x1  first @ 006FC7A8
+  '[only buy]'                                    x1  first @ 006FBCE4
+  '[over skill motion]'                           x1  first @ 006FCBF4
+  '[over skill recovery time]'                    x1  first @ 006FCC84
+  '[overturn motion]'                             x1  first @ 006FB184
+  '[pants avatar]'                                x1  first @ 006FB2B0
+  '[pants]'                                       x1  first @ 006FB248
+  '[party cooltime]'                              x1  first @ 006FA8C0
+  '[party user number drop bonusrate]'            x1  first @ 006FB810
+  '[party user number exp bonusrate]'             x1  first @ 006FB8B8
+  '[party user number reward bonusrate]'          x1  first @ 006FB768
+  '[pass all]'                                    x1  first @ 006FCBB0
+  '[pass next command]'                           x1  first @ 006CB9D0
+  '[pass only float type]'                        x1  first @ 006FCB98
+  '[pass type]'                                   x1  first @ 006FC420
+  '[passive object]'                              x1  first @ 006FBD74
+  '[passive]'                                     x1  first @ 006FC194
+  '[path info]'                                   x1  first @ 006C8E04
+  '[pathgate object]'                             x1  first @ 006FA6B8
+  '[pathgate pos]'                                x1  first @ 006FC500
+  '[permission level]'                            x1  first @ 006FCC60
+  '[physic]'                                      x1  first @ 006FC348
+  '[physical absolute damage]'                    x1  first @ 006FAF1C
+  '[physical absolute defense]'                   x1  first @ 006FAEE4
+  '[physical attack]'                             x1  first @ 006FAFE8
+  '[physical critical hit]'                       x1  first @ 006FAB08
+  '[physical damage reduce]'                      x1  first @ 006FAF00
+  '[physical defense]'                            x1  first @ 006FAFD4
+  '[pierce]'                                      x1  first @ 006FBED8
+  '[piercing power]'                              x1  first @ 006FCB74
+  '[piercing resistance]'                         x1  first @ 006FACF0
+  '[ping pong]'                                   x1  first @ 006FBF20
+  '[plant]'                                       x1  first @ 006FC770
+  '[player kc]'                                   x1  first @ 006FA568
+  '[player number]'                               x1  first @ 006FC5F4
+  '[poison resistance]'                           x1  first @ 006FADEC
+  '[poison]'                                      x1  first @ 006FABC4
+  '[popup face]'                                  x1  first @ 006FBAA0
+  '[popup wav]'                                   x1  first @ 006FBA74
+  '[post box]'                                    x1  first @ 006FB9DC
+  '[pre required quest]'                          x1  first @ 006FBC0C
+  '[pre required skill]'                          x1  first @ 006FC1C4
+  '[price]'                                       x1  first @ 006FA8A0
+  '[priority]'                                    x1  first @ 006C8C88
+  '[product item]'                                x1  first @ 006FB9F8
+  '[prohibited name]'                             x1  first @ 006C4768
+  '[pub]'                                         x1  first @ 006FB928
+  '[purchase cost]'                               x1  first @ 006FC208
+  '[push aside]'                                  x1  first @ 006FAB2C
+  '[pvp rank]'                                    x1  first @ 006FBB14
+  '[pvp start area]'                              x1  first @ 006FC5E0
+  '[quest speech]'                                x1  first @ 006FB9CC
+  '[quest]'                                       x1  first @ 006FA90C
+  '[random range]'                                x1  first @ 006FBDD4
+  '[randomize]'                                   x1  first @ 006FBD50
+  '[range combat]'                                x1  first @ 006FC700
+  '[rarity weight]'                               x1  first @ 006FB524
+  '[rarity]'                                      x1  first @ 006FA980
+  '[ratio]'                                       x1  first @ 006FC4C8
+  '[recipe]'                                      x1  first @ 006FA930
+  '[recover stamina]'                             x1  first @ 006FBA3C
+  '[recovery time]'                               x1  first @ 006FCBD0
+  '[rectangle]'                                   x1  first @ 006FBE0C
+  '[red team]'                                    x1  first @ 006FB9A4
+  '[relation quest]'                              x1  first @ 006FBADC
+  '[required item]'                               x1  first @ 006FA718
+  '[required level range]'                        x1  first @ 006FC1DC
+  '[required level]'                              x1  first @ 006FC1F4
+  '[required skill]'                              x1  first @ 006FB314
+  '[response motion]'                             x1  first @ 006FCBE0
+  '[rest motion]'                                 x1  first @ 006FB150
+  '[result reward prob number]'                   x1  first @ 006FB7D0
+  '[result reward prob]'                          x1  first @ 006FB7B8
+  '[reward int data]'                             x1  first @ 006FBAF0
+  '[reward type]'                                 x1  first @ 006FBB04
+  '[right face appear]'                           x1  first @ 006CB924
+  '[right face disappear]'                        x1  first @ 006CB90C
+  '[right]'                                       x1  first @ 006FC488
+  '[ring]'                                        x1  first @ 006FB21C
+  '[role]'                                        x1  first @ 006FBA5C
+  '[rotation angle range type]'                   x1  first @ 006FBE18
+  '[rotation angle variable]'                     x1  first @ 006FBDE4
+  '[rotation angle]'                              x1  first @ 006FBF00
+  '[run motion]'                                  x1  first @ 006FCC18
+  '[script version]'                              x1  first @ 006C488C
+  '[sealing]'                                     x1  first @ 006FA99C
+  '[seeking]'                                     x1  first @ 006FBB60
+  '[sell item]'                                   x1  first @ 006FBCD8
+  '[sera shop]'                                   x1  first @ 006FBA30
+  '[server]'                                      x1  first @ 007261E8
+  '[set ability]'                                 x1  first @ 006FB010
+  '[set item master]'                             x1  first @ 006FAFFC
+  '[set item]'                                    x1  first @ 006FB020
+  '[set name]'                                    x1  first @ 006FB33C
+  '[set]'                                         x1  first @ 006FA920
+  '[shadow type]'                                 x1  first @ 006FC5D0
+  '[shake screen]'                                x1  first @ 006FC048
+  '[shoes avatar]'                                x1  first @ 006FB2A0
+  '[shoes]'                                       x1  first @ 006FB240
+  '[shoulder]'                                    x1  first @ 006FB250
+  '[sight]'                                       x1  first @ 006FCAB4
+  '[sin]'                                         x1  first @ 006FBFA0
+  '[sit motion]'                                  x1  first @ 006FB1D0
+  '[size]'                                        x1  first @ 006FA6A4
+  '[skill class]'                                 x1  first @ 006FC184
+  '[skill fitness growtype]'                      x1  first @ 006FC128
+  '[skill info]'                                  x1  first @ 0073AC8C
+  '[skill levelup]'                               x1  first @ 006FAA84
+  '[skill motion]'                                x1  first @ 006FCC08
+  '[skill prob]'                                  x1  first @ 0073AC7C
+  '[skill recovery time]'                         x1  first @ 006FCCA0
+  '[skill under cooltime effect]'                 x1  first @ 006FC0E8
+  '[skill]'                                       x1  first @ 006C8DB4
+  '[sky_catle]'                                   x1  first @ 006C8048
+  '[sleep resistance]'                            x1  first @ 006FAD70
+  '[sleep]'                                       x1  first @ 006FAB90
+  '[slide]'                                       x1  first @ 006FBED0
+  '[slow resistance]'                             x1  first @ 006FAE14
+  '[slow]'                                        x1  first @ 006FABDC
+  '[small face]'                                  x1  first @ 006FBABC
+  '[solve message]'                               x1  first @ 006FBCA0
+  '[sound]'                                       x1  first @ 006FC4E0
+  '[spawn boss index]'                            x1  first @ 006FA4F4
+  '[spawn common champion index]'                 x1  first @ 006FA528
+  '[spawn common monster index]'                  x1  first @ 006FA548
+  '[spawn prob]'                                  x1  first @ 006FC798
+  '[spawn step max]'                              x1  first @ 006FA4E0
+  '[spawn step resource pool]'                    x1  first @ 006FA4C4
+  '[spawn super champion index]'                  x1  first @ 006FA508
+  '[special passive object]'                      x1  first @ 006FC498
+  '[speech on situation]'                         x1  first @ 006FC820
+  '[speech]'                                      x1  first @ 006FB9C0
+  '[spirit]'                                      x1  first @ 006FC72C
+  '[stackable type]'                              x1  first @ 006FA950
+  '[stamina recovery cost]'                       x1  first @ 006FB6E4
+  '[start level]'                                 x1  first @ 006FCC74
+  '[start map]'                                   x1  first @ 006FA660
+  '[static data]'                                 x1  first @ 006FC07C
+  '[steel learning skill]'                        x1  first @ 006FC1AC
+  '[stone resistance]'                            x1  first @ 006FAD84
+  '[stone]'                                       x1  first @ 006FAB98
+  '[stop]'                                        x1  first @ 006FBFB8
+  '[storage]'                                     x1  first @ 006C8DD0
+  '[straight line]'                               x1  first @ 006FBFA8
+  '[string data]'                                 x1  first @ 006FA844
+  '[string]'                                      x1  first @ 006F74E0
+  '[stuck prob increase]'                         x1  first @ 006FC2B4
+  '[stuck resistance]'                            x1  first @ 006FACDC
+  '[stuck]'                                       x1  first @ 006FAAE8
+  '[stuckbonus on damage]'                        x1  first @ 006FC900
+  '[stun resistance]'                             x1  first @ 006FADD8
+  '[stun]'                                        x1  first @ 006FABBC
+  '[sub type]'                                    x1  first @ 006F74F8
+  '[summon skill status up rate]'                 x1  first @ 006FCAE4
+  '[summoned monster status up rate]'             x1  first @ 006C47E0
+  '[super champion drop item]'                    x1  first @ 006FC8A0
+  '[super champion exp const]'                    x1  first @ 006FA3B8
+  '[super champion item drop list]'               x1  first @ 006FA340
+  '[super champion item drop prob]'               x1  first @ 006FA424
+  '[super champion]'                              x1  first @ 006FC4B4
+  '[superarmor on attack]'                        x1  first @ 006FCABC
+  '[swordman]'                                    x1  first @ 006C5E0C
+  '[table]'                                       x1  first @ 006FB5F4
+  '[talk end]'                                    x1  first @ 006CB96C
+  '[talk name]'                                   x1  first @ 006CB9F0
+  '[talk start]'                                  x1  first @ 006CB978
+  '[targeting attacker]'                          x1  first @ 006FC9E8
+  '[targeting downed]'                            x1  first @ 006FC934
+  '[targeting from direction]'                    x1  first @ 006FC9CC
+  '[targeting high HP]'                           x1  first @ 006FCA28
+  '[targeting high level]'                        x1  first @ 006FCA54
+  '[targeting low HP]'                            x1  first @ 006FCA14
+  '[targeting low level]'                         x1  first @ 006FCA3C
+  '[targeting low magical attack]'                x1  first @ 006FC968
+  '[targeting low magical defense]'               x1  first @ 006FC948
+  '[targeting low physical attack]'               x1  first @ 006FC9AC
+  '[targeting low physical defense]'              x1  first @ 006FC988
+  '[targeting nearest]'                           x1  first @ 006FCA00
+  '[targeting on attack]'                         x1  first @ 006FCA84
+  '[targeting on damage]'                         x1  first @ 006FCA6C
+  '[targeting time term]'                         x1  first @ 006FCA9C
+  '[tau]'                                         x1  first @ 006FC678
+  '[test user number]'                            x1  first @ 006C8D90
+  '[throw]'                                       x1  first @ 006FA928
+  '[tile type]'                                   x1  first @ 006FC440
+  '[tile]'                                        x1  first @ 006FC5A4
+  '[time table]'                                  x1  first @ 006FB434
+  '[title name]'                                  x1  first @ 006FB264
+  '[title]'                                       x1  first @ 006C8C70
+  '[town movable area]'                           x1  first @ 006FC528
+  '[trade delete]'                                x1  first @ 006FA9A8
+  '[trade]'                                       x1  first @ 006FA9B8
+  '[transparent value]'                           x1  first @ 006FBEB0
+  '[trap]'                                        x1  first @ 006FC404
+  '[tutorial message]'                            x1  first @ 006C477C
+  '[type]'                                        x1  first @ 006FB5C0
+  '[undead]'                                      x1  first @ 006FC740
+  '[upgrade item]'                                x1  first @ 006FBA18
+  '[usable job]'                                  x1  first @ 006FA964
+  '[use wav]'                                     x1  first @ 006FA860
+  '[user index]'                                  x1  first @ 006C8D80
+  '[value]'                                       x1  first @ 006FA898
+  '[vanish]'                                      x1  first @ 006FBEC4
+  '[variation]'                                   x1  first @ 006FB02C
+  '[version]'                                     x1  first @ 006FB90C
+  '[virtual movable area]'                        x1  first @ 006FC510
+  '[waist avatar]'                                x1  first @ 006FB280
+  '[waist]'                                       x1  first @ 006FB238
+  '[wait]'                                        x1  first @ 006CB964
+  '[waiting motion]'                              x1  first @ 006FB1F0
+  '[walk motion]'                                 x1  first @ 006FCC28
+  '[warlike]'                                     x1  first @ 006FC928
+  '[warroom equalization]'                        x1  first @ 006FB630
+  '[warroom map index]'                           x1  first @ 006FA640
+  '[warroom slave hp equalization]'               x1  first @ 006FB610
+  '[waste]'                                       x1  first @ 006FA948
+  '[water element]'                               x1  first @ 006C5E38
+  '[water resistance]'                            x1  first @ 006FAE6C
+  '[weapon damage apply]'                         x1  first @ 006FC328
+  '[weapon hit info]'                             x1  first @ 006FCCB8
+  '[weapon shop]'                                 x1  first @ 006FBD00
+  '[weapon wav]'                                  x1  first @ 006FCCCC
+  '[weapon]'                                      x1  first @ 006FB274
+  '[weaving]'                                     x1  first @ 0073AFE4
+  '[weight]'                                      x1  first @ 006FA974
+  '[width]'                                       x1  first @ 006FCB48
+  '[worldmap info]'                               x1  first @ 006FA744
+  '[wrist]'                                       x1  first @ 006FB224
+  '[x axis]'                                      x1  first @ 006FBFE4
+  '[y axis]'                                      x1  first @ 006FBFD8
+  '[z axis]'                                      x1  first @ 006FBFCC
+
+### 2) stop/pause/freeze/hold/slow/wait 关键词字符串（len>=5）
+  b'.?AVCNAntiFreezePotion@@'                                   x1  first @ 0079238C
+  b'.?AVCNFreezingLuna@@'                                       x1  first @ 0079439C
+  b';Common/ActiveStatus/Animation/Freeze3.ani'                 x1  first @ 006CB44B
+  b'@@UDP STOP - CNPvpRoom::setMyRoom 1'                        x1  first @ 006CADC0
+  b'@@UDP STOP - CNWarRoom::setMyRoom 1'                        x1  first @ 006CAEB8
+  b'@@UDP STOP - ENUM_NOTIPACKET_PARTY_INFO 1'                  x1  first @ 00729BAC
+  b'@@UDP STOP - onChangeModule(), MODULE_TYPE_MAIN_GAME || MODU'  x1  first @ 006C2C18
+  b'@@UDP STOP - onChangeModule(), MODULE_TYPE_PVP 1'           x1  first @ 006C2CB4
+  b'@@UDP STOP - onChangeModule(), MODULE_TYPE_WARROOM 1'       x1  first @ 006C2C7C
+  b'Common/ActiveStatus/Animation/Freeze1.ani'                  x1  first @ 006CB4A4
+  b'Common/ActiveStatus/Animation/Freeze2.ani'                  x1  first @ 006CB478
+  b'Common/ActiveStatus/Animation/FreezeDie.ani'                x1  first @ 0073A86C
+  b'Common/ActiveStatus/Animation/Hold.ani'                     x1  first @ 006CB754
+  b'Common/ActiveStatus/Animation/Slow.ani'                     x1  first @ 006CB72C
+  b'Common/ActiveStatus/Particle/FreezeParticle.ptl'            x1  first @ 006C4F18
+  b'FROZEN'                                                     x1  first @ 0072D528
+  b'FROZEN_DIE'                                                 x1  first @ 0073A860
+  b'Freeze'                                                     x1  first @ 0073B1A8
+  b'STOP SOUND'                                                 x1  first @ 006C2C0C
+  b'[ACTIVESTATUS_TOLERANCE_FREEZE]'                            x1  first @ 006FA098
+  b'[freeze resistance]'                                        x1  first @ 006FAE00
+  b'[freeze]'                                                   x1  first @ 006FABD0
+  b'[hold resistance]'                                          x1  first @ 006FACB0
+  b'[hold]'                                                     x1  first @ 006FAB48
+  b'[onAttack-slow]'                                            x1  first @ 0073AD04
+  b'[slow resistance]'                                          x1  first @ 006FAE14
+  b'[slow]'                                                     x1  first @ 006FABDC
+  b'[stop]'                                                     x1  first @ 006FBFB8
+
+### 3) shake/hit/crit 相关字符串（对照组，应含已知 [shake screen]）
+  b'.?AVCNWindShaker@@'                                         x1  first @ 00793F28
+  b'466>Combo, Union Hit, Aerial'                               x1  first @ 009DAE88
+  b'AMOR_HIT'                                                   x1  first @ 007316F0
+  b'BUNKER_HIT'                                                 x1  first @ 0073DA44
+  b'CLAY_HIT'                                                   x1  first @ 0073B824
+  b'CRITICAL : ENUM_NOTIPACKET_PLAY_RESULT '                    x1  first @ 00729338
+  b'CRITICAL ERORR : APPENDAGE ID %d'                           x1  first @ 0073A1B0
+  b'CRITICAL ERROR : '                                          x47  first @ 006C48B0
+  b'CRITICAL ERROR : %d '                                       x1  first @ 006C44A8
+  b'CRITICAL ERROR : 0'                                         x1  first @ 0072B988
+  b'CRITICAL ERROR : CHARACTER CREATE FAIL! %d'                 x1  first @ 0073E0C8
+  b'CRITICAL ERROR : CNRDObjectManager::receiveMonsterAIConditio'  x1  first @ 006C73E8
+  b'CRITICAL ERROR : CNRDSkill::flushSkillParameter - skill %d i'  x1  first @ 006C8900
+  b'CRITICAL ERROR : IRDMonster::setState() - STATE_DIE '       x1  first @ 006F98D8
+  b'CRITICAL ERROR : JUMP STATE '                               x1  first @ 006F7BC0
+  b'CRITICAL ERROR : NPC '                                      x1  first @ 0073B034
+  b'CRITICAL ERROR : SUBTYPE %d'                                x1  first @ 006F6E7C
+  b'CRITICAL ERROR : WORLD MAP LOAD FAIL %d'                    x1  first @ 006C6DD0
+  b'CRITICAL ERROR! '                                           x1  first @ 006C6278
+  b'CRITICAL ERROR! : '                                         x1  first @ 006C6C38
+  b'CRITICAL ERROR! : WARROOM : '                               x1  first @ 006C40E0
+  b'CRITICAL_UP'                                                x1  first @ 0073A324
+  b'CRITIcAL ERROR : '                                          x1  first @ 00728EC0
+  b'Common/Etc/Animation/Shake1.ani'                            x1  first @ 006C794C
+  b'Common/Etc/Animation/Shake2.ani'                            x1  first @ 006C792C
+  b'Common/HitEffect/Animation/CriticalHit.ani'                 x1  first @ 006F9B48
+  b'DeleteCriticalSection'                                      x1  first @ 0077D234
+  b'EnterCriticalSection'                                       x1  first @ 0077D2FE
+  b'FLYDRAGON_HIT'                                              x1  first @ 0072EFDC
+  b'HBCRITICAL ERROR : '                                        x1  first @ 006C62AE
+  b'HEAVEN_HIT'                                                 x1  first @ 0073858C
+  b'ICE_NIDDLE_HIT'                                             x1  first @ 0073B62C
+  b'IRON_HIT'                                                   x1  first @ 0073D850
+  b'InitializeCriticalSection'                                  x1  first @ 0077D218
+  b'InitializeCriticalSectionAndSpinCount'                      x1  first @ 00745854
+  b'JEWEL_HIT'                                                  x1  first @ 0072EEDC
+  b'KNIFE_HIT'                                                  x1  first @ 0072F858
+  b'LeaveCriticalSection'                                       x1  first @ 0077D2E6
+  b'MACHINEGUN_OVERHIT'                                         x1  first @ 006F7E98
+  b'Rank %d, NewStyle %d, NewTechnic %d, NewHit %d, NewRank %d'  x1  first @ 007293AC
+  b'SCORE_UNIONHIT'                                             x1  first @ 006CB134
+  b'SHAKE_WAVE'                                                 x1  first @ 0073CB6C
+  b'SIZZLE_HIT'                                                 x1  first @ 0073E900
+  b'SSTAR_HIT'                                                  x1  first @ 0073B6C0
+  b'STAFF_HIT'                                                  x1  first @ 00731564
+  b'TAU_GROUND_HIT'                                             x1  first @ 0072E718
+  b'TRAP_GRASS_HIT'                                             x1  first @ 00723FF8
+  b'UPPER_HIT'                                                  x1  first @ 00731244
+  b'WZ_DASH_HIT'                                                x1  first @ 00738570
+  b'WZ_HEAVEN_HIT'                                              x1  first @ 0073857C
+  b'WZ_PRE_HEAVENHIT'                                           x1  first @ 00738EA4
+  b'[CRITICAL]'                                                 x1  first @ 006F9DF4
+  b'[critical hit]'                                             x1  first @ 006FC2CC
+  b'[hit down]'                                                 x1  first @ 006FC258
+  b'[hit horizon]'                                              x1  first @ 006FC264
+  b'[hit info]'                                                 x1  first @ 006FC24C
+  b'[hit lift up]'                                              x1  first @ 006FC274
+  b'[hit recovery]'                                             x1  first @ 006FAC1C
+  b'[hit wav]'                                                  x1  first @ 006FC298
+  b'[magical critical hit]'                                     x1  first @ 006FAAF0
+  b'[physical critical hit]'                                    x1  first @ 006FAB08
+  b'[shake screen]'                                             x1  first @ 006FC048
+  b'[weapon hit info]'                                          x1  first @ 006FCCB8

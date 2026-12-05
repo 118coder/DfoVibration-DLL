@@ -1,0 +1,59 @@
+==========================================================================================
+A. 状态串精确起始 VA 校验
+  VICTORY_UP_LOOP          : VA=00724A30
+  DEFEAT_DOWN_LOOP         : VA=00724A1C
+  RESULT_COME              : VA=00724A10
+  RANK_UP                  : VA=00724A40
+  R_STAGE_FINALE           : VA=006F9A94
+  RESULT_SCORE_UP_LOOP     : VA=006C8880
+  RESULT_CHARACTER         : VA=006C8898
+  COUNT_DOWN               : VA=006CBA24
+  HK_STYLE                 : NOT FOUND (as standalone)
+  HK_TECHNIC               : VA=006C3980
+  HK1_COUNT_1              : VA=006C78AC
+  HK1_COUNT_2              : VA=006C78B8
+  HK1_COUNT_3              : VA=006C78C4
+  HK1_FIGHT                : VA=006C78A0
+  R_HK2_1GOOD              : VA=006C3A9C
+  R_HK2_2GOOD              : VA=006C3A90
+  R_HK2_3GOOD              : VA=006C3A84
+  R_ALL_KILL               : NOT FOUND (as standalone)
+  R_FAINT                  : NOT FOUND (as standalone)
+
+==========================================================================================
+B. 引用状态串的指令 + 其后最近的 call（发送器候选）
+  .text 指令总数: 207823
+  VICTORY_UP_LOOP          site=0054FD87 push               -> call 00432EA0
+  DEFEAT_DOWN_LOOP         site=0054FDA7 push               -> call 00432EA0
+  RESULT_COME              site=0054F5D3 push               -> call 00432EA0
+  RANK_UP                  site=0054FD74 push               -> call 00432EA0
+  R_STAGE_FINALE           site=004E45BB push               -> call 00432EA0
+  RESULT_SCORE_UP_LOOP     site=00477DD7 push               -> call 00432EA0
+  RESULT_CHARACTER         site=00477CC5 push               -> call 00432EA0
+  RESULT_CHARACTER         site=00477DC4 push               -> call 00432EA0
+  RESULT_CHARACTER         site=0054FC00 push               -> call 00432EA0
+  COUNT_DOWN               site=0049C368 push               -> call 00432EA0
+  HK_TECHNIC               site=00426ABD push               -> call 00698F90
+  HK1_COUNT_1              site=00467059 push               -> call 00432EA0
+  HK1_COUNT_2              site=00467031 push               -> call 00432EA0
+  HK1_COUNT_3              site=00467009 push               -> call 00432EA0
+  HK1_FIGHT                site=00467081 push               -> call 00432EA0
+  R_HK2_1GOOD              site=00428162 push               -> call 00432EA0
+  R_HK2_2GOOD              site=0042818C push               -> call 00432EA0
+  R_HK2_3GOOD              site=004281B6 push               -> call 00432EA0
+
+  --- call 目标按引用的状态串数排序（第一名 = 统一事件发送器候选）---
+   00432EA0  n=15  ['COUNT_DOWN', 'DEFEAT_DOWN_LOOP', 'HK1_COUNT_1', 'HK1_COUNT_2', 'HK1_COUNT_3', 'HK1_FIGHT', 'RANK_UP', 'RESULT_CHARACTER', 'RESULT_COME', 'RESULT_SCORE_UP_LOOP', 'R_HK2_1GOOD', 'R_HK2_2GOOD', 'R_HK2_3GOOD', 'R_STAGE_FINALE', 'VICTORY_UP_LOOP']
+   00698F90  n=1  ['HK_TECHNIC']
+
+==========================================================================================
+C. 结构同构签名搜索（ACT1/ACT4 共有入口前 8 字节）
+  SENDER(ACT1/ACT4)      hits=17  00409080 0042C820 00432EA0 004425F0 004426A0 00442710 00483F40 00486690 0048BA30 00495A10 0049DD80 004B04B0
+  BROADCAST(ACT1/ACT4)   hits=9  0044C410 004581C0 004971B0 004E4950 00554510 0058C840 005BDCD0 00602C40 00678F95
+  CAMSHAKE(ACT1/ACT4)    hits=12  00422670 0042F160 004372E0 0048F700 00492030 0049A320 004ECFE0 004F50F0 00528140 00528390 00591450 00592920
+  DMGFONT(ACT4)          hits=0  
+  DMGFONT(ACT1)          hits=0  
+  NOTIFY38(ACT4)         hits=0  
+  NOTIFY38(ACT1)         hits=0  
+  ACCUM(ACT1)            hits=5  00425500 004541B0 004D49E0 00610F90 0069B590
+  RESULT(ACT1)           hits=0  

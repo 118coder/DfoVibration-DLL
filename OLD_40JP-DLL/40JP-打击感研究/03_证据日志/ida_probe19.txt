@@ -1,0 +1,19 @@
+### sub_4B3DF0 本体
+_DWORD *__thiscall sub_4B3DF0(_DWORD *this, int a2, int a3, int a4, int a5, int a6)
+{
+  sub_4B1030();
+  *this = &CNChangeStatus::`vftable';
+  *(this + 21) = 0;
+  *(this + 22) = 0;
+  *(this + 23) = 0;
+  *(this + 28) = 0;
+  *(this + 29) = 0;
+  *(this + 30) = 0;
+  sub_5F76F0(this);
+  sub_5F7720(a2, a3, a4, a5, a6);
+  return this;
+}
+
+
+### sub_4B3DF0 代码调用点=58 函数=15
+   004B4170 004C2A30 00510F30 0051AF50 0051BA00 00538FD0 0059A580 005A4460 005BD2A0 005D4E30 005D4EF0 005EFBD0 005F10C0 0061B260 0064AC30

@@ -1,0 +1,1110 @@
+### func 0051BA00  xrefs=1  size=25733  entry=55 8b ec 6a ff 64 a1 00 00 00 00 68
+// bad sp value at call has been detected, the output may be wrong!
+int __usercall sub_51BA00@<eax>(int a1@<edx>, int a2@<ecx>, int a3@<ebx>, int a4, int a5)
+{
+  struct _EXCEPTION_REGISTRATION_RECORD *ExceptionList; // eax
+  void *v6; // esp
+  char v8; // si
+  int v9; // eax
+  int v10; // esi
+  int v11; // eax
+  double v12; // st7
+  int result; // eax
+  int v14; // eax
+  int v15; // esi
+  int v16; // eax
+  int v17; // eax
+  int v18; // esi
+  int v19; // eax
+  int v20; // eax
+  int v21; // esi
+  int v22; // eax
+  int v23; // esi
+  int v24; // eax
+  int v25; // eax
+  char *v26; // ecx
+  int v27; // eax
+  int v28; // eax
+  int v29; // eax
+  int v30; // esi
+  int v31; // eax
+  int v32; // eax
+  int v33; // eax
+  int v34; // eax
+  int v35; // eax
+  int v36; // eax
+  int v37; // eax
+  int v38; // eax
+  int v39; // eax
+  int v40; // eax
+  int v41; // eax
+  int v42; // eax
+  int v43; // eax
+  int v44; // eax
+  int v45; // esi
+  int v46; // eax
+  int v47; // esi
+  int v48; // eax
+  int v49; // eax
+  int v50; // esi
+  int v51; // eax
+  int v52; // esi
+  int v53; // eax
+  int v54; // esi
+  int v55; // eax
+  int v56; // esi
+  int v57; // eax
+  int v58; // esi
+  int v59; // eax
+  int v60; // eax
+  int v61; // eax
+  int v62; // esi
+  int v63; // eax
+  int v64; // eax
+  int v65; // eax
+  int v66; // eax
+  int v67; // esi
+  int v68; // eax
+  int v69; // eax
+  int v70; // eax
+  int v71; // eax
+  int v72; // eax
+  int v73; // eax
+  int v74; // eax
+  int v75; // edi
+  int v76; // eax
+  int v77; // eax
+  int v78; // eax
+  char *v79; // ecx
+  int v80; // eax
+  int v81; // eax
+  int v82; // eax
+  int v83; // eax
+  int v84; // eax
+  int v85; // eax
+  int v86; // eax
+  int v87; // eax
+  int v88; // eax
+  int v89; // eax
+  int v90; // eax
+  int v91; // eax
+  int v92; // eax
+  int v93; // eax
+  int v94; // eax
+  int v95; // eax
+  int v96; // eax
+  int v97; // eax
+  int v98; // eax
+  int v99; // eax
+  int v100; // eax
+  char *v101; // ecx
+  int v102; // eax
+  int v103; // esi
+  int v104; // eax
+  int v105; // eax
+  int v106; // eax
+  int v107; // esi
+  void *v108; // eax
+  int v109; // eax
+  int v110; // eax
+  int v111; // eax
+  int v112; // eax
+  int v113; // eax
+  int v114; // eax
+  int v115; // eax
+  char *v116; // ecx
+  int v117; // eax
+  int v118; // eax
+  int v119; // eax
+  int v120; // eax
+  int v121; // eax
+  int v122; // eax
+  int v123; // eax
+  int v124; // eax
+  int v125; // eax
+  int v126; // eax
+  int v127; // eax
+  int v128; // eax
+  int v129; // eax
+  int v130; // eax
+  int v131; // eax
+  int v132; // eax
+  int v133; // eax
+  int v134; // eax
+  int v135; // eax
+  int v136; // eax
+  int v137; // eax
+  int v138; // eax
+  int v139; // eax
+  int v140; // eax
+  int v141; // eax
+  int v142; // eax
+  int v143; // eax
+  void *v144; // eax
+  int v145; // eax
+  int v146; // eax
+  int v147; // eax
+  int v148; // eax
+  int v149; // eax
+  int v150; // eax
+  int v151; // eax
+  int v152; // eax
+  int v153; // eax
+  int v154; // eax
+  int v155; // eax
+  int v156; // eax
+  int v157; // eax
+  int v158; // eax
+  int v159; // eax
+  int v160; // eax
+  int v161; // eax
+  int v162; // eax
+  int v163; // eax
+  int v164; // eax
+  int v165; // eax
+  int v166; // edi
+  int v167; // eax
+  double v168; // st7
+  int v169; // eax
+  int v170; // eax
+  int v171; // eax
+  int v172; // eax
+  int v173; // eax
+  int v174; // eax
+  int v175; // eax
+  int v176; // eax
+  int v177; // eax
+  int v178; // eax
+  char *v179; // ecx
+  int v180; // eax
+  int v181; // eax
+  int v182; // eax
+  int v183; // eax
+  int v184; // eax
+  int v185; // eax
+  int v186; // eax
+  int v187; // eax
+  int v188; // eax
+  int v189; // eax
+  int v190; // eax
+  int v191; // eax
+  int v192; // eax
+  int v193; // eax
+  int v194; // eax
+  int v195; // eax
+  int v196; // eax
+  int v197; // eax
+  int v198; // eax
+  int v199; // eax
+  int v200; // eax
+  void *v201; // eax
+  int v202; // eax
+  int v203; // eax
+  int v204; // eax
+  int v205; // eax
+  int v206; // eax
+  int v207; // eax
+  int v208; // eax
+  int v209; // eax
+  void *v210; // eax
+  int v211; // eax
+  void *v212; // eax
+  int v213; // eax
+  int v214; // eax
+  int v215; // eax
+  int v216; // eax
+  int v217; // eax
+  int v218; // eax
+  int v219; // eax
+  int v220; // eax
+  int v221; // eax
+  int v222; // eax
+  int v223; // eax
+  int v224; // [esp-1Ch] [ebp-281Ch]
+  int v225; // [esp-1Ch] [ebp-281Ch]
+  int v226; // [esp-18h] [ebp-2818h] BYREF
+  int v227; // [esp-14h] [ebp-2814h]
+  int v228; // [esp-10h] [ebp-2810h]
+  int v229; // [esp-Ch] [ebp-280Ch]
+  char v230; // [esp+0h] [ebp-2800h] BYREF
+  _BYTE v231[60]; // [esp+3Ch] [ebp-27C4h] BYREF
+  _BYTE v232[60]; // [esp+78h] [ebp-2788h] BYREF
+  _BYTE v233[60]; // [esp+B4h] [ebp-274Ch] BYREF
+  _BYTE v234[60]; // [esp+F0h] [ebp-2710h] BYREF
+  _BYTE v235[60]; // [esp+12Ch] [ebp-26D4h] BYREF
+  char v236; // [esp+168h] [ebp-2698h] BYREF
+  _BYTE v237[60]; // [esp+1A4h] [ebp-265Ch] BYREF
+  _BYTE v238[60]; // [esp+1E0h] [ebp-2620h] BYREF
+  _BYTE v239[60]; // [esp+21Ch] [ebp-25E4h] BYREF
+  _BYTE v240[60]; // [esp+258h] [ebp-25A8h] BYREF
+  _BYTE v241[60]; // [esp+294h] [ebp-256Ch] BYREF
+  _BYTE v242[60]; // [esp+2D0h] [ebp-2530h] BYREF
+  _BYTE v243[60]; // [esp+30Ch] [ebp-24F4h] BYREF
+  _BYTE v244[60]; // [esp+348h] [ebp-24B8h] BYREF
+  _BYTE v245[60]; // [esp+384h] [ebp-247Ch] BYREF
+  _BYTE v246[60]; // [esp+3C0h] [ebp-2440h] BYREF
+  _BYTE v247[60]; // [esp+3FCh] [ebp-2404h] BYREF
+  _BYTE v248[60]; // [esp+438h] [ebp-23C8h] BYREF
+  _BYTE v249[60]; // [esp+474h] [ebp-238Ch] BYREF
+  _BYTE v250[60]; // [esp+4B0h] [ebp-2350h] BYREF
+  _BYTE v251[60]; // [esp+4ECh] [ebp-2314h] BYREF
+  _BYTE v252[60]; // [esp+528h] [ebp-22D8h] BYREF
+  char v253; // [esp+564h] [ebp-229Ch] BYREF
+  _BYTE v254[60]; // [esp+5A0h] [ebp-2260h] BYREF
+  _BYTE v255[60]; // [esp+5DCh] [ebp-2224h] BYREF
+  _BYTE v256[60]; // [esp+618h] [ebp-21E8h] BYREF
+  _BYTE v257[60]; // [esp+654h] [ebp-21ACh] BYREF
+  _BYTE v258[60]; // [esp+690h] [ebp-2170h] BYREF
+  _BYTE v259[60]; // [esp+6CCh] [ebp-2134h] BYREF
+  _BYTE v260[60]; // [esp+708h] [ebp-20F8h] BYREF
+  _BYTE v261[60]; // [esp+744h] [ebp-20BCh] BYREF
+  _BYTE v262[60]; // [esp+780h] [ebp-2080h] BYREF
+  _BYTE v263[60]; // [esp+7BCh] [ebp-2044h] BYREF
+  _BYTE v264[60]; // [esp+7F8h] [ebp-2008h] BYREF
+  _BYTE v265[60]; // [esp+834h] [ebp-1FCCh] BYREF
+  _BYTE v266[60]; // [esp+870h] [ebp-1F90h] BYREF
+  _BYTE v267[60]; // [esp+8ACh] [ebp-1F54h] BYREF
+  _BYTE v268[60]; // [esp+8E8h] [ebp-1F18h] BYREF
+  _BYTE v269[60]; // [esp+924h] [ebp-1EDCh] BYREF
+  _BYTE v270[60]; // [esp+960h] [ebp-1EA0h] BYREF
+  _BYTE v271[60]; // [esp+99Ch] [ebp-1E64h] BYREF
+  _BYTE v272[60]; // [esp+9D8h] [ebp-1E28h] BYREF
+  _BYTE v273[60]; // [esp+A14h] [ebp-1DECh] BYREF
+  _BYTE v274[60]; // [esp+A50h] [ebp-1DB0h] BYREF
+  _BYTE v275[60]; // [esp+A8Ch] [ebp-1D74h] BYREF
+  _BYTE v276[60]; // [esp+AC8h] [ebp-1D38h] BYREF
+  _BYTE v277[60]; // [esp+B04h] [ebp-1CFCh] BYREF
+  _BYTE v278[60]; // [esp+B40h] [ebp-1CC0h] BYREF
+  _BYTE v279[60]; // [esp+B7Ch] [ebp-1C84h] BYREF
+  _BYTE v280[60]; // [esp+BB8h] [ebp-1C48h] BYREF
+  char v281; // [esp+BF4h] [ebp-1C0Ch] BYREF
+  _BYTE v282[60]; // [esp+C30h] [ebp-1BD0h] BYREF
+  _BYTE v283[60]; // [esp+C6Ch] [ebp-1B94h] BYREF
+  _BYTE v284[60]; // [esp+CA8h] [ebp-1B58h] BYREF
+  char v285; // [esp+CE4h] [ebp-1B1Ch] BYREF
+  _BYTE v286[60]; // [esp+D20h] [ebp-1AE0h] BYREF
+  _BYTE v287[60]; // [esp+D5Ch] [ebp-1AA4h] BYREF
+  _BYTE v288[60]; // [esp+D98h] [ebp-1A68h] BYREF
+  _BYTE v289[60]; // [esp+DD4h] [ebp-1A2Ch] BYREF
+  _BYTE v290[60]; // [esp+E10h] [ebp-19F0h] BYREF
+  _BYTE v291[60]; // [esp+E4Ch] [ebp-19B4h] BYREF
+  _BYTE v292[60]; // [esp+E88h] [ebp-1978h] BYREF
+  _BYTE v293[60]; // [esp+EC4h] [ebp-193Ch] BYREF
+  _BYTE v294[60]; // [esp+F00h] [ebp-1900h] BYREF
+  _BYTE v295[60]; // [esp+F3Ch] [ebp-18C4h] BYREF
+  _BYTE v296[60]; // [esp+F78h] [ebp-1888h] BYREF
+  _BYTE v297[60]; // [esp+FB4h] [ebp-184Ch] BYREF
+  _BYTE v298[60]; // [esp+FF0h] [ebp-1810h] BYREF
+  _BYTE v299[60]; // [esp+102Ch] [ebp-17D4h] BYREF
+  _BYTE v300[60]; // [esp+1068h] [ebp-1798h] BYREF
+  _BYTE v301[60]; // [esp+10A4h] [ebp-175Ch] BYREF
+  _BYTE v302[60]; // [esp+10E0h] [ebp-1720h] BYREF
+  _BYTE v303[60]; // [esp+111Ch] [ebp-16E4h] BYREF
+  _BYTE v304[60]; // [esp+1158h] [ebp-16A8h] BYREF
+  _BYTE v305[60]; // [esp+1194h] [ebp-166Ch] BYREF
+  _BYTE v306[60]; // [esp+11D0h] [ebp-1630h] BYREF
+  _BYTE v307[60]; // [esp+120Ch] [ebp-15F4h] BYREF
+  _BYTE v308[60]; // [esp+1248h] [ebp-15B8h] BYREF
+  _BYTE v309[60]; // [esp+1284h] [ebp-157Ch] BYREF
+  char v310; // [esp+12C0h] [ebp-1540h] BYREF
+  _BYTE v311[60]; // [esp+12FCh] [ebp-1504h] BYREF
+  _BYTE v312[60]; // [esp+1338h] [ebp-14C8h] BYREF
+  _BYTE v313[60]; // [esp+1374h] [ebp-148Ch] BYREF
+  _BYTE v314[60]; // [esp+13B0h] [ebp-1450h] BYREF
+  _BYTE v315[60]; // [esp+13ECh] [ebp-1414h] BYREF
+  _BYTE v316[60]; // [esp+1428h] [ebp-13D8h] BYREF
+  _BYTE v317[60]; // [esp+1464h] [ebp-139Ch] BYREF
+  char v318; // [esp+14A0h] [ebp-1360h] BYREF
+  _BYTE v319[60]; // [esp+14DCh] [ebp-1324h] BYREF
+  _BYTE v320
+
+### func 00653120  xrefs=1  size=5537  entry=8b 44 24 04 83 ec 38 85 c0 53 0f 84
+int __cdecl sub_653120(unsigned __int8 **a1, int a2)
+{
+  int *v2; // ebx
+  unsigned int v3; // edx
+  unsigned int v4; // ebp
+  unsigned __int8 *v5; // esi
+  unsigned int v6; // edi
+  unsigned int v7; // eax
+  int v8; // ecx
+  int result; // eax
+  int v10; // edx
+  int v11; // eax
+  unsigned __int8 v12; // cl
+  unsigned int v13; // ecx
+  int v14; // eax
+  int v15; // edx
+  _DWORD *v16; // ecx
+  int v17; // edx
+  int v18; // ecx
+  int v19; // edx
+  int v20; // ecx
+  int v21; // edx
+  int v22; // ecx
+  int v23; // ecx
+  unsigned int v24; // ecx
+  int v25; // edx
+  int v26; // edx
+  int v27; // edi
+  unsigned int v28; // edx
+  int v29; // edi
+  int v30; // eax
+  unsigned int v31; // ecx
+  int v32; // edx
+  int v33; // ecx
+  unsigned int v34; // edx
+  unsigned int v35; // ecx
+  int v36; // ecx
+  unsigned int v37; // ecx
+  int v38; // edx
+  int v39; // ecx
+  unsigned int v40; // edx
+  unsigned int v41; // ecx
+  int v42; // ecx
+  int v43; // edx
+  int v44; // eax
+  int v45; // eax
+  int v46; // edx
+  unsigned __int16 v47; // dx
+  int v48; // eax
+  int v49; // eax
+  int v50; // ecx
+  int v51; // edx
+  int v52; // ecx
+  unsigned int v53; // eax
+  unsigned int v54; // ebp
+  int v55; // ecx
+  int v56; // edx
+  int v57; // ecx
+  unsigned int v58; // ecx
+  unsigned int v59; // edx
+  int v60; // edx
+  int v61; // ecx
+  unsigned int v62; // eax
+  char v63; // dl
+  unsigned int v64; // ecx
+  unsigned int v65; // edx
+  int v66; // edx
+  char v67; // cl
+  unsigned int v68; // ecx
+  unsigned int v69; // edx
+  unsigned int v70; // ecx
+  int v71; // edx
+  unsigned int v72; // ecx
+  int v73; // edx
+  int v74; // ecx
+  int v75; // edx
+  int v76; // ecx
+  int v77; // ecx
+  int v78; // edx
+  int v79; // edx
+  unsigned int v80; // eax
+  int v81; // edi
+  int v82; // edx
+  unsigned int v83; // eax
+  __int16 v84; // dx
+  int v85; // edx
+  int v86; // ecx
+  char *v87; // ecx
+  unsigned int v88; // edx
+  unsigned int v89; // edx
+  _BYTE *v90; // edx
+  int v91; // edx
+  int v92; // ecx
+  int v93; // edx
+  unsigned int v94; // ecx
+  int v95; // edx
+  int v96; // ecx
+  _BYTE *v97; // edx
+  int v98; // edx
+  int v99; // ecx
+  int v100; // edx
+  unsigned int v101; // ecx
+  int v102; // edx
+  int v103; // ecx
+  unsigned int v104; // ecx
+  unsigned int v105; // ecx
+  unsigned int v106; // edx
+  int v107; // edx
+  char *v108; // edx
+  char *v109; // ecx
+  bool v110; // zf
+  char *v111; // ecx
+  int v112; // edx
+  unsigned int v113; // ecx
+  int v114; // edx
+  int v115; // edx
+  int v116; // eax
+  int v117; // ecx
+  unsigned __int16 v118; // dx
+  int v119; // edx
+  int v120; // eax
+  unsigned int v121; // ebp
+  unsigned int v122; // edi
+  unsigned __int8 *v123; // edx
+  int v124; // eax
+  int v125; // eax
+  unsigned int i; // [esp+4h] [ebp-38h]
+  unsigned int v127; // [esp+8h] [ebp-34h]
+  unsigned __int8 *v128; // [esp+Ch] [ebp-30h]
+  unsigned int v129; // [esp+10h] [ebp-2Ch]
+  unsigned int v130; // [esp+10h] [ebp-2Ch]
+  unsigned int v131; // [esp+10h] [ebp-2Ch]
+  unsigned int v132; // [esp+10h] [ebp-2Ch]
+  unsigned int v133; // [esp+10h] [ebp-2Ch]
+  int v134; // [esp+10h] [ebp-2Ch]
+  int v135; // [esp+10h] [ebp-2Ch]
+  int v136; // [esp+10h] [ebp-2Ch]
+  unsigned int v137; // [esp+10h] [ebp-2Ch]
+  unsigned int v138; // [esp+14h] [ebp-28h]
+  unsigned int v139; // [esp+18h] [ebp-24h] BYREF
+  char *v140; // [esp+1Ch] [ebp-20h]
+  int v141; // [esp+20h] [ebp-1Ch]
+  unsigned int v142; // [esp+24h] [ebp-18h]
+  int v143; // [esp+28h] [ebp-14h]
+  unsigned int v144; // [esp+2Ch] [ebp-10h]
+  unsigned int v145; // [esp+30h] [ebp-Ch]
+  unsigned int v146; // [esp+34h] [ebp-8h]
+
+  if ( a1 == nullptr )
+    return -2;
+  v2 = (int *)a1[7];
+  if ( v2 == nullptr || a1[3] == nullptr || *a1 == nullptr && a1[1] != nullptr )
+    return -2;
+  if ( *v2 == 11 )
+    *v2 = 12;
+  v3 = (unsigned int)a1[4];
+  v4 = v2[15];
+  v5 = *a1;
+  v6 = (unsigned int)a1[1];
+  v7 = v2[14];
+  v140 = (char *)a1[3];
+  v8 = *v2;
+  v138 = v3;
+  v128 = v5;
+  v127 = v6;
+  i = v7;
+  v145 = v6;
+  v142 = v3;
+  v143 = 0;
+  while ( 2 )
+  {
+    switch ( v8 )
+    {
+      case 0:
+        if ( v2[2] == 0 )
+        {
+          *v2 = 12;
+          goto LABEL_297;
+        }
+        for ( ; v4 < 0x10; v128 = v5 )
+        {
+          if ( v6 == 0 )
+            goto LABEL_304;
+          v10 = *v5 << v4;
+          --v6;
+          v4 += 8;
+          v127 = v6;
+          v7 += v10;
+          ++v5;
+          i = v7;
+        }
+        if ( (v2[2] & 2) != 0 && v7 == 35615 )
+        {
+          v4 = 0;
+          v2[6] = sub_655990(0, 0, 0);
+          LOWORD(v139) = -29921;
+          v2[6] = sub_655990(v2[6], &v139, 2);
+          i = 0;
+          *v2 = 1;
+          v7 = 0;
+          goto LABEL_297;
+        }
+        v11 = v2[8];
+        v2[4] = 0;
+        if ( v11 != 0 )
+          *(_DWORD *)(v11 + 48) = -1;
+        if ( (v2[2] & 1) == 0 || ((i >> 8) + ((unsigned __int8)i << 8)) % 0x1F != 0 )
+        {
+          a1[6] = "incorrect header check";
+          v7 = i;
+          goto LABEL_296;
+        }
+        v12 = i;
+        if ( (i & 0xF) != 8 )
+        {
+          a1[6] = "unknown compression method";
+          v7 = i;
+          goto LABEL_296;
+        }
+        i >>= 4;
+        v13 = (v12 >> 4) + 8;
+        v4 -= 4;
+        if ( v13 > v2[9] )
+        {
+          v7 = i;
+          a1[6] = "invalid window size";
+          goto LABEL_296;
+        }
+        v4 = 0;
+        v2[5] = 1 << v13;
+        v14 = sub_655460(0, 0, 0);
+        v2[6] = v14;
+        a1[12] = (unsigned __int8 *)v14;
+        *v2 = ~BYTE1(i) & 2 | 9;
+        i = 0;
+        v7 = 0;
+        goto LABEL_297;
+      case 1:
+        for ( ; v4 < 0x10; v128 = v5 )
+        {
+          if ( v6 == 0 )
+            goto LABEL_304;
+          v15 = *v5 << v4;
+          --v6;
+          v4 += 8;
+          v127 = v6;
+          v7 += v15;
+          ++v5;
+          i = v7;
+        }
+        v2[4] = v7;
+        if ( (_BYTE)v7 != 8 )
+        {
+          a1[6] = "unknown compression method";
+          goto LABEL_296;
+        }
+        if ( (v7 & 0xE000) != 0 )
+        {
+          a1[6] = "unknown header flags set";
+          goto LABEL_296;
+        }
+        v16 = (_DWORD *)v2[8];
+        if ( v16 != nullptr )
+          *v16 = (v7 & 0x100) != 0;
+        if ( (v2[4] & 0x200) != 0 )
+        {
+          LOWORD(v139) = i;
+          v2[6] = sub_655990(v2[6], &v139, 2);
+        }
+        v7 = 0;
+        v4 = 0;
+        *v2 = 2;
+        do
+        {
+LABEL_44:
+          if ( v6 == 0 )
+            goto LABEL_304;
+          v17 = *v5 << v4;
+          --v6;
+          v4 += 8;
+          v7 += v17;
+          ++v5;
+          i = v7;
+        }
+        while ( v4 < 0x20 );
+LABEL_46:
+        v18 = v2[8];
+        if ( v18 != 0 )
+          *(_DWORD *)(v18 + 4) = v7;
+        if ( (v2[4] & 0x200) != 0 )
+        {
+          v139 = i;
+          v2[6] = sub_655990(v2[6], &v139, 4);
+        }
+        v7 = 0;
+        v4 = 0;
+        *v2 = 3;
+        do
+        {
+LABEL_52:
+          if ( v6 == 0 )
+            goto LABEL_304;
+          v19 = *v5 << v4;
+          --v6
+
+### func 00679ABF  xrefs=2  size=677  entry=55 8b ec 8b 4d 08 33 c0 89 41 04 8b
+int __cdecl _raise_exc(ULONG_PTR Arguments, unsigned int *a2, DWORD dwExceptionCode, int a4, double *a5, double *a6)
+{
+  char v6; // cl
+  unsigned int *v7; // esi
+  char v8; // al
+  int v9; // eax
+  unsigned int *v10; // eax
+  unsigned int v11; // ecx
+  int v12; // eax
+  unsigned int *v13; // eax
+  unsigned int v14; // ecx
+  double *v15; // edi
+  int result; // eax
+  int v17; // ecx
+  int v18; // ecx
+  int v19; // ecx
+  unsigned int v20; // ecx
+  int v21; // ecx
+  int v22; // ecx
+  unsigned int v23; // ecx
+
+  *(_DWORD *)(Arguments + 4) = 0;
+  *(_DWORD *)(Arguments + 8) = 0;
+  *(_DWORD *)(Arguments + 12) = 0;
+  v6 = dwExceptionCode;
+  if ( (dwExceptionCode & 0x10) != 0 )
+  {
+    *(_DWORD *)(Arguments + 4) |= 1u;
+    dwExceptionCode = -1073741681;
+  }
+  if ( (v6 & 2) != 0 )
+  {
+    *(_DWORD *)(Arguments + 4) |= 2u;
+    dwExceptionCode = -1073741677;
+  }
+  if ( (v6 & 1) != 0 )
+  {
+    *(_DWORD *)(Arguments + 4) |= 4u;
+    dwExceptionCode = -1073741679;
+  }
+  if ( (v6 & 4) != 0 )
+  {
+    *(_DWORD *)(Arguments + 4) |= 8u;
+    dwExceptionCode = -1073741682;
+  }
+  if ( (v6 & 8) != 0 )
+  {
+    *(_DWORD *)(Arguments + 4) |= 0x10u;
+    dwExceptionCode = -1073741680;
+  }
+  v7 = a2;
+  *(_DWORD *)(Arguments + 8) ^= (*(_DWORD *)(Arguments + 8) ^ ~(16 * *a2)) & 0x10;
+  *(_DWORD *)(Arguments + 8) ^= (*(_DWORD *)(Arguments + 8) ^ ~(2 * *v7)) & 8;
+  *(_DWORD *)(Arguments + 8) ^= (*(_DWORD *)(Arguments + 8) ^ ~(*v7 >> 1)) & 4;
+  *(_DWORD *)(Arguments + 8) ^= (*(_DWORD *)(Arguments + 8) ^ ~(*v7 >> 3)) & 2;
+  *(_DWORD *)(Arguments + 8) ^= (*(_DWORD *)(Arguments + 8) ^ ~(*v7 >> 5)) & 1;
+  v8 = _statfp();
+  if ( (v8 & 1) != 0 )
+    *(_DWORD *)(Arguments + 12) |= 0x10u;
+  if ( (v8 & 4) != 0 )
+    *(_DWORD *)(Arguments + 12) |= 8u;
+  if ( (v8 & 8) != 0 )
+    *(_DWORD *)(Arguments + 12) |= 4u;
+  if ( (v8 & 0x10) != 0 )
+    *(_DWORD *)(Arguments + 12) |= 2u;
+  if ( (v8 & 0x20) != 0 )
+    *(_DWORD *)(Arguments + 12) |= 1u;
+  v9 = *v7 & 0xC00;
+  switch ( v9 )
+  {
+    case 0:
+      *(_DWORD *)Arguments &= 0xFFFFFFFC;
+      break;
+    case 1024:
+      v10 = (unsigned int *)Arguments;
+      v11 = *(_DWORD *)Arguments & 0xFFFFFFFC | 1;
+      goto LABEL_28;
+    case 2048:
+      v10 = (unsigned int *)Arguments;
+      v11 = *(_DWORD *)Arguments & 0xFFFFFFFC | 2;
+LABEL_28:
+      *v10 = v11;
+      break;
+    case 3072:
+      *(_DWORD *)Arguments |= 3u;
+      break;
+    default:
+      break;
+  }
+  v12 = *v7 & 0x300;
+  switch ( v12 )
+  {
+    case 0:
+      v13 = (unsigned int *)Arguments;
+      v
+
+### func 00679D64  xrefs=2  size=548  entry=55 8b ec 83 ec 10 8b 45 08 53 56 33
+BOOL __cdecl _handle_exc(char a1, double *a2, __int16 a3)
+{
+  int v3; // esi
+  int v4; // eax
+  double *v5; // ecx
+  double v7; // st7
+  unsigned __int8 v8; // c0
+  unsigned __int8 v9; // c3
+  unsigned __int8 v11; // c0
+  unsigned __int8 v12; // c3
+  BOOL v13; // esi
+  double v14; // st7
+  int v15; // ecx
+  double v16; // st7
+  int v17; // eax
+  double v19; // [esp+18h] [ebp-10h]
+  int v20; // [esp+20h] [ebp-8h] BYREF
+  int v21; // [esp+24h] [ebp-4h]
+
+  v3 = a1 & 0x1F;
+  v21 = v3;
+  if ( (a1 & 8) != 0 && (a3 & 1) != 0 )
+  {
+    _set_statfp(1);
+    v3 = a1 & 0x17;
+    goto LABEL_47;
+  }
+  if ( (a1 & 4) != 0 && (a3 & 4) != 0 )
+  {
+    _set_statfp(4);
+    v3 = a1 & 0x1B;
+    goto LABEL_47;
+  }
+  if ( (a1 & 1) != 0 && (a3 & 8) != 0 )
+  {
+    _set_statfp(8);
+    v4 = a3 & 0xC00;
+    if ( (a3 & 0xC00) != 0 )
+    {
+      switch ( v4 )
+      {
+        case 1024:
+          v5 = a2;
+          if ( *a2 <= 0.0 )
+            v7 = -dbl_797C10;
+          else
+            v7 = dbl_797C20;
+          break;
+        case 2048:
+          v5 = a2;
+          if ( *a2 <= 0.0 )
+            v7 = -dbl_797C20;
+          else
+            v7 = dbl_797C10;
+          break;
+        case 3072:
+          v5 = a2;
+          v7 = dbl_797C20;
+          if ( (v8 | v9) != 0 )
+            v7 = -dbl_797C20;
+          break;
+        default:
+LABEL_25:
+          v3 = a1 & 0x1E;
+          goto LABEL_47;
+      }
+    }
+    else
+    {
+      v5 = a2;
+      v7 = dbl_797C10;
+      if ( (v11 | v12) != 0 )
+        v7 = -dbl_797C10;
+    }
+    *v5 = v7;
+    goto LABEL_25;
+  }
+  if ( (a1 & 2) != 0 && (a3 & 0x10) != 0 )
+  {
+    v13 = (a1 & 0x10) != 0;
+    if ( *a2 == 0.0 )
+    {
+      v13 = true;
+      goto LABEL_44;
+    }
+    v14 = *a2;
+    _decomp(v14, (int)&v20);
+    v19 = v14;
+    v15 = v20 - 1536;
+    if ( v20 - 1536 >= -1074 )
+    {
+      HIWORD(v19) = BYTE6(v19) & 0xF | 0x10;
+      if ( v15 < -1021 )
+      {
+        v17 = -1021 - v15;
+        do
+        {
+          if ( (LOBYTE(v19) & 1) != 0 && !v13 )
+            v13 = true;
+          LODWORD(v19) >>= 1;
+          if ( (BYTE4(v19) & 1) != 0 )
+            BYTE3(v19) |= 0x80u;
+          HIDWORD(v19) >>= 1;
+          --v17;
+        }
+        while ( v17 != 0 );
+      }
+      if ( v14 >= 0.0 )
+        goto LABEL_42;
+      v16 = -v19;
+    }
+    else
+    {
+      v16 = v14 * 0.0;
+      v13 = true;
+    }
+    v19 = v16;
+LABEL_42:
+    *a2 = v19;
+LABEL_44:
+    if ( v13 )
+      _set_statfp(16);
+    v21 &= ~2u;
+    v3 = v21;
+  }
+LABEL_47:
+  if ( (a1 & 0x10) != 0 &&
+
+### func 00679FB0  xrefs=1  size=45  entry=8a 44 24 04 a8 20 74 04 6a 05 eb 16
+int __cdecl _errcode(char a1)
+{
+  if ( (a1 & 0x20) != 0 )
+    return 5;
+  if ( (a1 & 8) != 0 )
+    return 1;
+  if ( (a1 & 4) != 0 )
+    return 2;
+  if ( (a1 & 1) != 0 )
+    return 3;
+  return 2 * (a1 & 2);
+}
+
+
+### func 006793B4  xrefs=1  size=146  entry=33 c0 f6 c3 01 74 03 6a 10 58 f6 c3
+int __usercall _abstract_cw@<eax>(__int16 a1@<bx>)
+{
+  int result; // eax
+  int v2; // ecx
+
+  result = 0;
+  if ( (a1 & 1) != 0 )
+    result = 16;
+  if ( (a1 & 4) != 0 )
+    result |= 8u;
+  if ( (a1 & 8) != 0 )
+    result |= 4u;
+  if ( (a1 & 0x10) != 0 )
+    result |= 2u;
+  if ( (a1 & 0x20) != 0 )
+    result |= 1u;
+  if ( (a1 & 2) != 0 )
+    result |= 0x80000u;
+  v2 = a1 & 0xC00;
+  if ( v2 != 0 )
+  {
+    switch ( v2 )
+    {
+      case 1024:
+        result |= 0x100u;
+        break;
+      case 2048:
+        result |= 0x200u;
+        break;
+      case 3072:
+        result |= 0x300u;
+        break;
+      default:
+        break;
+    }
+  }
+  if ( (a1 & 0x300) != 0 )
+  {
+    if ( (a1 & 0x300) == 0x200 )
+      result |= 0x10000u;
+  }
+  else
+  {
+    result |= 0x20000u;
+  }
+  if ( (a1 & 0x1000) != 0 )
+    return result | 0x40000;
+  return result;
+}
+
+
+### func 0044D530  xrefs=1  size=1322  entry=55 8b ec 6a ff 68 1d 4a 6a 00 64 a1
+char *__thiscall sub_44D530(char *this, void *Block)
+{
+  _DWORD *v3; // eax
+  int i; // ecx
+
+  *(_DWORD *)this = &CNRDBaseInterface::`vftable';
+  *(this + 124) = 0;
+  *(this + 125) = 0;
+  *(this + 126) = 0;
+  *(this + 127) = 0;
+  *((_DWORD *)this + 34) = 0;
+  *((_DWORD *)this + 35) = 6;
+  *((_DWORD *)this + 36) = 12;
+  *((_DWORD *)this + 37) = 0;
+  *((_DWORD *)this + 38) = 1600;
+  *((_DWORD *)this + 39) = 0;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 41) = 0;
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 43) = 0;
+  `eh vector constructor iterator'(this + 232, 0x1Cu, 8, sub_401170, sub_401000);
+  *(this + 456) = 0;
+  *(this + 457) = 0;
+  *(this + 458) = 0;
+  *(this + 459) = 0;
+  *((_DWORD *)this + 117) = 0;
+  *((_DWORD *)this + 118) = 6;
+  *((_DWORD *)this + 119) = 12;
+  *((_DWORD *)this + 120) = 0;
+  *((_DWORD *)this + 121) = 1600;
+  *((_DWORD *)this + 122) = 0;
+  *((_DWORD *)this + 123) = 0;
+  *((_DWORD *)this + 124) = 0;
+  *((_DWORD *)this + 125) = 0;
+  *((_DWORD *)this + 126) = 0;
+  *(this + 516) = 0;
+  *((_DWORD *)this + 128) = &off_6C2B88;
+  *((_DWORD *)this + 130) = 0;
+  *(this + 524) = 1;
+  *(this + 526) = 0;
+  *(this + 525) = 0;
+  *((_DWORD *)this + 134) = 0;
+  *((_DWORD *)this + 133) = 0;
+  *((_DWORD *)this + 132) = 0;
+  *(this + 544) = 0;
+  *((_DWORD *)this + 135) = &off_6C2B88;
+  *((_DWORD *)this + 137) = 0;
+  *(this + 552) = 1;
+  *(this + 554) = 0;
+  *(this + 553) = 0;
+  *((_DWORD *)this + 141) = 0;
+  *((_DWORD *)this + 140) = 0;
+  *((_DWORD *)this + 139) = 0;
+  `eh vector constructor iterator'(this + 584, 0x1Cu, 3, sub_401170, sub_401000);
+  *(this + 672) = 0;
+  *((_DWORD *)this + 167) = &off_6C2B88;
+  *((_DWORD *)this + 169) = 0;
+  *(this + 680) = 1;
+  *(this + 682) = 0;
+  *(this + 681) = 0;
+  *((_DWORD *)this + 173) = 0;
+  *((_DWORD *)this + 172) = 0;
+  *((_DWORD *)this + 171) = 0;
+  *((_DWORD *)this + 175) = sub_4A2CF0(this + 696);
+  *((_DWORD *)this + 176) = 0;
+  *((_DWORD *)this + 179) = sub_4A2CF0(this + 712);
+  *((_DWORD *)this + 180) = 0;
+  *((_DWORD *)this + 192) = 15;
+  *((_DWORD *)this + 191) = 0;
+  *(this + 748) = 0;
+  *(this + 772) = 0;
+  *(this + 773) = 0;
+  *(this + 774) = 0;
+  *(this + 775) = 0;
+  *((_DWORD *)this + 196) = 0;
+  *((_DWORD *)this + 197) = 6;
+  *((_DWORD *)this + 198) = 12;
+  *((_DWORD *)this + 199) = 0;
+  *((_DWORD *)this + 200) = 1600;
+  *((_DWORD *)this + 201) = 0;
+  *((_DWORD *)this + 202) = 0;
+  *((_DWORD *)this + 203) = 0;
+  *((_DWORD *)this + 204) = 0;
+  *((_DWORD *)this + 205) = 0;
+  *((_DWORD *)this + 208) = 0;
+  *((_DWORD *)this + 209) = 0;
+  *((_DWORD *)this + 210) = 0;
+  *(this + 864) = 0;
+  *((_DWORD *)this + 215) = &off_6C2B88;
+  *((_DWORD *)this + 217) = 0;
+  *(this + 872) = 1;
+  *(this + 874) = 0;
+  *(this + 873) = 0;
+  *((_DWORD *)this + 221) = 0;
+  *((_DWORD *)this + 220) = 0;
+  *((_DWORD *)this + 219) = 0;
+  *((_DWORD *)this + 225) = sub_4A2CF0(this + 896);
+  *((_DWORD *)this + 226) = 0;
+  *(this + 912) = 0;
+  *(this + 913) = 0;
+  *(this + 914) = 0;
+  *(this + 915) = 0;
+  *((_DWORD *)this + 231) = 0;
+  *((_DWORD *)this + 232) = 6;
+  *((_DWORD *)this + 233) = 12;
+  *((_DWORD *)this + 234) = 0;
+  *((_DWORD *)this + 235) = 1600;
+  *((_DWORD *)this + 236) = 0;
+  *((_DWORD *)this + 237) = 0;
+  *((_DWORD *)this + 238) = 0;
+  *((_DWORD *)this + 239) = 0;
+  *((_DWORD *)this + 240) = 0;
+  *((_DWORD *)this + 242) = 2;
+  *((_DWORD *)this + 243) = 0;
+  v3 = this + 976;
+  for ( i = 2; i != 0; --i )
+  {
+    *v3 = 2;
+    v3[1] = 0;
+    v3 += 2;
+  }
+  `eh vector constructor iterator'(this + 1024, 0x34u, 2, sub_416D10, sub_416D50);
+  *(this + 1132) = 0;
+  *((_DWORD *)this + 282) = &off_6C2B88;
+  *((_DWORD *)this + 284) = 0;
+  *(this + 1140) = 1;
+  *(this + 1142) = 0;
+  *(this + 1141) = 0;
+  *((_DWORD *)this + 288) = 0;
+  *((_DWORD *)this + 287) = 0;
+  *((_DWORD *)this + 286) = 0;
+  *(this + 1160) = 0;
+  *((_DWORD *)this + 289) = &off_6C2B88;
+  *((_DWORD *)this + 291) = 0;
+  *(this + 1168) = 1;
+  *(this + 1170) = 0;
+  *(this + 1169) = 0;
+  *((_DWORD *)this + 295) = 0;
+  *((_DWORD *)this + 294) = 0;
+  *((_DWORD *)this + 293) = 0;
+  *(this + 1188) = 0;
+  *((_DWORD *)this + 296) = &off_6C2B88;
+  *((_DWORD *)this + 298) = 0;
+  *(this + 1196) = 1;
+  *(this + 1198) = 0;
+  *(this + 1197) = 0;
+  *((_DWORD *)this + 302) = 0;
+  *((_DWORD *)this + 301) = 0;
+  *((_DWORD *)this + 300) = 0;
+  *(this + 1252) = 0;
+  *((_DWORD *)this + 312) = &off_6C2B88;
+  *((_DWORD *)this + 314) = 0;
+  *(this + 1260) = 1;
+  *(this + 1262) = 0;
+  *(this + 1261) = 0;
+  *((_DWORD *)this + 318) = 0;
+  *((_DWORD *)this + 317) = 0;
+  *((_DWORD *)this + 316) = 0;
+  *(this + 1316) = 0;
+  *((_DWORD *)this + 328) = &off_6C2B88;
+  *((_DWORD *)this + 330) = 0;
+  *(this + 1324) = 1;
+  *(this + 1326) = 0;
+  *(this + 1325) = 0;
+  *((_DWORD *)this + 334) = 0;
+  *((_DWORD *)this + 333) = 0;
+  *((_DWORD *)this + 332) = 0;
+  *(this + 1408) = 0;
+  *((_DWORD *)this + 351) = &off_6C2B88;
+  *((_DWORD *)this + 353) = 0;
+  *(this + 1416) = 1;
+  *(this + 1418) = 0;
+  *(this + 1417) = 0;
+  *((_DWORD *)this + 357) = 0;
+  *((_DWORD *)this + 356) = 0;
+  *((_DWORD *)this + 355) = 0;
+  *(this + 1436) = 0;
+  *((_DWORD *)this + 358) = &off_6C2B88;
+  *((_DWORD *)this + 360) = 0;
+  *(this + 1444) = 1;
+  *(this + 1446) = 0;
+  *(this + 1445) = 0;
+  *((_DWORD *)this + 364) = 0;
+  *((_DWORD *)this + 363) = 0;
+  *((_DWORD *)this + 362) = 0;
+  sub_4605F0(this);
+  sub_469DD0((int)this, Block);
+  return this;
+}
+

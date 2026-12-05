@@ -1,0 +1,61 @@
+### dmg-apply 0x4D8DF0 的真实代码调用点
+   调用点数=0 函数数=0: 
+
+### monster-death 0x4C2A30 的真实代码调用点
+   调用点数=0 函数数=0: 
+
+### hp-change 0x4D4D40 的真实代码调用点
+   调用点数=1 函数数=1: 004D8DF0
+   ===== caller func 004D8DF0 size=259 =====
+int __thiscall sub_4D8DF0(_DWORD *this, int a2, char a3, int a4)
+{
+  int result; // eax
+  int v6; // eax
+  int v7; // esi
+  int *i; // ecx
+  int v9; // ebx
+  int v10; // eax
+
+  result = (*(int (__thiscall **)(_DWORD *))(*this + 308))(this);
+  if ( (_BYTE)result != 0 )
+  {
+    result = (*(int (__thiscall **)(_DWORD *))(*this + 724))(this);
+    if ( (_BYTE)result == 0 )
+    {
+      result = sub_4D4D40(this, a4, (int)this, a2, a3, a4);
+      if ( *(_DWORD *)(dword_8F7A24 + 12) == 3 )
+      {
+        result = (*(int (__thiscall **)(_DWORD *))(*this + 724))(this);
+        if ( (_BYTE)result != 0 && a4 != 0 )
+        {
+          result = (*(int (__thiscall **)(int))(*(_DWORD *)a4 + 576))(a4);
+          if ( result != 0 )
+          {
+            v6 = (*(int (__thiscall **)(int))(*(_DWORD *)a4 + 576))(a4);
+            result = (*(int (__thiscall **)(int, int))(*(_DWORD *)v6 + 40))(v6, 273);
+            if ( (_BYTE)result != 0 )
+            {
+              v7 = 0;
+              for ( i = (int *)(dword_8F850C + 16); ; ++i )
+              {
+                result = *i;
+                if ( *i != 0 && *(_DWORD *)(result + 196) == a4 )
+                  break;
+                if ( ++v7 >= 4 )
+                  return result;
+              }
+              (*(void (__thiscall **)(int, int, _DWORD))(*(_DWORD *)dword_8F8520 + 8))(dword_8F8520, 24, 0);
+              v9 = *(_DWORD *)dword_8F8520;
+              v10 = (*(int (__thiscall **)(_DWORD *))(*this + 936))(this);
+              LOBYTE(v10) = (_BYTE)v10 != 0;
+              (*(void (__thiscall **)(int, int))(v9 + 32))(dword_8F8520, v10);
+              return (*(int (__thiscall **)(int, int, int))(*(_DWORD *)dword_8F8520 + 60))(dword_8F8520, 1, v7);
+            }
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+

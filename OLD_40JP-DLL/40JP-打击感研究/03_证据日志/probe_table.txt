@@ -1,0 +1,25 @@
+生成 24 条探针 -> E:\DOF LX\DfoVibration_OLD_40JP\DLL源码\vib_probe_table.h
+  ALLOC     00668444 len=5  push      esi                operator new (malloc 包装) -> 分配频次找伤害数字生成器
+  ATTACKED  004D49E0 len=6  push      ebp                每角色'被击'回调(state 273) -> 广播 HK_ATTACKED
+  DMGAPPLY  004D8DF0 len=6  push      ebp                伤害应用虚函数(HP变更上层)
+  CRITHIT   004E85E0 len=5  push      ebp                CriticalHit.ani 暴击命中特效
+  UNIONHIT  004E8770 len=5  push      ebp                UnionHit.ani 合击命中特效
+  RATING    00496010 len=6  push      ebp                播报 6/7(STYLE/TECHNIC) 调用者
+  HITEFF    004E88A0 len=5  push      ebp                通用命中特效生成器
+  DIE1      004C2A30 len=5  push      ebp                state529+RTDynamicCast(IRDActiveObject)+new(0x7C)
+  DIE2      004E5B50 len=6  push      ebp                RTDynamicCast+state529 判定
+  DIE3      004E4710 len=6  push      ebp                state 判定 + 308/360
+  DIE4      004E5030 len=6  push      ebp                state 判定大函数
+  DIE5      00475810 len=5  push      ebp                0x211 + RTDynamicCast
+  CAM01     00422670 len=6  push      ebp                camshake 候选
+  CAM02     0042F160 len=6  push      ebp                camshake 候选
+  CAM03     004372E0 len=6  push      ebp                camshake 候选
+  CAM04     0048F700 len=6  push      ebp                camshake 候选
+  CAM05     00492030 len=6  push      ebp                camshake 候选
+  CAM06     004ECFE0 len=6  push      ebp                camshake 候选
+  CAM07     004F50F0 len=6  push      ebp                camshake 候选
+  CAM08     00528140 len=6  push      ebp                camshake 候选
+  CAM09     00528390 len=6  push      ebp                camshake 候选
+  CAM10     00591450 len=6  push      ebp                camshake 候选
+  CAM11     00592920 len=6  push      ebp                camshake 候选
+  SHAKEANI  0044D530 len=5  push      ebp                屏幕震动效果创建者(Shake1/2.ani ctor 调用者)

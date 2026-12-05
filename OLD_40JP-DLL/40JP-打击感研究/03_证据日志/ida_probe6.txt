@@ -1,0 +1,51 @@
+### CNRDStackNumberSet type_desc=00790044
+   COL refs: 
+### CNNumberSet@nengine type_desc=0077F708
+   COL refs: 
+
+### IRDMonster type descriptor 0x77F8D0 的引用（cast 点 = notify38 候选）
+
+### func 0x4C3810 (R_GN_DMG) 反编译
+void *__thiscall sub_4C3810(_DWORD *this)
+{
+  void *result; // eax
+
+  *(this + 1698) = 2;
+  *(this + 1699) = 2;
+  *(this + 1700) = 2;
+  *(this + 1701) = 3;
+  *(this + 1702) = 4;
+  *(this + 1716) = 1;
+  *(this + 1717) = 7;
+  *(this + 1718) = 13;
+  *(this + 1977) = 0;
+  *(this + 1978) = 0;
+  *(this + 1979) = 0;
+  *(this + 1980) = 0;
+  *(this + 1961) = 44;
+  *(this + 1962) = 65;
+  *(this + 1963) = 2;
+  *(this + 1982) = 8;
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0("R_GN_DMG", 8u);
+  sub_4015C0("R_GN_DIE", 8u);
+  sub_4015C0("GN_JUMP", 7u);
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0("GN_BACK_STEP", 0xCu);
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0("R_GN_NOMANA", 0xBu);
+  sub_4015C0("R_GN_COMMAND_PET", 0x10u);
+  sub_4015C0("GN_THROW", 8u);
+  result = operator new(0x12Cu);
+  if ( result != nullptr )
+  {
+    result = (void *)sub_4C35C0(this);
+    *(this + 2054) = result;
+  }
+  else
+  {
+    *(this + 2054) = 0;
+  }
+  return result;
+}

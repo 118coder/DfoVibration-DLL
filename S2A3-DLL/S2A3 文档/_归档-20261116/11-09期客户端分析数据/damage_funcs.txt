@@ -1,0 +1,110 @@
+﻿.rdata 命中字符串: 65
+  0x00000001404A6EF0  'inSert into log_dungeon_monster(channel_no,dungeon_index,dungeon_diff,'
+  0x00000001404C54C0  'int __cdecl Dispatcher_SDC_Damage_Check::dispatch_sig(class CUser *,cl'
+  0x00000001404C9F00  'int __cdecl Dispatcher_SDC_ActiveStatus_Damage_Check::dispatch_sig(cla'
+  0x00000001404C9F70  '[TYPE : %d][EVENT : %d] [Svr] Damage : %d, Duration : %d, [Client] Dam'
+  0x00000001404D2490  'seLect win,lose,pvp_point,pvp_grade,avg_kill_count,avg_buf_count,avg_d'
+  0x00000001404E0510  'upDate pvp_result set win=%d,lose=%d,pvp_point=%d,pvp_grade=%d,avg_kil'
+  0x00000001404F19F0  '[module damage rate]'
+  0x00000001404F1CE8  '[on damage]'
+  0x00000001404F6090  'ENUM_CMDPACKET_SDC_DAMAGE_CHECK'
+  0x000000014050F051  '- Loading Creatrue Damage '
+  0x000000014050F071  '- Loading Creatrue Damage Fail'
+  0x000000014050F091  '- Loading ActiveStatus Damage '
+  0x000000014050F0B1  '- Loading ActiveStatus Damage Fail'
+  0x0000000140511330  'seLect win,lose,pvp_point,pvp_grade,avg_kill_count,avg_buf_count,avg_d'
+  0x0000000140512950  'upDate pvp_result set win=%d,lose=%d,pvp_point=%d,pvp_grade=%d,avg_kil'
+  0x0000000140518E80  'upDate log_dungeon_monster set damage_total=damage_total+%d, damage_co'
+  0x0000000140519040  'upDate log_dungeon_party set clear_time=(clear_time*update_count+%d*%d'
+  0x00000001405192F0  'inSert into log_dungeon_party(clear_time,die_count,hp_consume,mp_consu'
+  0x0000000140519400  'upDate log_dungeon_charac set clear_time=(clear_time*update_count+%d*%'
+  0x00000001405196C0  'inSert into log_dungeon_charac(clear_time,die_count,hp_consume,mp_cons'
+  0x000000014051B1E0  'inSert into dnf_item_info(it_no, it_name, it_eng_name, it_explain, mas'
+  0x000000014051B9E0  'inSert into dnf_item_info(it_no, it_name, it_eng_name, it_explain, mas'
+  0x000000014052C980  '[add absolute damage]'
+  0x000000014052CA68  '[damage rate]'
+  0x000000014052CB78  '[increase damage]'
+  0x000000014052CB90  '[increase critical damage]'
+  0x000000014052CF40  '[check damage]'
+  0x000000014052D460  '[physical absolute damage]'
+  0x000000014052D480  '[physical damage reduce]'
+  0x000000014052D4C0  '[magical absolute damage]'
+
+函数数 16,388，开始逐函数解码（只看 <=32KB 的函数）…
+
+引用这些字符串的函数: 21 个
+  函数 0x000000014007D560  引用 7 个字符串
+      0x00000001404C9F00 'int __cdecl Dispatcher_SDC_ActiveStatus_Damage_Check::dispat'
+      0x00000001404C9F00 'int __cdecl Dispatcher_SDC_ActiveStatus_Damage_Check::dispat'
+      0x00000001404C9F00 'int __cdecl Dispatcher_SDC_ActiveStatus_Damage_Check::dispat'
+      0x00000001404C9F00 'int __cdecl Dispatcher_SDC_ActiveStatus_Damage_Check::dispat'
+      0x00000001404C9F00 'int __cdecl Dispatcher_SDC_ActiveStatus_Damage_Check::dispat'
+  函数 0x000000014007D860  引用 1 个字符串
+      0x00000001404C54C0 'int __cdecl Dispatcher_SDC_Damage_Check::dispatch_sig(class '
+  函数 0x000000014007DA69  引用 4 个字符串
+      0x00000001404C54C0 'int __cdecl Dispatcher_SDC_Damage_Check::dispatch_sig(class '
+      0x00000001404C54C0 'int __cdecl Dispatcher_SDC_Damage_Check::dispatch_sig(class '
+      0x00000001404C54C0 'int __cdecl Dispatcher_SDC_Damage_Check::dispatch_sig(class '
+      0x00000001404C54C0 'int __cdecl Dispatcher_SDC_Damage_Check::dispatch_sig(class '
+  函数 0x00000001400D0110  引用 1 个字符串
+      0x00000001404D2490 'seLect win,lose,pvp_point,pvp_grade,avg_kill_count,avg_buf_c'
+  函数 0x000000014011A44A  引用 1 个字符串
+      0x00000001404E0510 'upDate pvp_result set win=%d,lose=%d,pvp_point=%d,pvp_grade='
+  函数 0x0000000140193BF0  引用 1 个字符串
+      0x000000014051B1E0 'inSert into dnf_item_info(it_no, it_name, it_eng_name, it_ex'
+  函数 0x0000000140196670  引用 1 个字符串
+      0x000000014051B9E0 'inSert into dnf_item_info(it_no, it_name, it_eng_name, it_ex'
+  函数 0x0000000140274A30  引用 11 个字符串
+      0x000000014052D460 '[physical absolute damage]'
+      0x000000014052D480 '[physical damage reduce]'
+      0x000000014052D4C0 '[magical absolute damage]'
+      0x000000014052D4E0 '[magical damage reduce]'
+      0x000000014052C980 '[add absolute damage]'
+  函数 0x000000014027AB80  引用 4 个字符串
+      0x000000014052C980 '[add absolute damage]'
+      0x000000014052CA68 '[damage rate]'
+      0x000000014052CB78 '[increase damage]'
+      0x000000014052CB90 '[increase critical damage]'
+  函数 0x000000014027ECF0  引用 1 个字符串
+      0x000000014052CF40 '[check damage]'
+  函数 0x0000000140283190  引用 1 个字符串
+      0x000000014052E0A8 'physical absolute damage'
+  函数 0x0000000140285C80  引用 1 个字符串
+      0x000000014052E4C8 '[genuine damage upgrade]'
+  函数 0x00000001402D2720  引用 1 个字符串
+      0x00000001405351F0 '[damaged equipment ratio]'
+  函数 0x0000000140308A30  引用 4 个字符串
+      0x0000000140531AD0 '[damage action 1]'
+      0x0000000140531AE8 '[damage action 2]'
+      0x000000014053AFD8 '[attack damage rate]'
+      0x000000014053B078 '[attack damage rate special]'
+  函数 0x0000000140356600  引用 12 个字符串
+      0x000000014052D908 '[human damage rate]'
+      0x000000014052D908 '[human damage rate]'
+      0x000000014052D908 '[human damage rate]'
+      0x000000014052D920 '[fort damage rate]'
+      0x000000014052D938 '[monster damage rate]'
+  函数 0x00000001403A0D00  引用 2 个字符串
+      0x0000000140564AB0 '[mesmerization damage balance]'
+      0x0000000140564AD0 '[/mesmerization damage balance]'
+  函数 0x00000001403E0723  引用 2 个字符串
+      0x000000014052D460 '[physical absolute damage]'
+      0x000000014052D4C0 '[magical absolute damage]'
+  函数 0x00000001403E2E90  引用 5 个字符串
+      0x0000000140531AD0 '[damage action 1]'
+      0x0000000140531AE8 '[damage action 2]'
+      0x00000001404F19F0 '[module damage rate]'
+      0x00000001405319F0 '[damage motion 1]'
+      0x0000000140531A08 '[damage motion 2]'
+  函数 0x00000001403E5A00  引用 6 个字符串
+      0x00000001405319F0 '[damage motion 1]'
+      0x00000001405319F0 '[damage motion 1]'
+      0x00000001405319F0 '[damage motion 1]'
+      0x0000000140531A08 '[damage motion 2]'
+      0x0000000140531A08 '[damage motion 2]'
+  函数 0x00000001403E7EF0  引用 2 个字符串
+      0x0000000140568300 '[active status user to user damage rate]'
+      0x0000000140568330 '[dead tower active status user to user damage rate]'
+  函数 0x00000001403EA8B0  引用 2 个字符串
+      0x0000000140568508 '[module damage percent]'
+      0x0000000140568520 '[assault creature damage penalty]'

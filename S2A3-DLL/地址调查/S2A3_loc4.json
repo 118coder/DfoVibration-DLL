@@ -1,0 +1,160 @@
+{
+ "tag": "S2A3new",
+ "base": "0x400000",
+ "file": "E:/DOF LX/DfoVibration_OLD_S2A3/DNF-S2A3.exe",
+ "SENDER": [
+  {
+   "va": "0x479e60",
+   "cl": 1047,
+   "size": 62,
+   "sig": "55 8b ec 56 8b 75 08 85 f6"
+  },
+  {
+   "va": "0x5d9330",
+   "cl": 42,
+   "size": 63,
+   "sig": "55 8b ec 56 8b 75 08 85 f6"
+  },
+  {
+   "va": "0xdcb190",
+   "cl": 18,
+   "size": 62,
+   "sig": "55 8b ec 8b 45 08 56 57"
+  },
+  {
+   "va": "0x678ec0",
+   "cl": 14,
+   "size": 89,
+   "sig": "55 8b ec 56 8b 75 08 85 f6"
+  },
+  {
+   "va": "0x47ad30",
+   "cl": 8,
+   "size": 50,
+   "sig": "55 8b ec 56 8b 75 08 85 f6"
+  },
+  {
+   "va": "0x609ac0",
+   "cl": 7,
+   "size": 47,
+   "sig": "55 8b ec 56 8b 75 08 85 f6"
+  }
+ ],
+ "BROADCAST": [],
+ "CAMSHAKE": [
+  {
+   "va": "0x407c40",
+   "cl": 1028,
+   "size": 82,
+   "sig": "55 8b ec 8b 45 0c 53",
+   "full": false
+  },
+  {
+   "va": "0x402e40",
+   "cl": 99,
+   "size": 82,
+   "sig": "55 8b ec 8b 45 0c 53",
+   "full": false
+  },
+  {
+   "va": "0x523370",
+   "cl": 5,
+   "size": 81,
+   "sig": "55 8b ec 8b 45 0c 53",
+   "full": false
+  },
+  {
+   "va": "0xef0e20",
+   "cl": 3,
+   "size": 86,
+   "sig": "55 8b ec 8b 45 0c 53",
+   "full": false
+  },
+  {
+   "va": "0x4e07a0",
+   "cl": 3,
+   "size": 86,
+   "sig": "55 8b ec 8b 45 0c 53",
+   "full": false
+  },
+  {
+   "va": "0xe70bc0",
+   "cl": 2,
+   "size": 74,
+   "sig": "55 8b ec 8b 45 0c 53",
+   "full": false
+  },
+  {
+   "va": "0xe6d9d0",
+   "cl": 2,
+   "size": 82,
+   "sig": "55 8b ec 8b 45 0c 53",
+   "full": false
+  },
+  {
+   "va": "0xe6d4a0",
+   "cl": 2,
+   "size": 98,
+   "sig": "55 8b ec 8b 45 0c 53",
+   "full": false
+  }
+ ],
+ "DMGFONT": [
+  {
+   "va": "0x46b590",
+   "cl": 23,
+   "size": 685,
+   "cluster": 0,
+   "X": null
+  },
+  {
+   "va": "0x46ae60",
+   "cl": 21,
+   "size": 677,
+   "cluster": 0,
+   "X": null
+  },
+  {
+   "va": "0x408380",
+   "cl": 8,
+   "size": 694,
+   "cluster": 0,
+   "X": null
+  },
+  {
+   "va": "0x46c8d0",
+   "cl": 4,
+   "size": 873,
+   "cluster": 0,
+   "X": null
+  },
+  {
+   "va": "0x46be50",
+   "cl": 4,
+   "size": 613,
+   "cluster": 0,
+   "X": null
+  },
+  {
+   "va": "0x4676b0",
+   "cl": 4,
+   "size": 694,
+   "cluster": 0,
+   "X": null
+  },
+  {
+   "va": "0x403360",
+   "cl": 4,
+   "size": 694,
+   "cluster": 0,
+   "X": null
+  },
+  {
+   "va": "0x403640",
+   "cl": 3,
+   "size": 694,
+   "cluster": 0,
+   "X": null
+  }
+ ]
+}

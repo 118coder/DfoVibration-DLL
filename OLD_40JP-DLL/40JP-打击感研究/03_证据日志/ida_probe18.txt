@@ -1,0 +1,223 @@
+### 00470ED0 is_func=True start=00470ED0 size=855 entry=55 8b ec 6a ff 68 38 5d 6a 00 64 a1 00 00 00 00
+### 004748D0 is_func=False start=00474790 size=441 entry=00 00 8b 8f e8 00 00 00 89 8e e8 00 00 00 8b 97
+### 004D2C50 is_func=False start=004D2B30 size=490 entry=84 c0 00 00 00 8b ce e8 54 02 fd ff 56 e8 1b 7e
+### 004E6DA0 is_func=False start=004E6770 size=2139 entry=22 01 00 00 8b 06 8b ce ff 90 40 02 00 00 3b 83
+
+### 0x470ED0 反编译
+int ***__thiscall sub_470ED0(_DWORD *this, int ***a2, int **a3)
+{
+  int **v3; // ebx
+  int *v4; // edi
+  int *v5; // ecx
+  int *v6; // esi
+  _DWORD *v7; // ecx
+  int v8; // eax
+  int *v9; // eax
+  int v10; // ecx
+  bool v11; // zf
+  int v12; // eax
+  int **v13; // eax
+  char v14; // al
+  _DWORD *v15; // ecx
+  _DWORD *v16; // eax
+  int v17; // eax
+  void **pExceptionObject; // [esp+Ch] [ebp-5Ch] BYREF
+  _BYTE v20[20]; // [esp+34h] [ebp-34h] BYREF
+  int v21; // [esp+48h] [ebp-20h]
+  int v22; // [esp+4Ch] [ebp-1Ch]
+  int v23; // [esp+50h] [ebp-18h]
+  void *Block; // [esp+54h] [ebp-14h]
+  _DWORD *v25; // [esp+58h] [ebp-10h]
+  int v26; // [esp+64h] [ebp-4h]
+
+  v25 = this;
+  if ( *((_BYTE *)a3 + 153) != 0 )
+  {
+    v22 = 15;
+    v21 = 0;
+    v20[4] = 0;
+    sub_4015C0("invalid map/set<T> iterator", 0x1Bu);
+    v26 = 0;
+    sub_401740(v20);
+    pExceptionObject = &std::out_of_range::`vftable';
+    _CxxThrowException(&pExceptionObject, (_ThrowInfo *)&_TI3_AVout_of_range_std__);
+  }
+  v3 = a3;
+  Block = a3;
+  sub_46E7B0(&a3);
+  if ( *((_BYTE *)*v3 + 153) != 0 )
+  {
+    v4 = v3[2];
+LABEL_8:
+    v6 = v3[1];
+    if ( *((_BYTE *)v4 + 153) == 0 )
+      v4[1] = (int)v6;
+    v7 = v25;
+    v8 = v25[1];
+    if ( *(int ***)(v8 + 4) == v3 )
+    {
+      *(_DWORD *)(v8 + 4) = v4;
+    }
+    else if ( (int **)*v6 == v3 )
+    {
+      *v6 = (int)v4;
+    }
+    else
+    {
+      v6[2] = (int)v4;
+    }
+    if ( *(int ***)v7[1] == v3 )
+    {
+      if ( *((_BYTE *)v4 + 153) != 0 )
+      {
+        v9 = v6;
+      }
+      else
+      {
+        v9 = (int *)sub_46E710(v4);
+        v7 = v25;
+      }
+      *(_DWORD *)v7[1] = v9;
+    }
+    v10 = v7[1];
+    v11 = *(_DWORD *)(v10 + 8) == (_DWORD)v3;
+    v23 = v10;
+    if ( v11 )
+    {
+      if ( *((_BYTE *)v4 + 153) != 0 )
+        *(_DWORD *)(v10 + 8) = v6;
+      else
+        *(_DWORD *)(v23 + 8) = sub_46E6E0(v4);
+    }
+    goto LABEL_35;
+  }
+  if ( *((_BYTE *)v3[2] + 153) != 0 )
+  {
+    v4 = *v3;
+    goto LABEL_8;
+  }
+  v5 = (int *)a3;
+  v4 = a3[2];
+  if ( a3 == v3 )
+    goto LABEL_8;
+  (*v3)[1] = (int)a3;
+  *v5 = (int)*v3;
+  if ( v5 == v3[2] )
+  {
+    v6 = v5;
+  }
+  else
+  {
+    v6 = (int *)v5[1];
+    if ( *((_BYTE *)v4 + 153) == 0 )
+      v4[1] = (int)v6;
+    *v6 = (int)v4;
+    v5[2] = (int)v3[2];
+    v3[2][1] = (int)v5;
+  }
+  v12 = v25[1];
+  if ( *(int ***)(v12 + 4) == v3 )
+  {
+    *(_DWORD *)(v12 + 4) = v5;
+  }
+  else
+  {
+    v13 = (int **)v3[1];
+    if ( *v13 == (int *)v3 )
+      *v13 = v5;
+    else
+      v13[2] = v5;
+  }
+  v5[1] = (int)v3[1];
+  v14 = *((_BYTE *)v5 + 152);
+  *((_BYTE *)v5 + 152) = *((_BYTE *)v3 + 152);
+  *((_BYTE *)v3 + 152) = v14;
+LABEL_35:
+  if ( *((_BYTE *)Block + 152) == 1 )
+  {
+    v15 = v25;
+    if ( v4 != *(int **)(v25[1] + 4) )
+    {
+      do
+      {
+        if ( *((_BYTE *)v4 + 152) != 1 )
+          break;
+        v16 = (_DWORD *)*v6;
+        if ( v4 == (int *)*v6 )
+        {
+          v16 = (_DWORD *)v6[2];
+          if ( *((_BYTE *)v16 + 152) == 0 )
+          {
+            *((_BYTE *)v16 + 152) = 1;
+            *((_BYTE *)v6 + 152) = 0;
+            sub_46ECF0(v6);
+            v16 = (_DWORD *)v6[2];
+            v15 = v25;
+          }
+          if ( *((_BYTE *)v16 + 153) != 0 )
+            goto LABEL_53;
+          if ( *(_BYTE *)(*v16 + 152) != 1 || *(_BYTE *)(v16[2] + 152) != 1 )
+          {
+            if ( *(_BYTE *)(v16[2] + 152) == 1 )
+            {
+              *(_BYTE *)(*v16 + 152) = 1;
+              *((_BYTE *)v16 + 152) = 0;
+              sub_46E740(v16);
+              v16 = (_DWORD *)v6[2];
+            }
+            *((_BYTE *)v16 + 152) = *((_BYTE *)v6 + 152);
+            *((_BYTE *)v6 + 152) = 1;
+            *(_BYTE *)(v16[2] + 152) = 1;
+            sub_46ECF0(v6);
+            break;
+          }
+        }
+        else
+        {
+          if ( *((_BYTE *)v16 + 152) == 0 )
+          {
+            *((_BYTE *)v16 + 152) = 1;
+            *((_BYTE *)v6 + 152) = 0;
+            sub_46E740(v6);
+            v16 = (_DWORD *)*v6;
+            v15 = v25;
+          }
+          if ( *((_BYTE *)v16 + 153) != 0 )
+            goto LABEL_53;
+          if ( *(_BYTE *)(v16[2] + 152) != 1 || *(_BYTE *)(*v16 + 152) != 1 )
+          {
+            if ( *(_BYTE *)(*v16 + 152) == 1 )
+            {
+              *(_BYTE *)(v16[2] + 152) = 1;
+              *((_BYTE *)v16 + 152) = 0;
+              sub_46ECF0(v16);
+              v16 = (_DWORD *)*v6;
+            }
+            *((_BYTE *)v16 + 152) = *((_BYTE *)v6 + 152);
+            *((_BYTE *)v6 + 152) = 1;
+            *(_BYTE *)(*v16 + 152) = 1;
+            sub_46E740(v6);
+            break;
+          }
+        }
+        *((_BYTE *)v16 + 152) = 0;
+LABEL_53:
+        v4 = v6;
+        v11 = v6 == *(int **)(v15[1] + 4);
+        v6 = (int *)v6[1];
+      }
+      while ( !v11 );
+    }
+    *((_BYTE *)v4 + 152) = 1;
+  }
+  sub_46F490((char *)Block + 16);
+  j__free(Block);
+  v17 = v25[2];
+  if ( v17 != 0 )
+    v25[2] = v17 - 1;
+  *a2 = a3;
+  return a2;
+}
+
+
+### 0x470ED0 代码调用点=1 函数=1: 00472460

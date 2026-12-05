@@ -1,0 +1,93 @@
+### 全部 RTTI 类名里含 RD 且含 Hit/Damage/Num/Font/Effect/Text/Object 的
+   0079003C ??_R0?AVCNRDStackNumberSet@@@8
+   00794928 ??_R0?AVCNRDPopupTextBoxOnly@@@8
+
+### CNNumberSet vftable @006C38FC 方法表
+   [ 0] 00423B90  xrefs=1
+   [ 1] 44200000  xrefs=0
+   [ 2] 40A00000  xrefs=0
+   [ 3] 0074E4C4  xrefs=1
+   [ 4] 004253B0  xrefs=1
+   [ 5] 004902F0  xrefs=2
+   [ 6] 00490340  xrefs=2
+   [ 7] 00490370  xrefs=2
+   [ 8] 00490D70  xrefs=4
+   [ 9] 00425210  xrefs=2
+   [10] 00445C10  xrefs=3
+   [11] 00423A10  xrefs=68
+   [12] 00425230  xrefs=2
+   [13] 00425250  xrefs=2
+   [14] 00425260  xrefs=2
+   [15] 00667610  xrefs=184
+   [16] 00667620  xrefs=84
+   [17] 00667570  xrefs=21
+   [18] 00425280  xrefs=2
+   [19] 00425290  xrefs=2
+   [20] 004252A0  xrefs=2
+   [21] 004252B0  xrefs=2
+   [22] 004903D0  xrefs=2
+   [23] 004252C0  xrefs=2
+   [24] 00425310  xrefs=2
+   [25] 004252D0  xrefs=2
+   [26] 00425340  xrefs=2
+   [27] 3DCCCCCD  xrefs=0
+   [28] 00006425  xrefs=0
+   [29] 437F0000  xrefs=0
+   [30] 535F4B48  xrefs=0
+   [31] 454C5954  xrefs=0
+
+### CNRDStackNumberSet vftable @006C6500 方法表
+   [ 0] 0047A920  xrefs=1637
+   [ 1] 00540860  xrefs=1
+   [ 2] 00540840  xrefs=1
+   [ 3] 0047A920  xrefs=1637
+   [ 4] 0074F194  xrefs=1
+   [ 5] 00543BB0  xrefs=4
+   [ 6] 0044AA20  xrefs=1
+   [ 7] 00542650  xrefs=4
+   [ 8] 00541920  xrefs=3
+   [ 9] 00541950  xrefs=4
+   [10] 004B3D00  xrefs=115
+   [11] 004B3D00  xrefs=115
+   [12] 00541930  xrefs=1
+   [13] 004B3D00  xrefs=115
+   [14] 004B3D00  xrefs=115
+   [15] 004B3D00  xrefs=115
+   [16] 00540360  xrefs=16
+   [17] 00667610  xrefs=184
+   [18] 00667570  xrefs=21
+   [19] 00544150  xrefs=4
+   [20] 004083D0  xrefs=166
+   [21] 004B1090  xrefs=96
+   [22] 005443F0  xrefs=4
+   [23] 0047A920  xrefs=1637
+   [24] 00542BB0  xrefs=4
+   [25] 00541F40  xrefs=4
+   [26] 00541FA0  xrefs=4
+   [27] 00541FD0  xrefs=4
+   [28] 005721A0  xrefs=1435
+   [29] 00542C40  xrefs=4
+   [30] 00541900  xrefs=4
+   [31] 00544250  xrefs=4
+   [32] 005419E0  xrefs=4
+   [33] 0047A920  xrefs=1637
+   [34] 5F424154  xrefs=0
+   [35] 454C4553  xrefs=0
+   [36] 00005443  xrefs=0
+   [37] 0074F1DC  xrefs=1
+   [38] 00545290  xrefs=1
+   [39] 0074F224  xrefs=1
+
+### CNRDStackNumberSet vftable 方法 0..20 的调用者函数
+   [ 0] call@004C2A51 -> func 004C2A30
+   [ 0] call@004D5C9B -> func 004D5C90
+   [ 0] call@004D5CFB -> func 004D5CF0
+   [ 0] call@00536E44 -> func 00536E00
+   [ 0] call@005DB2EB -> func 005DB2E0
+   [ 0] call@00600038 -> func 00600030
+   [ 0] call@00600064 -> func 00600060
+   [ 7] call@00542737 -> func 00542730
+   [ 7] call@005428D3 -> func 005428D0
+   [ 7] call@00542913 -> func 00542910
+   [ 9] call@005423D3 -> func 005423D0
+   [ 9] call@00543154 -> func 00543150

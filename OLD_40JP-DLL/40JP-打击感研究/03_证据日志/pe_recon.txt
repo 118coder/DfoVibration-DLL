@@ -1,0 +1,118 @@
+====================================================================================================
+FILE: E:/Game/Arad40/ARAD.exe size= 3948544
+md5: b7d35caf4f951b49779f9043b6063d0f
+machine: 0x014C (i386)
+timestamp: 1150112418 chars:0x010F
+ImageBase: 0x00400000  EntryPoint(RVA): 0x0026BEA6
+Subsystem: 2 (2=GUI,3=CUI)
+sections:
+  .text      VA=0x00001000 VS=  2879936 RAW=  2883584 ent=6.52 fl=0x60000020
+  .rdata     VA=0x002C1000 VS=   775342 RAW=   778240 ent=5.60 fl=0x40000040
+  .data      VA=0x0037F000 VS=  2449380 RAW=   122880 ent=2.60 fl=0xC0000040
+  .data1     VA=0x005D5000 VS=     2272 RAW=     4096 ent=2.52 fl=0xC0000040
+  .rsrc      VA=0x005D6000 VS=   154544 RAW=   155648 ent=6.09 fl=0x40000040
+imports:
+  USER32.dll           n= 58  OffsetRect, IntersectRect, GetWindowRect, CopyRect, GetDC, AdjustWindowRectEx, GetAsyncKeyState, SetClassLongA, MessageBoxA, IsIconic, IsZoomed, GetWindowInfo, IsWindowVisible, GetWindowTextLengthA, EnumWindows, GetDesktopWindow, PostMessageA, SetCursor, PtInRect, IsWindow, SendMessageA, EnableWindow, GetParent, GetWindowTextA, RegisterClassExA
+  WINMM.dll            n= 10  mmioAdvance, timeGetTime, mmioGetInfo, mmioOpenA, mmioDescend, mmioRead, mmioAscend, mmioClose, mmioSetInfo, mmioSeek
+  SHELL32.dll          n=  1  ShellExecuteExA
+  DumpReport.dll       n=  2  InitStackTraceLibrary, RegisterExceptionCallback
+  urlmon.dll           n=  1  URLDownloadToCacheFileA
+  KERNEL32.dll         n=120  GetTickCount, SetCurrentDirectoryA, GetCurrentDirectoryA, MultiByteToWideChar, WideCharToMultiByte, GlobalFree, GlobalAlloc, SizeofResource, LoadResource, FindResourceA, VirtualQuery, GetLastError, CompareStringA, CompareStringW, GetProcAddress, LoadLibraryA, CloseHandle, CreateThread, TerminateThread, GetExitCodeThread, LocalFree, GetFileSize, CreateFileA, ReadFile, LocalAlloc
+  ADVAPI32.dll         n=  4  RegCloseKey, RegOpenKeyExA, RegOpenKeyA, RegQueryValueExA
+  ole32.dll            n=  7  CoUninitialize, OleSetContainedObject, OleInitialize, OleCreate, OleUninitialize, CoInitialize, CoCreateInstance
+  OLEAUT32.dll         n=  5  VariantChangeType, VariantClear, SysFreeString, SysAllocString, VariantInit
+  DSOUND.dll           n=  1  ord#11
+  d3d8.dll             n=  1  Direct3DCreate8
+  DINPUT8.dll          n=  1  DirectInput8Create
+  IMM32.dll            n=  6  ImmGetCandidateListA, ImmNotifyIME, ImmGetContext, ImmSetCompositionWindow, ImmReleaseContext, ImmGetCompositionStringA
+  ijl15.dll            n=  3  ord#3, ord#5, ord#2
+  WININET.dll          n= 12  HttpAddRequestHeadersA, HttpSendRequestExA, InternetWriteFile, HttpEndRequestA, InternetCloseHandle, HttpQueryInfoA, InternetOpenA, HttpSendRequestA, HttpOpenRequestA, InternetReadFile, InternetAttemptConnect, InternetConnectA
+  iphlpapi.dll         n=  3  IcmpCloseHandle, IcmpCreateFile, IcmpSendEcho
+  VERSION.dll          n=  3  VerQueryValueA, GetFileVersionInfoSizeA, GetFileVersionInfoA
+  GDI32.dll            n= 16  CreateCompatibleDC, CreateBitmap, CreateFontA, GetTextExtentPoint32A, GetDIBits, DeleteDC, GetObjectA, GetStockObject, DeleteObject, BitBlt, CreateDIBSection, SetTextColor, TextOutA, SetBkMode, CreateSolidBrush, SelectObject
+  WS2_32.dll           n= 29  WSAEnumNetworkEvents, WSACloseEvent, WSACreateEvent, connect, recv, select, WSARecvFrom, closesocket, WSAStartup, WSACleanup, send, ntohl, sendto, recvfrom, inet_ntoa, ntohs, gethostname, WSAGetLastError, gethostbyname, inet_addr, socket, ioctlsocket, htons, htonl, bind
+  fmod.dll             n= 15  _FSOUND_SetMixer@4, _FSOUND_Stream_Close@4, _FSOUND_Stream_Open@16, _FSOUND_Close@0, _FSOUND_Update@0, _FSOUND_Init@12, _FSOUND_Stream_SetPosition@8, _FSOUND_GetChannelsPlaying@0, _FSOUND_Stream_SetEndCallback@12, _FSOUND_StopSound@4, _FSOUND_SetVolume@8, _FSOUND_SetPan@8, _FSOUND_SetOutput@4, _FSOUND_Stream_Play@8, _FSOUND_SetDriver@4
+====================================================================================================
+FILE: E:/Game/Arad40/AradServer.exe size= 13131522
+md5: d3d35a8af2356d928e2bebfb9f0ca270
+machine: 0x8664 (amd64)
+timestamp: 1788966302 chars:0x0022
+ImageBase: 0x140000000  EntryPoint(RVA): 0x0000E310
+Subsystem: 2 (2=GUI,3=CUI)
+sections:
+  .text      VA=0x00001000 VS=   182304 RAW=   182784 ent=6.46 fl=0x60000020
+  .rdata     VA=0x0002E000 VS=    82592 RAW=    82944 ent=5.72 fl=0x40000040
+  .data      VA=0x00043000 VS=    19184 RAW=     3584 ent=1.82 fl=0xC0000040
+  .pdata     VA=0x00048000 VS=     9528 RAW=     9728 ent=5.43 fl=0x40000040
+  .fptable   VA=0x0004B000 VS=      256 RAW=      512 ent=0.00 fl=0xC0000040
+  .rsrc      VA=0x0004C000 VS=    94796 RAW=    95232 ent=5.24 fl=0x40000040
+  .reloc     VA=0x00064000 VS=     1888 RAW=     2048 ent=5.24 fl=0x42000040
+imports:
+  USER32.dll           n= 32  CreateWindowExW, ShutdownBlockReasonCreate, MsgWaitForMultipleObjects, ShowWindow, DestroyWindow, RegisterClassW, DefWindowProcW, PeekMessageW, DispatchMessageW, TranslateMessage, GetMonitorInfoW, MonitorFromPoint, GetCursorPos, GetSystemMetrics, PostMessageW, GetMessageW, MessageBoxW, MessageBoxA, SystemParametersInfoW, DestroyIcon, SetWindowLongPtrW, GetWindowLongPtrW, GetClientRect, InvalidateRect, ReleaseDC
+  COMCTL32.dll         n=  1  ord#380
+  KERNEL32.dll         n=109  GetACP, IsValidCodePage, GetStringTypeW, GetFileAttributesExW, SetEnvironmentVariableW, FlushFileBuffers, LCMapStringW, CompareStringW, VirtualProtect, GetCurrentDirectoryW, HeapAlloc, GetFileSizeEx, GetConsoleOutputCP, GetOEMCP, GetCPInfo, GetLastError, FreeLibrary, GetProcAddress, LoadLibraryExW, GetModuleHandleW, MulDiv, FormatMessageW, CloseHandle, GetCurrentProcess, QueryFullProcessImageNameW
+  ADVAPI32.dll         n=  4  ConvertSidToStringSidW, OpenProcessToken, GetTokenInformation, ConvertStringSecurityDescriptorToSecurityDescriptorW
+  GDI32.dll            n=  3  SelectObject, DeleteObject, CreateFontIndirectW
+====================================================================================================
+FILE: E:/Game/Arad40/nengine.dll size= 643072
+md5: fc44849c0c8fa2aa8a5623e64ed7e1ab
+machine: 0x014C (i386)
+timestamp: 1136441734 chars:0x210E
+ImageBase: 0x10000000  EntryPoint(RVA): 0x000628EE
+Subsystem: 2 (2=GUI,3=CUI)
+sections:
+  .text      VA=0x00001000 VS=   409930 RAW=   413696 ent=6.63 fl=0x60000020
+  .rdata     VA=0x00066000 VS=   163772 RAW=   163840 ent=5.91 fl=0x40000040
+  .data      VA=0x0008E000 VS=  1406580 RAW=    20480 ent=4.44 fl=0xC0000040
+  .data1     VA=0x001E6000 VS=     2304 RAW=     4096 ent=2.51 fl=0xC0000040
+  .rsrc      VA=0x001E7000 VS=      920 RAW=     4096 ent=0.96 fl=0x40000040
+  .reloc     VA=0x001E8000 VS=    32726 RAW=    32768 ent=4.82 fl=0x42000040
+imports:
+  d3d8.dll             n=  1  Direct3DCreate8
+  DDRAW.dll            n=  2  DirectDrawCreateEx, DirectDrawEnumerateA
+  DINPUT8.dll          n=  1  DirectInput8Create
+  DSOUND.dll           n=  1  ord#11
+  IMM32.dll            n=  4  ImmReleaseContext, ImmGetCompositionStringA, ImmSetCompositionWindow, ImmGetContext
+  WINMM.dll            n= 10  timeGetTime, mmioClose, mmioAscend, mmioRead, mmioDescend, mmioOpenA, mmioSeek, mmioSetInfo, mmioAdvance, mmioGetInfo
+  WS2_32.dll           n= 16  socket, setsockopt, htons, inet_addr, connect, WSAAsyncSelect, ioctlsocket, recv, send, closesocket, WSAStartup, getsockname, inet_ntoa, WSACleanup, ntohl, WSAGetLastError
+  ijl15.dll            n=  4  ord#5, ord#2, ord#4, ord#3
+  KERNEL32.dll         n= 40  DisableThreadLibraryCalls, GetSystemTimeAsFileTime, GetCurrentProcessId, MultiByteToWideChar, WideCharToMultiByte, OutputDebugStringA, GetVersionExA, Sleep, CreateThread, CloseHandle, ResumeThread, GlobalUnlock, GlobalLock, GlobalFree, GlobalReAlloc, GlobalAlloc, CreateEventA, CreateFileA, DeleteFileA, ReadFile, WriteFile, SetCurrentDirectoryA, GetCurrentDirectoryA, InitializeCriticalSection, QueryPerformanceFrequency
+  USER32.dll           n= 46  SetRect, IntersectRect, OffsetRect, CopyRect, PostQuitMessage, ShowWindow, SetFocus, MessageBoxA, FillRect, SetCursorPos, FindWindowA, SetForegroundWindow, KillTimer, SetTimer, UpdateWindow, ShowCursor, GetMessageA, TranslateMessage, DispatchMessageA, PeekMessageA, DefWindowProcA, CallWindowProcA, GetAsyncKeyState, ClientToScreen, ChangeDisplaySettingsA
+  GDI32.dll            n= 27  CreatePen, MoveToEx, LineTo, Ellipse, CreateBitmap, GetDIBits, GetObjectA, CreateFontA, Pie, GetDeviceCaps, GetStockObject, SetBkMode, SetTextColor, TextOutA, CreateDIBSection, DeleteObject, StretchBlt, CreateCompatibleDC, SelectObject, BitBlt, DeleteDC, SelectPalette, CreateCompatibleBitmap, GetTextExtentPoint32A, SetTextCharacterExtra
+  comdlg32.dll         n=  1  GetOpenFileNameA
+  ADVAPI32.dll         n=  3  RegQueryValueExA, RegCloseKey, RegOpenKeyA
+  ole32.dll            n=  3  CoInitialize, CoCreateInstance, CoUninitialize
+  MSVCP71.dll          n= 21  ??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@D@Z, ??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z, ??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z, ??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ, ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z, ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ, ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z, ?close@?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ, ?write@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@PBDH@Z, ?open@?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXPBDHH@Z, ??0?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAE@XZ, ??$?MDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z, ?_Nomemory@std@@YAXXZ, ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z, ?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z, ??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z, ??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z, ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ, ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z, ?copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPADII@Z, ?clear@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+  MSVCR71.dll          n= 65  __CxxFrameHandler, ??1exception@@UAE@XZ, ??0exception@@QAE@XZ, _strlwr, ??0exception@@QAE@ABV0@@Z, ??_V@YAXPAX@Z, ??3@YAXPAX@Z, _CxxThrowException, memmove, fwrite, fread, _purecall, fclose, fopen, vsprintf, fseek, ftell, fprintf, fputc, _setjmp3, __CxxLongjmpUnwind, qsort, atof, atoi, sscanf
+exports n=2155: ??0?$Singleton@VCDXScreenShot@nengine@@@nengine@@IAE@XZ, ??0?$Singleton@VCDXScreenShot@nengine@@@nengine@@QAE@ABV01@@Z, ??0CDXScreenShot@nengine@@IAE@XZ, ??0CDXScreenShot@nengine@@QAE@ABV01@@Z, ??0CNAlphaBitmap15@nengine@@QAE@ABV01@@Z, ??0CNAlphaBitmap15@nengine@@QAE@W4ENUM_IMAGETYPE@1@@Z, ??0CNAlphaBitmap@nengine@@QAE@ABV01@@Z, ??0CNAlphaBitmap@nengine@@QAE@W4ENUM_IMAGETYPE@1@@Z, ??0CNAni@nengine@@QAE@ABV01@@Z, ??0CNAni@nengine@@QAE@PAVCNImagePack@1@K@Z, ??0CNAni@nengine@@QAE@XZ, ??0CNAnimation@nengine@@QAE@ABV01@@Z, ??0CNAnimation@nengine@@QAE@XZ, ??0CNAnimationPack@nengine@@QAE@ABV01@@Z, ??0CNAnimationPack@nengine@@QAE@XZ, ??0CNBitmap15@nengine@@QAE@ABV01@@Z, ??0CNBitmap15@nengine@@QAE@W4ENUM_IMAGETYPE@1@@Z, ??0CNBitmap16@nengine@@QAE@ABV01@@Z, ??0CNBitmap16@nengine@@QAE@W4ENUM_IMAGETYPE@1@@Z, ??0CNBitmap8@nengine@@QAE@ABV01@@Z, ??0CNBitmap8@nengine@@QAE@W4ENUM_IMAGETYPE@1@@Z, ??0CNButton@nengine@@QAE@AAV01@@Z, ??0CNButton@nengine@@QAE@PAVCNImagePack@1@KKKKPAVISound@1@1@Z, ??0CNButton@nengine@@QAE@XZ, ??0CNButtonList@nengine@@QAE@AAV01@@Z, ??0CNButtonList@nengine@@QAE@K@Z, ??0CNButtonList@nengine@@QAE@XZ, ??0CNCharSet@nengine@@QAE@ABV01@@Z, ??0CNCharSet@nengine@@QAE@PAVIImage@1@PAVCNImagePack@1@QAEK@Z, ??0CNCharSet@nengine@@QAE@XZ, ??0CNCheckBox@nengine@@QAE@AAV01@@Z, ??0CNCheckBox@nengine@@QAE@PAVCNImagePack@1@KKKKPAVISound@1@1@Z, ??0CNCheckBox@nengine@@QAE@XZ, ??0CNComboBox@nengine@@QAE@AAV01@@Z, ??0CNComboBox@nengine@@QAE@K@Z, ??0CNComboBox@nengine@@QAE@XZ, ??0CND3DBaseImage32@nengine@@QAE@ABV01@@Z, ??0CND3DBaseImage32@nengine@@QAE@W4ENUM_IMAGETYPE@1@@Z, ??0CND3DBaseImage8@nengine@@QAE@ABV01@@Z, ??0CND3DBaseImage8@nengine@@QAE@W4ENUM_IMAGETYPE@1@@Z
+====================================================================================================
+FILE: E:/Game/Arad40/arad_hook.dll size= 774604
+md5: 399acbb2956dc7315d239e2305c5a088
+machine: 0x014C (i386)
+timestamp: 1788635519 chars:0x2106
+ImageBase: 0x6E800000  EntryPoint(RVA): 0x000011F0
+Subsystem: 3 (2=GUI,3=CUI)
+sections:
+  .text      VA=0x00001000 VS=   222188 RAW=   222208 ent=6.24 fl=0x60000060
+  .data      VA=0x00038000 VS=      668 RAW=     1024 ent=3.16 fl=0xC0000040
+  .rdata     VA=0x00039000 VS=    26860 RAW=    27136 ent=5.89 fl=0x40000040
+  /4         VA=0x00040000 VS=    62656 RAW=    62976 ent=4.88 fl=0x40000040
+  .bss       VA=0x00050000 VS=     3420 RAW=        0 ent=0.00 fl=0xC0000080
+  .edata     VA=0x00051000 VS=       80 RAW=      512 ent=0.93 fl=0x40000040
+  .idata     VA=0x00052000 VS=     3864 RAW=     4096 ent=5.19 fl=0x40000040
+  .tls       VA=0x00053000 VS=        8 RAW=      512 ent=0.00 fl=0xC0000040
+  .reloc     VA=0x00054000 VS=     9992 RAW=    10240 ent=6.56 fl=0x42000040
+  /14        VA=0x00057000 VS=     1208 RAW=     1536 ent=2.12 fl=0x42000040
+  /29        VA=0x00058000 VS=    69241 RAW=    69632 ent=5.93 fl=0x42000040
+  /41        VA=0x00069000 VS=    15154 RAW=    15360 ent=4.83 fl=0x42000040
+  /55        VA=0x0006D000 VS=    31325 RAW=    31744 ent=5.07 fl=0x42000040
+  /67        VA=0x00075000 VS=      407 RAW=      512 ent=4.04 fl=0x42000040
+  /78        VA=0x00076000 VS=     9918 RAW=    10240 ent=4.94 fl=0x42000040
+  /94        VA=0x00079000 VS=    29879 RAW=    30208 ent=5.87 fl=0x42000040
+  /110       VA=0x00081000 VS=     1473 RAW=     1536 ent=5.80 fl=0x42000040
+imports:
+  dbghelp.dll          n=  1  MiniDumpWriteDump
+  KERNEL32.dll         n= 75  AddVectoredExceptionHandler, CloseHandle, CreateEventA, CreateFileA, CreateSemaphoreA, CreateThread, CreateToolhelp32Snapshot, DeleteCriticalSection, DisableThreadLibraryCalls, DuplicateHandle, EnterCriticalSection, FlushInstructionCache, FormatMessageA, FreeLibrary, GetCurrentProcess, GetCurrentProcessId, GetCurrentThread, GetCurrentThreadId, GetFileSize, GetFileSizeEx, GetHandleInformation, GetLastError, GetLocalTime, GetModuleFileNameA, GetModuleHandleA
+  msvcrt.dll           n= 51  __lc_codepage, __p___mb_cur_max, __p__iob, _amsg_exit, _assert, _beginthreadex, _endthreadex, _errno, _fileno, _initterm, _lock, _read, _setjmp3, _setmode, _snprintf, _snprintf_s, _strdup, _stricmp, _unlock, _vsnprintf, _vsnprintf_s, _write, abort, calloc, fflush
+  WS2_32.dll           n=  5  WSAGetLastError, WSASetLastError, getnameinfo, inet_addr, ioctlsocket
+exports n=1: AradHookInstall

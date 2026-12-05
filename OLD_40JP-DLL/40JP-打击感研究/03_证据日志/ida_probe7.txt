@@ -1,0 +1,45 @@
+### 名字含 Number/NumberSet 的符号
+   006C38FC ??_7CNNumberSet@nengine@@6B@
+   006C6500 ??_7CNRDStackNumberSet@@6B@
+   006C8D90 aTestUserNumber
+   006FB864 aDropProbNumber
+   006FC5F4 aPlayerNumber
+   00729CE4 aNumberD
+   0074E44C ??_R1A@?0A@A@CNNumberSet@nengine@@8
+   0074E464 ??_R2CNNumberSet@nengine@@8
+   0074E470 ??_R3CNNumberSet@nengine@@8
+   0074E480 ??_R4CNNumberSet@nengine@@6B@
+   0074F0F8 ??_R1A@?0A@A@CNRDStackNumberSet@@8
+   0074F110 ??_R2CNRDStackNumberSet@@8
+   0074F120 ??_R3CNRDStackNumberSet@@8
+   0074F130 ??_R4CNRDStackNumberSet@@6B@
+   0077F700 ??_R0?AVCNNumberSet@nengine@@@8
+   0079003C ??_R0?AVCNRDStackNumberSet@@@8
+   009B89B4 dwNumberOfBytesRead
+   009D3E40 uNumber
+
+### 命中特效资源串 xrefs
+   -- CriticalHit.ani @006F9B48
+      ref@004E8664 func=004E85E0
+   -- UnionHit.ani @006F9B88
+      ref@004E87F3 func=004E8770
+   -- KnockSmall.ani @006F9AEB
+   -- HitEffect/Animation/ @006F9CFC
+      ref@004E8FC1 func=004E88A0
+      ref@004E9396 func=004E88A0
+      ref@004E95F3 func=004E88A0
+   -- NeopleFontFile @006C29AC
+      ref@00416FA9 func=00416F40
+      ref@0041709B func=00417030
+   -- MagicHit3.ani @006F9D18
+      ref@004E8E3D func=004E88A0
+   -- LightHit.ani @006F9D44
+      ref@004E8D3C func=004E88A0
+
+### sub_4D4D40 (HP 变更) 的调用者
+   count=6: 004D8E27 006CCAA4 00726A74 00726FAC 00727A24 00727F64
+   ===== caller func 004D8DF0 (call@004D8E27) =====
+   entry: 55 8b ec 57 8b f9 8b 07 ff 90 34 01
+
+### sub_4D49E0 (广播 a2=3 被击) 调用者链
+   count=153: 006CBCE4 006CC21C 006CC9EC 006CCDEC 006CD30C 006CD82C 006CDD4C 006CE26C 006CE78C 006CECB4 006CF1D4 006CF704 006CFC24 006D0144 006D0664 006D10B4 006D15DC 006D1B04 006D2034 006D2564

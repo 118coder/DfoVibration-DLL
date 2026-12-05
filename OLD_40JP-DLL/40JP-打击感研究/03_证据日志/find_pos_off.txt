@@ -1,0 +1,16 @@
+引用 0x8F7C04 的立即数位置数: 393
+按偏移计数(前 30):
+   +0x010  n=3
+   +0x008  n=2
+   +0x050  n=2
+   +0x014  n=1
+
+样例:
+   ref@0x4658c4  004658E8  fstp   qword ptr [esp + 0x10]
+   ref@0x4658c4  004658EF  fstp   qword ptr [esp + 8]
+   ref@0x4659bc  004659E0  fstp   qword ptr [esp + 0x10]
+   ref@0x4659bc  004659E7  fstp   qword ptr [esp + 8]
+   ref@0x4e86eb  004E870B  fld    dword ptr [esi + 0x14]
+   ref@0x4e86eb  004E871E  fld    dword ptr [esi + 0x10]
+   ref@0x5fdd37  005FDD65  fld    dword ptr [esi + 0x50]
+   ref@0x5fdd4a  005FDD65  fld    dword ptr [esi + 0x50]

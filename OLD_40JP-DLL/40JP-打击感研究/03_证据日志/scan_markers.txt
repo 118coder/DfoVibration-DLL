@@ -1,0 +1,60 @@
+### sections
+  .text    VA=00401000 VS=002BF1C0 RAWPTR=00001000 RAW=002C0000
+  .rdata   VA=006C1000 VS=000BD4AE RAWPTR=002C1000 RAW=000BE000
+  .data    VA=0077F000 VS=00255FE4 RAWPTR=0037F000 RAW=0001E000
+  .data1   VA=009D5000 VS=000008E0 RAWPTR=0039D000 RAW=00001000
+  .rsrc    VA=009D6000 VS=00025BB0 RAWPTR=0039E000 RAW=00026000
+image hi = 0x009FBBB0
+
+### import DLLs (full)
+  USER32.dll         n=58
+  WINMM.dll          n=10
+  SHELL32.dll        n=1
+  DumpReport.dll     n=2
+  urlmon.dll         n=1
+  KERNEL32.dll       n=120
+  ADVAPI32.dll       n=4
+  ole32.dll          n=7
+  OLEAUT32.dll       n=5
+  DSOUND.dll         n=1
+  d3d8.dll           n=1
+  DINPUT8.dll        n=1
+  IMM32.dll          n=6
+  ijl15.dll          n=3
+  WININET.dll        n=12
+  iphlpapi.dll       n=3
+  VERSION.dll        n=3
+  GDI32.dll          n=16
+  WS2_32.dll         n=29
+  fmod.dll           n=15
+
+### string search (ASCII)
+  VICTORY_UP_LOOP          : VA=00724A30 full=b'VICTORY_UP_LOOP'
+  DEFEAT_DOWN_LOOP         : VA=00724A1C full=b'DEFEAT_DOWN_LOOP'
+  R_STAGE_FINALE           : VA=006F9A94 full=b'R_STAGE_FINALE'
+  RESULT_COME              : VA=00724A10 full=b'RESULT_COME'
+  RANK_UP                  : VA=00724A40 full=b'RANK_UP'
+  RESULT_SCORE_UP_LOOP     : VA=006C8880 full=b';RESULT_SCORE_UP_LOOP'
+  HK_STYLE                 : VA=006C3974 full=b'CHK_STYLE'
+  HK_TECHNIC               : VA=006C3980 full=b'HK_TECHNIC'
+  R_ALL_KILL               : NOT FOUND
+  R_FAINT                  : NOT FOUND
+  HK1_COUNT_1              : VA=006C78AC full=b'HK1_COUNT_1'
+  HK1_COUNT_2              : VA=006C78B8 full=b'HK1_COUNT_2'
+  HK1_COUNT_3              : VA=006C78C4 full=b'HK1_COUNT_3'
+  R_HK2_1GOOD              : VA=006C3A9C full=b'R_HK2_1GOOD'
+  R_HK2_2GOOD              : VA=006C3A90 full=b'R_HK2_2GOOD'
+  R_HK2_3GOOD              : VA=006C3A84 full=b'R_HK2_3GOOD'
+  HK1_FIGHT                : VA=006C78A0 full=b'HK1_FIGHT'
+  RESULT_CHARACTER         : VA=006C8898 full=b'RESULT_CHARACTER'
+  COUNT_DOWN               : VA=006CBA24 full=b'COUNT_DOWN'
+  STYLE                    : VA=006C3977 full=b'CHK_STYLE'
+  TECHNIC                  : VA=006C3983 full=b'HK_TECHNIC'
+
+### immediate 0xA1B2C3D4 (P0 enc key seed)
+  hits: 0
+
+### push 0x211 (68 11 02 00 00) count
+  count=101
+
+### dword 0x00000000 at end

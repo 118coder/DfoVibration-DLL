@@ -1,0 +1,115 @@
+### A. RTTI 全文件搜索 '.?AV' / '.?AU'
+   .data    0077F294  exception
+   .data    0077F2AC  logic_error@std
+   .data    0077F2CC  length_error@std
+   .data    0077F410  out_of_range@std
+   .data    0077F498  crypt4byte
+   .data    0077F4B4  IObject@nengine
+   .data    0077F4D4  IModule@nengine
+   .data    0077F4F4  IAppendDraw@nengine
+   .data    0077F518  CNTimer@nengine
+   .data    0077F538  CNMainGameModule
+   .data    0077F558  CNEntranceChannel
+   .data    0077F578  CNSelectDungeonModule
+   .data    0077F59C  CNPVPModule
+   .data    0077F5B8  CNEntranceModule
+   .data    0077F5D8  CNWarRoomModule
+   .data    0077F5F8  CNChaosModule
+   .data    0077F614  CNImagePackList@nengine
+   .data    0077F63C  CNRoomListModule
+   .data    0077F65C  CNRDTutorialTip
+   .data    0077F67C  nMinimizeWindows@nmodule
+   .data    0077F6A8  ISocket@nengine
+   .data    0077F6C8  CNGameSocket
+   .data    0077F6E8  CNString@nengine
+   .data    0077F708  CNNumberSet@nengine
+   .data    0077F72C  CNRDParticleCreater
+   .data    0077F750  IRDCollisionObject
+   .data    0077F774  IRDActiveObject
+   .data    0077F794  IControl@nengine
+   .data    0077F7B8  CNRDObjectParticleCreater
+   .data    0077F7E0  clong
+   .data    0077F7F4  CNUser
+   .data    0077F810  KMessenger
+   .data    0077F82C  KGameMessenger
+   .data    0077F84C  CNRDObject
+   .data    0077F868  CNRDVirtualCharacter
+   .data    0077F894  CNRDStage
+   .data    0077F8AC  CNRDPassiveObject
+   .data    0077F8CC  IRDMonster
+   .data    0077F8E8  CNRDDonkey
+   .data    0077F938  UdpPacketHandler
+   .data    0077F958  CNWarRoomManager
+   .data    0077F978  cfloat
+   .data    0077F990  CNRDConfigFile
+   .data    0077F9B0  Camera
+   .data    0077F9C8  CNRDAStar
+   .data    0077F9E4  CNRDItemTradeModule
+   .data    0077FA08  IAbstractInterface
+   .data    0077FA2C  ITextFilter
+   .data    0077FA48  CNWebTextFilter
+   .data    0077FA68  IRDPopupWindow
+   .data    0077FA88  CNRDSeriasPresentListWindow
+   .data    0077FAB4  IRDItem
+   .data    0077FACC  CNRDStackable
+   .data    0077FAE8  CNPvpRoom
+   .data    0077FB00  CNRDInterfaceManager
+   .data    0077FB24  CNSlangTextFilter
+   .data    0077FB44  iNetworkTimeEventSender
+   .data    0077FB6C  iRelayPacketReciever
+   .data    0077FB90  CNRDUdpModule
+   .data    0077FBAC  CNUserManager
+   total: 746
+
+### B. 含关键字的名字（任意形式）
+   IRDMonster       n=2  006F98E9 0077F8D0
+   NumberObject     n=0  
+   RDNumber         n=0  
+   CNFrenzy         n=0  
+   CNWindShaker     n=1  00793F2C
+   Camera           n=1  0077F9B4
+   CNUser           n=2  0077F7F8 0077FBB0
+   ActiveStatus     n=35  006C4F1F 006C6F0B 006CB3B3 006CB3E7 006CB41B 006CB453 006CB47F 006CB4AB 006CB4D7 006CB507
+   DamageFont       n=0  
+   DAMAGE           n=3  006CAF25 006CAF65 006CB0CA
+   NUMBER           n=0  
+
+### C. broadcast sub_426820 的调用者（找 a2=3 被击调用点 → 伤害管线）
+   call@004962C2 func=00496010
+   call@004962EC func=00496010
+   call@004D4A0F func=004D49E0
+   call@004D4EAD func=004D4D40
+   call@004E45F7 func=004E4430
+   call@004E5D57 func=004E5CE0
+   call@004E5D8E func=004E5CE0
+   call@0058158E func=0057A980
+
+### D. camshake 候选的调用者数量
+   00422670 callers=1
+   0042F160 callers=2
+   004372E0 callers=1
+   0048F700 callers=3
+   00492030 callers=2
+   0049A320 callers=205
+   004ECFE0 callers=2
+   004F50F0 callers=2
+   00528140 callers=1
+   00528390 callers=2
+   00591450 callers=1
+   00592920 callers=1
+
+### E. 玩家对象全局候选 dword_8F7C04 / dword_8F7C08
+   008F7C04 xrefs=393
+   008F7C08 xrefs=49
+   008F7C00 xrefs=15
+
+### F. sender 0x432EA0 反编译（看参数布局）
+void *__cdecl sub_432EA0(void *Src, int a2, int a3, int a4)
+{
+  void *result; // eax
+
+  result = Src;
+  if ( strcmp((const char *)Src, szPassword) != 0 )
+    return (void *)sub_65FE10(Src, 0, a3, a4, 0, 0xFFFF, a2);
+  return result;
+}

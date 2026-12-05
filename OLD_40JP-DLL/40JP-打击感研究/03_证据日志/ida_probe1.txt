@@ -1,0 +1,132 @@
+### 1. MSVC RTTI 类名全表 ('.?AV<name>@@')
+  total classes: 0
+
+### 2. 状态串 xrefs
+  -- HK_STYLE @006C3974
+     from 00426AFF  func=00426820
+     from 0042725A  func=004271B0
+  -- HK_TECHNIC @006C3980
+     from 00426ABD  func=00426820
+  -- VICTORY_UP_LOOP @00724A30
+     from 0054FD87  func=0054F9E0
+  -- R_STAGE_FINALE @006F9A94
+     from 004E45BB  func=004E4430
+  -- IRDMonster_str @006F98E9
+
+### 3. 函数包含 0x426ABD (push HK_TECHNIC 处) + 反编译
+  func 00426820 - 00426B10
+  entry bytes: 55 8b ec 8b 45 08 53 33 db 3b c3 56 8b f1 0f 85
+int __thiscall sub_426820(int this, int a2, int a3)
+{
+  int result; // eax
+
+  result = a2;
+  if ( a2 != 0 )
+  {
+    switch ( a2 )
+    {
+      case 1:
+        dword_8F7B84 = *(_DWORD *)(sub_418DD0(86) + 20);
+        dword_8F7B7C = dword_8F7B84 + ((unsigned int)dword_8F7B84 >> 1);
+        dword_8F7B1C = 200;
+        dword_8F7B80 = 0;
+        dword_8F7B20 = 500;
+        dword_8F7B24 = 200;
+        dword_8F7BE0 = 0;
+        *(_DWORD *)(this + 1252) = 1;
+        *(_BYTE *)(this + 485) = 0;
+        *(_BYTE *)(this + 486) = 0;
+        sub_698F90(dword_8F7B1C, 0);
+        *(_BYTE *)(this + 977) = 0;
+        *(_BYTE *)(this + 978) = 0;
+        result = sub_698F90(500, 0);
+        *(_BYTE *)(this + 1161) = 1;
+        break;
+      case 2:
+        if ( dword_8F7C04 != 0 )
+        {
+          dword_8F7B90 = *(_DWORD *)(sub_418DD0(85) + 20);
+          dword_8F7B88 = dword_8F7B90 + ((unsigned int)dword_8F7B90 >> 1);
+          dword_8F7B28 = 200;
+          dword_8F7B8C = 0;
+          dword_8F7B2C = 500;
+          dword_8F7B30 = 200;
+          *(_DWORD *)(this + 1252) = 2;
+          dword_8F7BE4 = 0;
+          *(_BYTE *)(this + 513) = 0;
+          *(_BYTE *)(this + 514) = 0;
+          sub_698F90(dword_8F7B28, 0);
+          return sub_424D80(2);
+        }
+        break;
+      case 3:
+        *(_BYTE *)(this + 573) = 0;
+        *(_BYTE *)(this + 574) = 0;
+        sub_698F90(1500, 0);
+        *(_DWORD *)(this + 556) += a3;
+        return (*(int (__thiscall **)(int, const char *, int, _DWORD, _DWORD))(*(_DWORD *)dword_8F7C04 + 212))(
+                 dword_8F7C04,
+                 "HK_ATTACKED",
+                 -1,
+                 0,
+                 0);
+      case 4:
+        return sub_424D80(4);
+      case 5:
+        *(_DWORD *)(this + 900) = a3;
+        *(_BYTE *)(this + 885) = 0;
+        *(_BYTE *)(this + 886) = 0;
+        sub_698F90(1500, 0);
+        return sub_424D80(5);
+      case 7:
+        *(_DWORD *)(this + 592) = a3;
+        *(_BYTE *)(this + 609) = 0;
+        *(_BYTE *)(this + 610) = 0;
+        sub_698F90(1500, 0);
+        return (*(int (__thiscall **)(int, const char *, int, _DWORD, _DWORD))(*(_DWORD *)dword_8F7C04 + 212))(
+                 dword_8F7C04,
+                 "HK_TECHNIC",
+                 -1,
+                 0,
+                 0);
+      case 6:
+        *(_DWORD *)(this + 628) = a3;
+        *(_BYTE *)(this + 645) = 0;
+        *(_BYTE *)(this + 646) = 0;
+        sub_698F90(1500, 0);
+        return (*(int (__thiscall **)(int, const char *, int, _DWORD, _DWORD))(*(_DWORD *)dword_8F7C04 + 212))(
+                 dword_8F7C04,
+                 "HK_STYLE",
+                 -1,
+                 0,
+                 0);
+      default:
+        break;
+    }
+  }
+  else
+  {
+    dword_8F7B78 = *(_DWORD *)(sub_418DD0(87) + 20);
+    dword_8F7B70 = dword_8F7B78 + ((unsigned int)dword_8F7B78 >> 1);
+    dword_8F7B10 = 200;
+    dword_8F7B74 = 0;
+    dword_8F7B14 = 500;
+    dword_8F7B18 = 200;
+    *(_DWORD *)(this + 1252) = 0;
+    dword_8F7BDC = 0;
+    *(_BYTE *)(this + 541) = 0;
+    *(_BYTE *)(this + 542) = 0;
+    sub_698F90(dword_8F7B10, 0);
+    *(_BYTE *)(this + 949) = 0;
+    *(_BYTE *)(this + 950) = 0;
+    result = sub_698F90(500, 0);
+    *(_BYTE *)(this + 1160) = 1;
+  }
+  return result;
+}
+
+
+### 4. 函数 0x432EA0 (sender) 概览
+  func: 00432EA0-00432EDE
+  entry bytes: 55 8b ec 8b 45 08 56 57 bf 41 17 6c 00 8b f0 b9
+  xref count: 430

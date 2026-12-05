@@ -1,0 +1,3201 @@
+### 同时写 +0x11C 与 +0x120 的函数（镜头震动 setter 候选）
+   0041FDC0 xrefs=1 entry=53 56 8b f1 8a 46 04 33 db 3a c3 0f
+   0042CC40 xrefs=1 entry=55 8b ec 83 ec 08 53 56 57 8b f9 33
+   0042D6A0 xrefs=2 entry=55 8b ec 6a ff 68 e0 29 6a 00 64 a1
+   0044FF60 xrefs=1 entry=55 8b ec 6a ff 68 fe 4d 6a 00 64 a1
+   00450130 xrefs=1 entry=55 8b ec 6a ff 68 fe 4d 6a 00 64 a1
+   00450620 xrefs=1 entry=55 8b ec 6a ff 68 92 4f 6a 00 64 a1
+   00450970 xrefs=1 entry=55 8b ec 6a ff 68 92 4f 6a 00 64 a1
+   00454BC0 xrefs=1 entry=53 56 8b f1 8a 46 04 33 db 3a c3 0f
+   00476000 xrefs=2 entry=55 8b ec 83 ec 08 53 56 57 33 db 8b
+   00481420 xrefs=2 entry=55 8b ec 51 53 56 8b f1 33 db 68 41
+   00481720 xrefs=1 entry=55 8b ec 6a ff 68 5a 68 6a 00 64 a1
+   004D0D00 xrefs=2 entry=55 8b ec 51 53 56 57 8b f1 33 db 53
+   004D0F00 xrefs=1 entry=55 8b ec 6a ff 68 0c bd 6a 00 64 a1
+   004D1140 xrefs=2 entry=55 8b ec 51 53 56 8b f1 8b 86 30 01
+   0052CA40 xrefs=1 entry=55 8b ec 6a ff 68 66 17 6b 00 64 a1
+   00550D20 xrefs=1 entry=55 8b ec 6a ff 68 ee 32 6b 00 64 a1
+   00560D10 xrefs=1 entry=55 8b ec 6a ff 68 df 40 6b 00 64 a1
+   00568310 xrefs=1 entry=55 8b ec 53 8b 5d 08 56 57 8b f1 53
+   0056F660 xrefs=1 entry=55 8b ec 83 ec 0c 8b 81 10 01 00 00
+   005FE330 xrefs=1 entry=33 c0 89 81 1c 01 00 00 89 81 20 01
+   005FE3A0 xrefs=1 entry=55 8b ec 64 a1 00 00 00 00 6a ff 68
+
+  ================= func 0041FDC0 =================
+char __thiscall sub_41FDC0(int this)
+{
+  char result; // al
+
+  result = *(_BYTE *)(this + 4);
+  if ( result == 0 )
+  {
+    *(_DWORD *)(this + 8) = 0;
+    *(_DWORD *)(this + 12) = 8;
+    *(_DWORD *)(this + 16) = 0;
+    *(_DWORD *)(this + 20) = 0;
+    *(_DWORD *)(this + 24) = 0;
+    *(_DWORD *)(this + 28) = 0;
+    *(_DWORD *)(this + 32) = 0;
+    *(_DWORD *)(this + 36) = 0;
+    *(_DWORD *)(this + 40) = 0;
+    *(_DWORD *)(this + 44) = 0;
+    *(_BYTE *)(this + 76) = 0;
+    *(_DWORD *)(this + 108) = 0;
+    dword_99FCC8 = 0;
+    *(_BYTE *)(this + 112) = 0;
+    *(_DWORD *)(this + 244) = 0;
+    sub_41A590(0);
+    *(_DWORD *)(this + 284) = -1;
+    *(_DWORD *)(this + 288) = -1;
+    *(_DWORD *)(this + 292) = 0;
+    *(_BYTE *)(this + 296) = 0;
+    *(_BYTE *)(this + 113) = 0;
+    *(_BYTE *)(this + 177) = 0;
+    *(_DWORD *)(this + 297) = 0;
+    *(_DWORD *)(this + 301) = 0;
+    *(_BYTE *)(this + 305) = 0;
+    *(_DWORD *)(this + 308) = 0;
+    *(_DWORD *)(this + 312) = 0;
+    *(_DWORD *)(this + 316) = 0;
+    *(_DWORD *)(this + 320) = 0;
+    *(_DWORD *)(this + 324) = 0;
+    *(_DWORD *)(this + 328) = 0;
+    *(_DWORD *)(this + 332) = 0;
+    *(_DWORD *)(this + 336) = 0;
+    *(_DWORD *)(this + 340) = 0;
+    *(_BYTE *)(this + 344) = 0;
+    *(_DWORD *)(this + 348) = 0;
+    return this + 52;
+  }
+  return result;
+}
+
+
+  ================= func 0042CC40 =================
+_DWORD *__thiscall sub_42CC40(char *this)
+{
+  char *v2; // esi
+  int v3; // esi
+  _DWORD *result; // eax
+  int m; // ecx
+  int i; // [esp+Ch] [ebp-8h]
+  int k; // [esp+Ch] [ebp-8h]
+  int j; // [esp+10h] [ebp-4h]
+
+  *(_DWORD *)this = 0;
+  *((_DWORD *)this + 1) = 4;
+  *((_DWORD *)this + 2) = 100;
+  *((_DWORD *)this + 3) = 100;
+  *((_DWORD *)this + 4) = 100;
+  v2 = this + 24;
+  for ( i = 6; i != 0; --i )
+  {
+    for ( j = 2; j != 0; --j )
+    {
+      if ( *(_DWORD *)v2 != 0 )
+        j__free(*(void **)v2);
+      *(_DWORD *)v2 = 0;
+      *((_DWORD *)v2 + 1) = 0;
+      *((_DWORD *)v2 + 2) = 0;
+      v2 += 16;
+    }
+  }
+  if ( *((_DWORD *)this + 54) != 0 )
+    j__free(*((void **)this + 54));
+  *((_DWORD *)this + 54) = 0;
+  *((_DWORD *)this + 55) = 0;
+  *((_DWORD *)this + 56) = 0;
+  if ( *((_DWORD *)this + 58) != 0 )
+    j__free(*((void **)this + 58));
+  *((_DWORD *)this + 58) = 0;
+  *((_DWORD *)this + 59) = 0;
+  *((_DWORD *)this + 60) = 0;
+  *((_DWORD *)this + 61) = 0;
+  *((_DWORD *)this + 62) = 0;
+  *((_DWORD *)this + 63) = 0;
+  *((_DWORD *)this + 64) = 0;
+  *((_DWORD *)this + 65) = 0;
+  *((_DWORD *)this + 66) = 0;
+  *((_DWORD *)this + 67) = 0;
+  *((_DWORD *)this + 68) = 0;
+  *((_DWORD *)this + 69) = 0;
+  *((_DWORD *)this + 70) = 0;
+  *((_DWORD *)this + 71) = 0;
+  *((_DWORD *)this + 72) = 0;
+  v3 = *((_DWORD *)this + 74);
+  if ( v3 != 0 )
+  {
+    for ( k = *((_DWORD *)this + 75); v3 != k; v3 += 4 )
+      sub_41B010(v3);
+    j__free(*((void **)this + 74));
+  }
+  *((_DWORD *)this + 74) = 0;
+  *((_DWORD *)this + 75) = 0;
+  *((_DWORD *)this + 76) = 0;
+  result = this + 316;
+  for ( m = 3; m != 0; --m )
+  {
+    *(result - 2) = 0;
+    *(result - 1) = 0;
+    *result = 0;
+    result[1] = 0;
+    result += 4;
+  }
+  *((_DWORD *)this + 89) = 0;
+  return result;
+}
+
+
+  ================= func 0042D6A0 =================
+int __thiscall sub_42D6A0(int this)
+{
+  `eh vector constructor iterator'((void *)(this + 20), 0x10u, 12, sub_4019A0, sub_5E5260);
+  *(_DWORD *)(this + 216) = 0;
+  *(_DWORD *)(this + 220) = 0;
+  *(_DWORD *)(this + 224) = 0;
+  *(_DWORD *)(this + 232) = 0;
+  *(_DWORD *)(this + 236) = 0;
+  *(_DWORD *)(this + 240) = 0;
+  *(_DWORD *)(this + 276) = 0;
+  *(_DWORD *)(this + 280) = 0;
+  *(_DWORD *)(this + 284) = 0;
+  *(_DWORD *)(this + 288) = 0;
+  *(_DWORD *)(this + 296) = 0;
+  *(_DWORD *)(this + 300) = 0;
+  *(_DWORD *)(this + 304) = 0;
+  *(_DWORD *)(this + 308) = 0;
+  *(_DWORD *)(this + 312) = 0;
+  *(_DWORD *)(this + 316) = 0;
+  *(_DWORD *)(this + 320) = 0;
+  *(_DWORD *)(this + 324) = 0;
+  *(_DWORD *)(this + 328) = 0;
+  *(_DWORD *)(this + 332) = 0;
+  *(_DWORD *)(this + 336) = 0;
+  *(_DWORD *)(this + 340) = 0;
+  *(_DWORD *)(this + 344) = 0;
+  *(_DWORD *)(this + 348) = 0;
+  *(_DWORD *)(this + 352) = 0;
+  sub_42CC40((char *)this);
+  return this;
+}
+
+
+  ================= func 0044FF60 =================
+_DWORD *__thiscall sub_44FF60(_DWORD *this, void *Block)
+{
+  *this = &CNRDPVPInterface::`vftable';
+  *(this + 3) = 0;
+  *(this + 4) = 0;
+  *(this + 5) = 0;
+  *(this + 10) = 0;
+  *(this + 11) = 0;
+  *(this + 12) = 0;
+  *((_BYTE *)this + 144) = 0;
+  *((_BYTE *)this + 145) = 0;
+  *((_BYTE *)this + 146) = 0;
+  *((_BYTE *)this + 147) = 0;
+  *(this + 39) = 0;
+  *(this + 40) = 6;
+  *(this + 41) = 12;
+  *(this + 42) = 0;
+  *(this + 43) = 1600;
+  *(this + 44) = 0;
+  *(this + 45) = 0;
+  *(this + 46) = 0;
+  *(this + 47) = 0;
+  *(this + 48) = 0;
+  *((_BYTE *)this + 196) = 0;
+  *((_BYTE *)this + 197) = 0;
+  *((_BYTE *)this + 198) = 0;
+  *((_BYTE *)this + 199) = 0;
+  *(this + 52) = 0;
+  *(this + 53) = 6;
+  *(this + 54) = 12;
+  *(this + 55) = 0;
+  *(this + 56) = 1600;
+  *(this + 57) = 0;
+  *(this + 58) = 0;
+  *(this + 59) = 0;
+  *(this + 60) = 0;
+  *(this + 61) = 0;
+  *((_BYTE *)this + 248) = 0;
+  *((_BYTE *)this + 249) = 0;
+  *((_BYTE *)this + 250) = 0;
+  *((_BYTE *)this + 251) = 0;
+  *(this + 65) = 0;
+  *(this + 66) = 6;
+  *(this + 67) = 12;
+  *(this + 68) = 0;
+  *(this + 69) = 1600;
+  *(this + 70) = 0;
+  *(this + 71) = 0;
+  *(this + 72) = 0;
+  *(this + 73) = 0;
+  *(this + 74) = 0;
+  *((_BYTE *)this + 300) = 0;
+  *((_BYTE *)this + 301) = 0;
+  *((_BYTE *)this + 302) = 0;
+  *((_BYTE *)this + 303) = 0;
+  *(this + 78) = 0;
+  *(this + 79) = 6;
+  *(this + 80) = 12;
+  *(this + 81) = 0;
+  *(this + 82) = 1600;
+  *(this + 83) = 0;
+  *(this + 84) = 0;
+  *(this + 85) = 0;
+  *(this + 86) = 0;
+  *(this + 87) = 0;
+  sub_52A730(this);
+  sub_52CA40(Block);
+  return this;
+}
+
+
+  ================= func 00450130 =================
+void __thiscall sub_450130(HGDIOBJ *this)
+{
+  *this = &CNRDPVPInterface::`vftable';
+  sub_52A7B0();
+  if ( *(this + 86) != nullptr )
+  {
+    DeleteObject(*(this + 86));
+    *(this + 86) = nullptr;
+  }
+  *((_BYTE *)this + 300) = 0;
+  *((_BYTE *)this + 301) = 0;
+  *((_BYTE *)this + 302) = 0;
+  *((_BYTE *)this + 303) = 0;
+  *(this + 78) = nullptr;
+  *(this + 79) = nullptr;
+  *(this + 80) = nullptr;
+  *(this + 81) = nullptr;
+  *(this + 82) = nullptr;
+  *(this + 83) = nullptr;
+  *(this + 84) = nullptr;
+  *(this + 85) = nullptr;
+  *(this + 86) = nullptr;
+  *(this + 87) = nullptr;
+  if ( *(this + 73) != nullptr )
+  {
+    DeleteObject(*(this + 73));
+    *(this + 73) = nullptr;
+  }
+  *((_BYTE *)this + 248) = 0;
+  *((_BYTE *)this + 249) = 0;
+  *((_BYTE *)this + 250) = 0;
+  *((_BYTE *)this + 251) = 0;
+  *(this + 65) = nullptr;
+  *(this + 66) = nullptr;
+  *(this + 67) = nullptr;
+  *(this + 68) = nullptr;
+  *(this + 69) = nullptr;
+  *(this + 70) = nullptr;
+  *(this + 71) = nullptr;
+  *(this + 72) = nullptr;
+  *(this + 73) = nullptr;
+  *(this + 74) = nullptr;
+  if ( *(this + 60) != nullptr )
+  {
+    DeleteObject(*(this + 60));
+    *(this + 60) = nullptr;
+  }
+  *((_BYTE *)this + 196) = 0;
+  *((_BYTE *)this + 197) = 0;
+  *((_BYTE *)this + 198) = 0;
+  *((_BYTE *)this + 199) = 0;
+  *(this + 52) = nullptr;
+  *(this + 53) = nullptr;
+  *(this + 54) = nullptr;
+  *(this + 55) = nullptr;
+  *(this + 56) = nullptr;
+  *(this + 57) = nullptr;
+  *(this + 58) = nullptr;
+  *(this + 59) = nullptr;
+  *(this + 60) = nullptr;
+  *(this + 61) = nullptr;
+  if ( *(this + 47) != nullptr )
+  {
+    DeleteObject(*(this + 47));
+    *(this + 47) = nullptr;
+  }
+  *((_BYTE *)this + 144) = 0;
+  *((_BYTE *)this + 145) = 0;
+  *((_BYTE *)this + 146) = 0;
+  *((_BYTE *)this + 147) = 0;
+  *(this + 39) = nullptr;
+  *(this + 40) = nullptr;
+  *(this + 41) = nullptr;
+  *(this + 42) = nullptr;
+  *(this + 43) = nullptr;
+  *(this + 44) = nullptr;
+  *(this + 45) = nullptr;
+  *(this + 46) = nullptr;
+  *(this + 47) = nullptr;
+  *(this + 48) = nullptr;
+  sub_44F730(this + 9);
+  if ( *(this + 3) != nullptr )
+    j__free(*(this + 3));
+  *(this + 3) = nullptr;
+  *(this + 4) = nullptr;
+  *(this + 5) = nullptr;
+}
+
+
+  ================= func 00450620 =================
+char *__thiscall sub_450620(char *this, int a2)
+{
+  *(_DWORD *)this = &CNRDCashShop::`vftable';
+  *(this + 20) = 0;
+  *((_DWORD *)this + 4) = &off_6C2B88;
+  *((_DWORD *)this + 6) = 0;
+  *(this + 28) = 1;
+  *(this + 30) = 0;
+  *(this + 29) = 0;
+  *((_DWORD *)this + 10) = 0;
+  *((_DWORD *)this + 9) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *(this + 64) = 0;
+  *(this + 65) = 0;
+  *(this + 66) = 0;
+  *(this + 67) = 0;
+  *((_DWORD *)this + 19) = 0;
+  *((_DWORD *)this + 20) = 6;
+  *((_DWORD *)this + 21) = 12;
+  *((_DWORD *)this + 22) = 0;
+  *((_DWORD *)this + 23) = 1600;
+  *((_DWORD *)this + 24) = 0;
+  *((_DWORD *)this + 25) = 0;
+  *((_DWORD *)this + 26) = 0;
+  *((_DWORD *)this + 27) = 0;
+  *((_DWORD *)this + 28) = 0;
+  *(this + 116) = 0;
+  *(this + 117) = 0;
+  *(this + 118) = 0;
+  *(this + 119) = 0;
+  *((_DWORD *)this + 32) = 0;
+  *((_DWORD *)this + 33) = 6;
+  *((_DWORD *)this + 34) = 12;
+  *((_DWORD *)this + 35) = 0;
+  *((_DWORD *)this + 36) = 1600;
+  *((_DWORD *)this + 37) = 0;
+  *((_DWORD *)this + 38) = 0;
+  *((_DWORD *)this + 39) = 0;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 41) = 0;
+  *(this + 168) = 0;
+  *(this + 169) = 0;
+  *(this + 170) = 0;
+  *(this + 171) = 0;
+  *((_DWORD *)this + 45) = 0;
+  *((_DWORD *)this + 46) = 6;
+  *((_DWORD *)this + 47) = 12;
+  *((_DWORD *)this + 48) = 0;
+  *((_DWORD *)this + 49) = 1600;
+  *((_DWORD *)this + 50) = 0;
+  *((_DWORD *)this + 51) = 0;
+  *((_DWORD *)this + 52) = 0;
+  *((_DWORD *)this + 53) = 0;
+  *((_DWORD *)this + 54) = 0;
+  *(this + 220) = 0;
+  *(this + 221) = 0;
+  *(this + 222) = 0;
+  *(this + 223) = 0;
+  *((_DWORD *)this + 58) = 0;
+  *((_DWORD *)this + 59) = 6;
+  *((_DWORD *)this + 60) = 12;
+  *((_DWORD *)this + 61) = 0;
+  *((_DWORD *)this + 62) = 1600;
+  *((_DWORD *)this + 63) = 0;
+  *((_DWORD *)this + 64) = 0;
+  *((_DWORD *)this + 65) = 0;
+  *((_DWORD *)this + 66) = 0;
+  *((_DWORD *)this + 67) = 0;
+  *(this + 272) = 0;
+  *(this + 273) = 0;
+  *(this + 274) = 0;
+  *(this + 275) = 0;
+  *((_DWORD *)this + 71) = 0;
+  *((_DWORD *)this + 72) = 6;
+  *((_DWORD *)this + 73) = 12;
+  *((_DWORD *)this + 74) = 0;
+  *((_DWORD *)this + 75) = 1600;
+  *((_DWORD *)this + 76) = 0;
+  *((_DWORD *)this + 77) = 0;
+  *((_DWORD *)this + 78) = 0;
+  *((_DWORD *)this + 79) = 0;
+  *((_DWORD *)this + 80) = 0;
+  `eh vector constructor iterator'(this + 348, 0x20u, 4, sub_44CA10, sub_44C050);
+  `eh vector constructor iterator'(this + 508, 0x10u, 4, sub_4019A0, sub_44FF50);
+  `eh vector constructor iterator'(this + 604, 0x54u, 80, sub_44CF30, sub_44C2A0);
+  *(this + 7504) = 0;
+  *((_DWORD *)this + 1875) = &off_6C2B88;
+  *((_DWORD *)this + 1877) = 0;
+  *(this + 7512) = 1;
+  *(this + 7514) = 0;
+  *(this + 7513) = 0;
+  *((_DWORD *)this + 1881) = 0;
+  *((_DWORD *)this + 1880) = 0;
+  *((_DWORD *)this + 1879) = 0;
+  *(this + 7532) = 0;
+  *((_DWORD *)this + 1882) = &off_6C2B88;
+  *((_DWORD *)this + 1884) = 0;
+  *(this + 7540) = 1;
+  *(this + 7542) = 0;
+  *(this + 7541) = 0;
+  *((_DWORD *)this + 1888) = 0;
+  *((_DWORD *)this + 1887) = 0;
+  *((_DWORD *)this + 1886) = 0;
+  *(this + 7560) = 0;
+  *((_DWORD *)this + 1889) = &off_6C2B88;
+  *((_DWORD *)this + 1891) = 0;
+  *(this + 7568) = 1;
+  *(this + 7570) = 0;
+  *(this + 7569) = 0;
+  *((_DWORD *)this + 1895) = 0;
+  *((_DWORD *)this + 1894) = 0;
+  *((_DWORD *)this + 1893) = 0;
+  `eh vector constructor iterator'(this + 7848, 0x10u, 128, sub_4019A0, sub_5E5260);
+  *((_DWORD *)this + 2499) = 0;
+  *((_DWORD *)this + 2500) = 0;
+  *((_DWORD *)this + 2501) = 0;
+  *((_DWORD *)this + 2503) = 0;
+  *((_DWORD *)this + 2504) = 0;
+  *((_DWORD *)this + 2505) = 0;
+  sub_44CEA0(this + 10024);
+  *((_DWORD *)this + 1) = a2;
+  sub_55C1A0(this);
+  sub_560D10(this);
+  return this;
+}
+
+
+  ================= func 00450970 =================
+int __thiscall sub_450970(void **this)
+{
+  int result; // eax
+
+  *this = &CNRDCashShop::`vftable';
+  sub_55EDC0();
+  sub_44C2A0(this + 2506);
+  if ( *(this + 2503) != nullptr )
+    j__free(*(this + 2503));
+  *(this + 2503) = nullptr;
+  *(this + 2504) = nullptr;
+  *(this + 2505) = nullptr;
+  if ( *(this + 2499) != nullptr )
+    j__free(*(this + 2499));
+  *(this + 2499) = nullptr;
+  *(this + 2500) = nullptr;
+  *(this + 2501) = nullptr;
+  `eh vector destructor iterator'(this + 1962, 0x10u, 128, sub_5E5260);
+  *(this + 1889) = &nengine::IObject::`vftable';
+  *((_BYTE *)this + 7560) = 0;
+  *(this + 1882) = &nengine::IObject::`vftable';
+  *((_BYTE *)this + 7532) = 0;
+  *(this + 1875) = &nengine::IObject::`vftable';
+  *((_BYTE *)this + 7504) = 0;
+  `eh vector destructor iterator'(this + 151, 0x54u, 80, sub_44C2A0);
+  `eh vector destructor iterator'(this + 127, 0x10u, 4, sub_44FF50);
+  `eh vector destructor iterator'(this + 87, 0x20u, 4, sub_44C050);
+  if ( *(this + 79) != nullptr )
+  {
+    DeleteObject(*(this + 79));
+    *(this + 79) = nullptr;
+  }
+  *((_BYTE *)this + 272) = 0;
+  *((_BYTE *)this + 273) = 0;
+  *((_BYTE *)this + 274) = 0;
+  *((_BYTE *)this + 275) = 0;
+  *(this + 71) = nullptr;
+  *(this + 72) = nullptr;
+  *(this + 73) = nullptr;
+  *(this + 74) = nullptr;
+  *(this + 75) = nullptr;
+  *(this + 76) = nullptr;
+  *(this + 77) = nullptr;
+  *(this + 78) = nullptr;
+  *(this + 79) = nullptr;
+  *(this + 80) = nullptr;
+  if ( *(this + 66) != nullptr )
+  {
+    DeleteObject(*(this + 66));
+    *(this + 66) = nullptr;
+  }
+  *((_BYTE *)this + 220) = 0;
+  *((_BYTE *)this + 221) = 0;
+  *((_BYTE *)this + 222) = 0;
+  *((_BYTE *)this + 223) = 0;
+  *(this + 58) = nullptr;
+  *(this + 59) = nullptr;
+  *(this + 60) = nullptr;
+  *(this + 61) = nullptr;
+  *(this + 62) = nullptr;
+  *(this + 63) = nullptr;
+  *(this + 64) = nullptr;
+  *(this + 65) = nullptr;
+  *(this + 66) = nullptr;
+  *(this + 67) = nullptr;
+  if ( *(this + 53) != nullptr )
+  {
+    DeleteObject(*(this + 53));
+    *(this + 53) = nullptr;
+  }
+  *((_BYTE *)this + 168) = 0;
+  *((_BYTE *)this + 169) = 0;
+  *((_BYTE *)this + 170) = 0;
+  *((_BYTE *)this + 171) = 0;
+  *(this + 45) = nullptr;
+  *(this + 46) = nullptr;
+  *(this + 47) = nullptr;
+  *(this + 48) = nullptr;
+  *(this + 49) = nullptr;
+  *(this + 50) = nullptr;
+  *(this + 51) = nullptr;
+  *(this + 52) = nullptr;
+  *(this + 53) = nullptr;
+  *(this + 54) = nullptr;
+  if ( *(this + 40) != nullptr )
+  {
+    DeleteObject(*(this + 40));
+    *(this + 40) = nullptr;
+  }
+  *((_BYTE *)this + 116) = 0;
+  *((_BYTE *)this + 117) = 0;
+  *((_BYTE *)this + 118) = 0;
+  *((_BYTE *)this + 119) = 0;
+  *(this + 32) = nullptr;
+  *(this + 33) = nullptr;
+  *(this + 34) = nullptr;
+  *(this + 35) = nullptr;
+  *(this + 36) = nullptr;
+  *(this + 37) = nullptr;
+  *(this + 38) = nullptr;
+  *(this + 39) = nullptr;
+  *(this + 40) = nullptr;
+  *(this + 41) = nullptr;
+  result = (int)*(this + 27);
+  if ( result != 0 )
+  {
+    result = DeleteObject(*(this + 27));
+    *(this + 27) = nullptr;
+  }
+  *((_BYTE *)this + 64) = 0;
+  *((_BYTE *)this + 65) = 0;
+  *((_BYTE *)this + 66) = 0;
+  *((_BYTE *)this + 67) = 0;
+  *(this + 19) = nullptr;
+  *(this + 20) = nullptr;
+  *(this + 21) = nullptr;
+  *(this + 22) = nullptr;
+  *(this + 23) = nullptr;
+  *(this + 24) = nullptr;
+  *(this + 25) = nullptr;
+  *(this + 26) = nullptr;
+  *(this + 27) = nullptr;
+  *(this + 28) = nullptr;
+  *((_BYTE *)this + 20) = 0;
+  *(this + 4) = &nengine::IObject::`vftable';
+  return result;
+}
+
+
+  ================= func 00454BC0 =================
+void __thiscall sub_454BC0(int this)
+{
+  if ( *(_BYTE *)(this + 4) == 0 )
+  {
+    *(_DWORD *)(this + 12) = 0;
+    *(_DWORD *)(this + 16) = 0;
+    *(_DWORD *)(this + 20) = 0;
+    *(_DWORD *)(this + 24) = 0;
+    *(_DWORD *)(this + 28) = 0;
+    *(_DWORD *)(this + 32) = 0;
+    *(_DWORD *)(this + 36) = 0;
+    *(_DWORD *)(this + 68) = 0;
+    *(_BYTE *)(this + 148) = 0;
+    *(_BYTE *)(this + 180) = 0;
+    *(_BYTE *)(this + 197) = 0;
+    *(_BYTE *)(this + 198) = 0;
+    *(_DWORD *)(this + 212) = -1;
+    *(_BYTE *)(this + 216) = 1;
+    *(_DWORD *)(this + 72) = 0;
+    *(_DWORD *)(this + 76) = 0;
+    *(_DWORD *)(this + 80) = 0;
+    *(_WORD *)(this + 140) = 0;
+    *(_DWORD *)(this + 144) = 0;
+    *(_DWORD *)(this + 220) = -1;
+    *(_DWORD *)(this + 224) = 0;
+    *(_DWORD *)(this + 228) = 0;
+    *(_DWORD *)(this + 232) = 0;
+    *(_BYTE *)(this + 236) = 0;
+    *(_DWORD *)(this + 268) = 0;
+    if ( *(_DWORD *)(this + 276) != 0 )
+      j__free(*(void **)(this + 276));
+    *(_DWORD *)(this + 276) = 0;
+    *(_DWORD *)(this + 280) = 0;
+    *(_DWORD *)(this + 284) = 0;
+    *(_DWORD *)(this + 288) = -1;
+    *(_DWORD *)(this + 292) = -1;
+    *(_DWORD *)(this + 300) = -1;
+    *(_DWORD *)(this + 296) = 0;
+    *(_DWORD *)(this + 304) = 0;
+  }
+}
+
+
+  ================= func 00476000 =================
+int __thiscall sub_476000(char *this)
+{
+  int v2; // edi
+  void **v3; // edi
+  int result; // eax
+  void *Block; // [esp+Ch] [ebp-8h]
+  int i; // [esp+10h] [ebp-4h]
+  int j; // [esp+10h] [ebp-4h]
+
+  *(_DWORD *)this = 0;
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0((void *)szPassword, 0);
+  *((_DWORD *)this + 29) = 0;
+  sub_4015C0((void *)szPassword, 0);
+  *((_DWORD *)this + 37) = 0;
+  *((_DWORD *)this + 38) = 0;
+  *((_DWORD *)this + 39) = 0;
+  *((_DWORD *)this + 40) = 0;
+  sub_4015C0((void *)szPassword, 0);
+  *((_DWORD *)this + 48) = 0;
+  *((_DWORD *)this + 49) = 0xFFFF;
+  *((_DWORD *)this + 50) = 0;
+  *(this + 204) = 0;
+  *((_DWORD *)this + 52) = -1;
+  *((_DWORD *)this + 53) = 1;
+  *((_DWORD *)this + 54) = 1065353216;
+  *((_DWORD *)this + 55) = 0;
+  *((_DWORD *)this + 56) = 0;
+  *((_DWORD *)this + 57) = 0;
+  *((_DWORD *)this + 58) = 0;
+  if ( *((_DWORD *)this + 60) != 0 )
+    j__free(*((void **)this + 60));
+  *((_DWORD *)this + 60) = 0;
+  *((_DWORD *)this + 61) = 0;
+  *((_DWORD *)this + 62) = 0;
+  *((_DWORD *)this + 63) = -1;
+  *((_DWORD *)this + 64) = -1;
+  *((_DWORD *)this + 65) = -1;
+  *((_DWORD *)this + 66) = -1;
+  *((_DWORD *)this + 67) = -1;
+  *((_DWORD *)this + 68) = -1;
+  *((_DWORD *)this + 69) = -1;
+  *((_DWORD *)this + 70) = -1;
+  *((_DWORD *)this + 71) = -1;
+  *((_DWORD *)this + 72) = -1;
+  *((_DWORD *)this + 73) = -1;
+  *((_DWORD *)this + 74) = -1;
+  v2 = *((_DWORD *)this + 76);
+  if ( v2 != 0 )
+  {
+    for ( i = *((_DWORD *)this + 77); v2 != i; v2 += 56 )
+      sub_4750B0(v2);
+    j__free(*((void **)this + 76));
+  }
+  *((_DWORD *)this + 76) = 0;
+  *((_DWORD *)this + 77) = 0;
+  *((_DWORD *)this + 78) = 0;
+  sub_4015C0((void *)szPassword, 0);
+  v3 = (void **)(this + 404);
+  for ( j = 3; j != 0; --j )
+  {
+    Block = *v3;
+    if ( *v3 != nullptr )
+    {
+      sub_472F40();
+      j__free(Block);
+    }
+    *v3++ = nullptr;
+  }
+  result = sub_42C250(this + 416);
+  *(this + 684) = 0;
+  return result;
+}
+
+
+  ================= func 00481420 =================
+void __thiscall sub_481420(char *this)
+{
+  _DWORD *v2; // eax
+  int i; // ecx
+  _DWORD *v4; // eax
+  int j; // ecx
+  _DWORD *v6; // edi
+  char *v7; // edi
+  int v8; // edi
+  int v9; // ecx
+  int v10; // edi
+  int k; // [esp+8h] [ebp-4h]
+  char *m; // [esp+8h] [ebp-4h]
+  int n; // [esp+8h] [ebp-4h]
+  int ii; // [esp+8h] [ebp-4h]
+
+  *(_DWORD *)this = 0;
+  sub_41BFE0(szPassword);
+  sub_41BFE0(szPassword);
+  *((_DWORD *)this + 4) = 0;
+  sub_41BFE0(szPassword);
+  if ( *((_DWORD *)this + 6) != 0 )
+    j__free(*((void **)this + 6));
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 9) = 1;
+  *((_DWORD *)this + 10) = 1;
+  if ( *((_DWORD *)this + 12) != 0 )
+    j__free(*((void **)this + 12));
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 13) = 0;
+  *((_DWORD *)this + 14) = 0;
+  if ( *((_DWORD *)this + 16) != 0 )
+    j__free(*((void **)this + 16));
+  *((_DWORD *)this + 16) = 0;
+  *((_DWORD *)this + 17) = 0;
+  *((_DWORD *)this + 18) = 0;
+  *((_DWORD *)this + 19) = 0;
+  *((_DWORD *)this + 20) = 0;
+  v2 = this + 104;
+  for ( i = 5; i != 0; --i )
+  {
+    *(v2 - 5) = 0;
+    *v2++ = 0;
+  }
+  v4 = this + 132;
+  for ( j = 2; j != 0; --j )
+  {
+    *(v4 - 2) = 0;
+    *v4 = 0;
+    v4[6] = 0;
+    ++v4;
+  }
+  if ( *((_DWORD *)this + 36) != 0 )
+    j__free(*((void **)this + 36));
+  *((_DWORD *)this + 36) = 0;
+  *((_DWORD *)this + 37) = 0;
+  *((_DWORD *)this + 38) = 0;
+  if ( *((_DWORD *)this + 42) != 0 )
+    j__free(*((void **)this + 42));
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 44) = 0;
+  *(this + 180) = 1;
+  v6 = this + 192;
+  for ( k = 2; k != 0; --k )
+  {
+    sub_41BFE0(szPassword);
+    *v6++ = 0;
+  }
+  v7 = *((char **)this + 51);
+  if ( v7 != nullptr )
+  {
+    for ( m = *((char **)this + 52); v7 != m; v7 += 24 )
+      sub_5E5260(v7);
+    j__free(*((void **)this + 51));
+  }
+  *((_DWORD *)this + 51) = 0;
+  *((_DWORD *)this + 52) = 0;
+  *((_DWORD *)this + 53) = 0;
+  if ( *((_DWORD *)this + 55) != 0 )
+    j__free(*((void **)this + 55));
+  *((_DWORD *)this + 55) = 0;
+  *((_DWORD *)this + 56) = 0;
+  *((_DWORD *)this + 57) = 0;
+  *((_DWORD *)this + 58) = 1;
+  *((_DWORD *)this + 59) = 0;
+  *(this + 240) = 1;
+  sub_41BFE0(szPassword);
+  if ( *((_DWORD *)this + 63) != 0 )
+    j__free(*((void **)this + 63));
+  *((_DWORD *)this + 63) = 0;
+  *((_DWORD *)this + 64) = 0;
+  *((_DWORD *)this + 65) = 0;
+  v8 = *((_DWORD *)this + 67);
+  if ( v8 != 0 )
+  {
+    v9 = *((_DWORD *)this + 68);
+    for ( n = v9; v8 != v9; v8 += 16 )
+    {
+      if ( *(_DWORD *)(v8 + 4) != 0 )
+      {
+        j__free(*(void **)(v8 + 4));
+        v9 = n;
+      }
+      *(_DWORD *)(v8 + 4) = 0;
+      *(_DWORD *)(v8 + 8) = 0;
+      *(_DWORD *)(v8 + 12) = 0;
+    }
+    j__free(*((void **)this + 67));
+  }
+  *((_DWORD *)this + 67) = 0;
+  *((_DWORD *)this + 68) = 0;
+  *((_DWORD *)this + 69) = 0;
+  v10 = *((_DWORD *)this + 71);
+  if ( v10 != 0 )
+  {
+    for ( ii = *((_DWORD *)this + 72); v10 != ii; v10 += 44 )
+      sub_47FA00(v10);
+    j__free(*((void **)this + 71));
+  }
+  *((_DWORD *)this + 71) = 0;
+  *((_DWORD *)this + 72) = 0;
+  *((_DWORD *)this + 73) = 0;
+  *((_DWORD *)this + 74) = 0;
+  *((_DWORD *)this + 75) = 0;
+  *(this + 320) = 0;
+  *((_DWORD *)this + 81) = 0;
+  *((_DWORD *)this + 82) = 0;
+  *((_DWORD *)this + 83) = 0;
+  if ( *((_DWORD *)this + 77) != 0 )
+    j__free(*((void **)this + 77));
+  *((_DWORD *)this + 77) = 0;
+  *((_DWORD *)this + 78) = 0;
+  *((_DWORD *)this + 79) = 0;
+}
+
+
+  ================= func 00481720 =================
+int __thiscall sub_481720(int this)
+{
+  *(_DWORD *)(this + 4) = 0;
+  sub_41BFE0(szPassword);
+  *(_DWORD *)(this + 8) = 0;
+  sub_41BFE0(szPassword);
+  *(_DWORD *)(this + 12) = 0;
+  sub_41BFE0(szPassword);
+  *(_DWORD *)(this + 24) = 0;
+  *(_DWORD *)(this + 28) = 0;
+  *(_DWORD *)(this + 32) = 0;
+  *(_DWORD *)(this + 48) = 0;
+  *(_DWORD *)(this + 52) = 0;
+  *(_DWORD *)(this + 56) = 0;
+  *(_DWORD *)(this + 64) = 0;
+  *(_DWORD *)(this + 68) = 0;
+  *(_DWORD *)(this + 72) = 0;
+  *(_DWORD *)(this + 144) = 0;
+  *(_DWORD *)(this + 148) = 0;
+  *(_DWORD *)(this + 152) = 0;
+  *(_DWORD *)(this + 168) = 0;
+  *(_DWORD *)(this + 172) = 0;
+  *(_DWORD *)(this + 176) = 0;
+  `eh vector constructor iterator'((void *)(this + 184), 4u, 2, sub_432D20, sub_401060);
+  sub_436F50(this + 200);
+  *(_DWORD *)(this + 244) = 0;
+  sub_41BFE0(szPassword);
+  *(_DWORD *)(this + 252) = 0;
+  *(_DWORD *)(this + 256) = 0;
+  *(_DWORD *)(this + 260) = 0;
+  *(_DWORD *)(this + 268) = 0;
+  *(_DWORD *)(this + 272) = 0;
+  *(_DWORD *)(this + 276) = 0;
+  *(_DWORD *)(this + 284) = 0;
+  *(_DWORD *)(this + 288) = 0;
+  *(_DWORD *)(this + 292) = 0;
+  *(_DWORD *)(this + 308) = 0;
+  *(_DWORD *)(this + 312) = 0;
+  *(_DWORD *)(this + 316) = 0;
+  sub_481420((char *)this);
+  return this;
+}
+
+
+  ================= func 004D0D00 =================
+void __thiscall sub_4D0D00(void *this)
+{
+  int v2; // eax
+
+  *(_DWORD *)this = -1;
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0((void *)szPassword, 0);
+  sub_4015C0((void *)szPassword, 0);
+  *((_DWORD *)this + 29) = 0;
+  *((_DWORD *)this + 31) = 0;
+  *((_DWORD *)this + 32) = -1;
+  *((_DWORD *)this + 51) = -1;
+  *((_BYTE *)this + 120) = 0;
+  *((_DWORD *)this + 33) = 4;
+  *((_DWORD *)this + 34) = -1;
+  if ( *((_DWORD *)this + 36) != 0 )
+    j__free(*((void **)this + 36));
+  *((_DWORD *)this + 36) = 0;
+  *((_DWORD *)this + 37) = 0;
+  *((_DWORD *)this + 38) = 0;
+  *((_DWORD *)this + 39) = 0;
+  *((_DWORD *)this + 40) = 0;
+  v2 = *((_DWORD *)this + 42);
+  if ( v2 != 0 )
+  {
+    sub_42CC00(v2, *((_DWORD *)this + 43));
+    j__free(*((void **)this + 42));
+  }
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 44) = 0;
+  if ( *((_DWORD *)this + 46) != 0 )
+    j__free(*((void **)this + 46));
+  *((_DWORD *)this + 46) = 0;
+  *((_DWORD *)this + 47) = 0;
+  *((_DWORD *)this + 48) = 0;
+  *((_DWORD *)this + 49) = 0;
+  *((_BYTE *)this + 200) = 0;
+  if ( *((_DWORD *)this + 53) != 0 )
+    j__free(*((void **)this + 53));
+  *((_DWORD *)this + 53) = 0;
+  *((_DWORD *)this + 54) = 0;
+  *((_DWORD *)this + 55) = 0;
+  if ( *((_DWORD *)this + 57) != 0 )
+    j__free(*((void **)this + 57));
+  *((_DWORD *)this + 57) = 0;
+  *((_DWORD *)this + 58) = 0;
+  *((_DWORD *)this + 59) = 0;
+  *((_DWORD *)this + 60) = -1;
+  *((_DWORD *)this + 61) = -1;
+  *((_DWORD *)this + 62) = -1;
+  *((_DWORD *)this + 63) = -1;
+  if ( *((_DWORD *)this + 65) != 0 )
+    j__free(*((void **)this + 65));
+  *((_DWORD *)this + 65) = 0;
+  *((_DWORD *)this + 66) = 0;
+  *((_DWORD *)this + 67) = 0;
+  *((_DWORD *)this + 68) = 0;
+  *((_DWORD *)this + 69) = 0;
+  if ( *((_DWORD *)this + 71) != 0 )
+    j__free(*((void **)this + 71));
+  *((_DWORD *)this + 71) = 0;
+  *((_DWORD *)this + 72) = 0;
+  *((_DWORD *)this + 73) = 0;
+  *((_DWORD *)this + 74) = 0;
+  if ( *((_DWORD *)this + 76) != 0 )
+    j__free(*((void **)this + 76));
+  *((_DWORD *)this + 76) = 0;
+  *((_DWORD *)this + 77) = 0;
+  *((_DWORD *)this + 78) = 0;
+  *((_DWORD *)this + 79) = -1;
+  *((_BYTE *)this + 320) = 0;
+}
+
+
+  ================= func 004D0F00 =================
+int __thiscall sub_4D0F00(int this)
+{
+  *(_DWORD *)(this + 28) = 15;
+  *(_DWORD *)(this + 24) = 0;
+  *(_BYTE *)(this + 8) = 0;
+  *(_DWORD *)(this + 56) = 15;
+  *(_DWORD *)(this + 52) = 0;
+  *(_BYTE *)(this + 36) = 0;
+  *(_DWORD *)(this + 84) = 15;
+  *(_DWORD *)(this + 80) = 0;
+  *(_BYTE *)(this + 64) = 0;
+  *(_DWORD *)(this + 112) = 15;
+  *(_DWORD *)(this + 108) = 0;
+  *(_BYTE *)(this + 92) = 0;
+  *(_DWORD *)(this + 144) = 0;
+  *(_DWORD *)(this + 148) = 0;
+  *(_DWORD *)(this + 152) = 0;
+  *(_DWORD *)(this + 168) = 0;
+  *(_DWORD *)(this + 172) = 0;
+  *(_DWORD *)(this + 176) = 0;
+  *(_DWORD *)(this + 184) = 0;
+  *(_DWORD *)(this + 188) = 0;
+  *(_DWORD *)(this + 192) = 0;
+  *(_DWORD *)(this + 212) = 0;
+  *(_DWORD *)(this + 216) = 0;
+  *(_DWORD *)(this + 220) = 0;
+  *(_DWORD *)(this + 228) = 0;
+  *(_DWORD *)(this + 232) = 0;
+  *(_DWORD *)(this + 236) = 0;
+  *(_DWORD *)(this + 240) = -1;
+  *(_DWORD *)(this + 244) = -1;
+  *(_DWORD *)(this + 248) = -1;
+  *(_DWORD *)(this + 252) = -1;
+  *(_DWORD *)(this + 260) = 0;
+  *(_DWORD *)(this + 264) = 0;
+  *(_DWORD *)(this + 268) = 0;
+  *(_DWORD *)(this + 284) = 0;
+  *(_DWORD *)(this + 288) = 0;
+  *(_DWORD *)(this + 292) = 0;
+  *(_DWORD *)(this + 304) = 0;
+  *(_DWORD *)(this + 308) = 0;
+  *(_DWORD *)(this + 312) = 0;
+  sub_4D0D00((void *)this);
+  return this;
+}
+
+
+  ================= func 004D1140 =================
+void __thiscall sub_4D1140(int this)
+{
+  int v2; // eax
+
+  if ( *(_DWORD *)(this + 304) != 0 )
+    j__free(*(void **)(this + 304));
+  *(_DWORD *)(this + 304) = 0;
+  *(_DWORD *)(this + 308) = 0;
+  *(_DWORD *)(this + 312) = 0;
+  if ( *(_DWORD *)(this + 284) != 0 )
+    j__free(*(void **)(this + 284));
+  *(_DWORD *)(this + 284) = 0;
+  *(_DWORD *)(this + 288) = 0;
+  *(_DWORD *)(this + 292) = 0;
+  if ( *(_DWORD *)(this + 260) != 0 )
+    j__free(*(void **)(this + 260));
+  *(_DWORD *)(this + 260) = 0;
+  *(_DWORD *)(this + 264) = 0;
+  *(_DWORD *)(this + 268) = 0;
+  if ( *(_DWORD *)(this + 228) != 0 )
+    j__free(*(void **)(this + 228));
+  *(_DWORD *)(this + 228) = 0;
+  *(_DWORD *)(this + 232) = 0;
+  *(_DWORD *)(this + 236) = 0;
+  if ( *(_DWORD *)(this + 212) != 0 )
+    j__free(*(void **)(this + 212));
+  *(_DWORD *)(this + 212) = 0;
+  *(_DWORD *)(this + 216) = 0;
+  *(_DWORD *)(this + 220) = 0;
+  if ( *(_DWORD *)(this + 184) != 0 )
+    j__free(*(void **)(this + 184));
+  *(_DWORD *)(this + 184) = 0;
+  *(_DWORD *)(this + 188) = 0;
+  *(_DWORD *)(this + 192) = 0;
+  v2 = *(_DWORD *)(this + 168);
+  if ( v2 != 0 )
+  {
+    sub_42CC00(v2, *(_DWORD *)(this + 172));
+    j__free(*(void **)(this + 168));
+  }
+  *(_DWORD *)(this + 168) = 0;
+  *(_DWORD *)(this + 172) = 0;
+  *(_DWORD *)(this + 176) = 0;
+  if ( *(_DWORD *)(this + 144) != 0 )
+    j__free(*(void **)(this + 144));
+  *(_DWORD *)(this + 144) = 0;
+  *(_DWORD *)(this + 148) = 0;
+  *(_DWORD *)(this + 152) = 0;
+  if ( *(_DWORD *)(this + 112) >= 0x10u )
+    j__free(*(void **)(this + 92));
+  *(_DWORD *)(this + 112) = 15;
+  *(_DWORD *)(this + 108) = 0;
+  *(_BYTE *)(this + 92) = 0;
+  if ( *(_DWORD *)(this + 84) >= 0x10u )
+    j__free(*(void **)(this + 64));
+  *(_DWORD *)(this + 84) = 15;
+  *(_DWORD *)(this + 80) = 0;
+  *(_BYTE *)(this + 64) = 0;
+  if ( *(_DWORD *)(this + 56) >= 0x10u )
+    j__free(*(void **)(this + 36));
+  *(_DWORD *)(this + 56) = 15;
+  *(_DWORD *)(this + 52) = 0;
+  *(_BYTE *)(this + 36) = 0;
+  if ( *(_DWORD *)(this + 28) >= 0x10u )
+    j__free(*(void **)(this + 8));
+  *(_DWORD *)(this + 28) = 15;
+  *(_DWORD *)(this + 24) = 0;
+  *(_BYTE *)(this + 8) = 0;
+}
+
+
+  ================= func 0052CA40 =================
+int __thiscall sub_52CA40(int this, void *Block)
+{
+  int v3; // eax
+  void *v4; // eax
+  int v5; // eax
+  int v6; // eax
+  int v7; // eax
+  int v8; // eax
+  _DWORD *v9; // edi
+  int v10; // edx
+  int v11; // eax
+  _DWORD *v12; // ecx
+  _DWORD *v13; // edi
+  bool v14; // cc
+  _DWORD *v15; // eax
+  _DWORD *v16; // edi
+  _DWORD *v17; // eax
+  _DWORD *v18; // edi
+  _DWORD *v19; // edi
+  int v20; // edx
+  int v21; // eax
+  _DWORD *v22; // ecx
+  _DWORD *v23; // edi
+  _DWORD *v24; // eax
+  _DWORD *v25; // edi
+  _DWORD *v26; // edi
+  _DWORD *v27; // eax
+  _DWORD *v28; // edi
+  _DWORD *v29; // edi
+  _DWORD *v30; // ecx
+  _DWORD *v31; // edi
+  _DWORD *v32; // ecx
+  _DWORD *v33; // eax
+  _DWORD *v34; // edi
+  _DWORD *v35; // eax
+  _DWORD *v36; // edi
+  _DWORD *v37; // eax
+  _DWORD *v38; // edi
+  _DWORD *v39; // ecx
+  _DWORD *v40; // eax
+  _DWORD *v41; // edi
+  _DWORD *v42; // ecx
+  _DWORD *v43; // eax
+  _DWORD *v44; // edi
+  _DWORD *v45; // ecx
+  _DWORD *v46; // eax
+  _DWORD *v47; // edi
+  _DWORD *v48; // ecx
+  void *v49; // eax
+  int v50; // eax
+  int result; // eax
+  int v52; // esi
+  int v53; // [esp-Ch] [ebp-5Ch]
+  int v54; // [esp-8h] [ebp-58h]
+  int v55; // [esp-8h] [ebp-58h]
+  int v56; // [esp-8h] [ebp-58h]
+  int v57; // [esp-8h] [ebp-58h]
+  int v58; // [esp+8h] [ebp-48h]
+  _DWORD v59[7]; // [esp+Ch] [ebp-44h]
+  void *v60; // [esp+28h] [ebp-28h]
+  int v61; // [esp+2Ch] [ebp-24h]
+  int v62; // [esp+30h] [ebp-20h]
+  int v63; // [esp+34h] [ebp-1Ch]
+  int v64; // [esp+38h] [ebp-18h]
+  _DWORD *v65; // [esp+3Ch] [ebp-14h]
+  int v66; // [esp+40h] [ebp-10h]
+  int v67; // [esp+4Ch] [ebp-4h]
+  int *Blocka; // [esp+58h] [ebp+8h]
+  void *Blocke; // [esp+58h] [ebp+8h]
+  void *Blockf; // [esp+58h] [ebp+8h]
+  int *Blockb; // [esp+58h] [ebp+8h]
+  void *Blockg; // [esp+58h] [ebp+8h]
+  _DWORD *Blockc; // [esp+58h] [ebp+8h]
+  void *Blockh; // [esp+58h] [ebp+8h]
+  void *Blocki; // [esp+58h] [ebp+8h]
+  void *Blockd; // [esp+58h] [ebp+8h]
+  void *Blockj; // [esp+58h] [ebp+8h]
+  void *Blockk; // [esp+58h] [ebp+8h]
+  void *Blockl; // [esp+58h] [ebp+8h]
+  void *Blockm; // [esp+58h] [ebp+8h]
+
+  *(_DWORD *)(this + 4) = Block;
+  *(_DWORD *)(this + 352) = *(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 100);
+  v67 = 0;
+  if ( operator new(0x6Cu) != nullptr )
+    v3 = sub_43C250(*(_DWORD *)(this + 352), 0);
+  else
+    v3 = 0;
+  *(_DWORD *)(this + 24) = v3;
+  *(_DWORD *)(v3 + 68) = this;
+  v4 = operator new(0x68u);
+  v67 = 1;
+  if ( v4 != nullptr )
+    v5 = sub_426BD0(v4);
+  else
+    v5 = 0;
+  *(_DWORD *)(this + 52) = v5;
+  sub_69A840(v5);
+  v67 = 2;
+  if ( operator new(0x84u) != nullptr )
+    v6 = sub_43C410(*(_DWORD *)(this + 352), 20, 22, 23, 20, 0, 0);
+  else
+    v6 = 0;
+  v67 = -1;
+  *(_DWORD *)(this + 60) = v6;
+  sub_69A5F0(89, 364);
+  sub_69A840(*(_DWORD *)(this + 60));
+  v67 = 3;
+  if ( operator new(0x84u) != nullptr )
+    v7 = sub_43C410(*(_DWORD *)(this + 352), 24, 26, 27, 24, 0, 0);
+  else
+    v7 = 0;
+  v67 = -1;
+  *(_DWORD *)(this + 64) = v7;
+  sub_69A5F0(143, 364);
+  sub_69A840(*(_DWORD *)(this + 64));
+  v67 = 4;
+  if ( operator new(0x6Cu) != nullptr )
+    v8 = sub_43C250(*(_DWORD *)(this + 352), 75);
+  else
+    v8 = 0;
+  v67 = -1;
+  *(_DWORD *)(this + 68) = v8;
+  sub_69A840(v8);
+  v66 = 2;
+  Blocka = (int *)&unk_7930DC;
+  v65 = (_DWORD *)(this + 76);
+  do
+  {
+    v9 = operator new(0x84u);
+    v60 = v9;
+    v67 = 5;
+    if ( v9 != nullptr )
+    {
+      v10 = Blocka[2];
+      v11 = Blocka[1];
+      v64 = *Blocka;
+      v61 = *(_DWORD *)(this + 352);
+      v63 = v10;
+      v62 = v11;
+      sub_426BD0(v9);
+      LOBYTE(v67) = 6;
+      *v9 = &nengine::CNButton::`vftable';
+      sub_69C780(v9);
+      sub_69C7B0(v61, v64, v62, v63, v64, 0, 0);
+      v12 = v9;
+    }
+    else
+    {
+      v12 = nullptr;
+    }
+    v13 = v65;
+    v54 = v66;
+    v67 = -1;
+    *v65 = v12;
+    sub_69A5F0(2, v54);
+    sub_69A840(*v13);
+    v14 = (int)(Blocka + 3) < (int)&unk_793100;
+    v65 = v13 + 1;
+    Blocka += 3;
+    v66 += 13;
+  }
+  while ( v14 );
+  v15 = operator new(0x84u);
+  v16 = v15;
+  v60 = v15;
+  v67 = 7;
+  if ( v15 != nullptr )
+  {
+    Blocke = *(void **)(this + 352);
+    sub_426BD0(v15);
+    LOBYTE(v67) = 8;
+    *v16 = &nengine::CNButton::`vftable';
+    sub_69C780(v16);
+    sub_69C7B0(Blocke, 4, 5, 6, 4, 0, 0);
+  }
+  else
+  {
+    v16 = nullptr;
+  }
+  *(_DWORD *)(this + 72) = v16;
+  sub_69A840(v16);
+  v17 = operator new(0x6Cu);
+  v18 = v17;
+  v60 = v17;
+  v67 = 9;
+  if ( v17 != nullptr )
+  {
+    Blockf = *(void **)(this + 352);
+    sub_426BD0(v17);
+    LOBYTE(v67) = 10;
+    *v18 = &nengine::CNFrame::`vftable';
+    sub_69C6B0(v18);
+    sub_69C6C0(Blockf, 7);
+  }
+  else
+  {
+    v18 = nullptr;
+  }
+  v67 = -1;
+  *(_DWORD *)(this + 88) = v18;
+  sub_69A840(v18);
+  v66 = 2;
+  Blockb = (int *)&unk_793100;
+  v65 = (_DWORD *)(this + 92);
+  do
+  {
+    v19 = operator new(0x84u);
+    v60 = v19;
+    v67 = 11;
+    if ( v19 != nullptr )
+    {
+      v20 = Blockb[2];
+      v21 = Blockb[1];
+      v61 = *Blockb;
+      v64 = *(_DWORD *)(this + 352);
+      v62 = v20;
+      v63 = v21;
+      sub_426BD0(v19);
+      LOBYTE(v67) = 12;
+      *v19 = &nengine::CNButton::`vftable';
+      sub_69C780(v19);
+      sub_69C7B0(v64, v61, v63, v62, v61, 0, 0);
+      v22 = v19;
+    }
+    else
+    {
+      v22 = nullptr;
+    }
+    v23 = v65;
+    v55 = v66;
+    v67 = -1;
+    *v65 = v22;
+    sub_69A5F0(2, v55);
+    sub_69A840(*v23);
+    v14 = (int)(Blockb + 3) < (int)&dword_793118;
+    v65 = v23 + 1;
+    Blockb += 3;
+    v66 += 13;
+  }
+  while ( v14 );
+  v24 = operator new(0x84u);
+  v25 = v24;
+  v60 = v24;
+  v67 = 13;
+  if ( v24 != nullptr )
+  {
+    Blockg = *(void **)(this + 352);
+    sub_426BD0(v24);
+    LOBYTE(v67) = 14;
+    *v25 = &nengine::CNButton::`vftable';
+    sub_69C780(v25);
+    sub_69C7B0(Blockg, 1, 2, 3, 1, 0, 0);
+  }
+  else
+  {
+    v25 = nullptr;
+  }
+  *(_DWORD *)(this + 56) = v25;
+  v25[17] = this;
+  v67 = -1;
+  sub_69A5F0(15, 389);
+  sub_69A840(*(_DWORD *)(this + 56));
+  *(_BYTE *)(this + 28) = 0;
+  *(_WORD *)(this + 30) = 0;
+  *(_DWORD *)(this + 32) = 0;
+  v26 = *(_DWORD **)(this + 40);
+  if ( v26 != nullptr )
+  {
+    v27 = *(_DWORD **)(this + 44);
+    Blockc = v27;
+    if ( v26 != v27 )
+    {
+      v28 = v26 + 6;
+      do
+      {
+        if ( *v28 >= 0x10u )
+        {
+          j__free((void *)*(v28 - 5));
+          v27 = Blockc;
+        }
+        *v28 = 15;
+        *(v28 - 1) = 0;
+        *((_BYTE *)v28 - 20) = 0;
+        v28 += 7;
+      }
+      while ( v28 - 6 != v27 );
+    }
+    j__free(*(void **)(this + 40));
+  }
+  *(_DWORD *)(this + 40) = 0;
+  *(_DWORD *)(this + 44) = 0;
+  *(_DWORD *)(this + 48) = 0;
+  v29 = operator new(0x84u);
+  v60 = v29;
+  v67 = 15;
+  if ( v29 != nullptr )
+  {
+    Blockh = *(void **)(this + 352);
+    sub_426BD0(v29);
+    LOBYTE(v67) = 16;
+    *v29 = &nengine::CNButton::`vftable';
+    sub_69C780(v29);
+    sub_69C7B0(Blockh, 62, 63, 64, 62, 0, 0);
+    v30 = v29;
+  }
+  else
+  {
+    v30 = nullptr;
+  }
+  v67 = -1;
+  *(_DWORD *)(this + 104) = v30;
+  sub_69A5F0(104, 307);
+  *(_BYTE *)(*(_DWORD *)(this + 104) + 16) = 0;
+  sub_69A840(*(_DWORD *)(this + 104));
+  v31 = operator new(0x84u);
+  v60 = v31;
+  v67 = 17;
+  if ( v31 != nullptr )
+  {
+    Blocki = *(void **)(this + 352);
+    sub_426BD0(v31);
+    LOBYTE(v67) = 18;
+    *v31 = &nengine::CNButton::`vftable';
+    sub_69C780(v31);
+    sub_69C7B0(Blocki, 65, 66, 67, 65, 0, 0);
+    v32 = v31;
+  }
+  else
+  {
+    v32 = nullptr;
+  }
+  v67 = -1;
+  *(_DWORD *)(this + 108) = v32;
+  sub_69A5F0(150, 307);
+  *(_BYTE *)(*(_DWORD *)(this + 108) + 16) = 0;
+  sub_69A840(*(_DWORD *)(this + 108));
+  v58 = 20;
+  v59[3] = 20;
+  v59[4] = 226;
+  v59[6] = 226;
+  v59[0] = 148;
+  v59[1] = 136;
+  v59[2] = 148;
+  v59[5] = 136;
+  Blockd = nullptr;
+  v65 = (_DWORD *)(this + 116);
+  do
+  {
+    v33 = operator new(0x84u);
+    v34 = v33;
+    v60 = v33;
+    v67 = 19;
+    if ( v33 != nullptr )
+    {
+      v61 = *(_DWORD *)(this + 352);
+      sub_426BD0(v33);
+      LOBYTE(v67) = 20;
+      *v34 = &nengine::CNButton::`vftable';
+      sub_69C780(v34);
+      sub_69C7B0(v61, 73, 73, 74, 73, 0, 0);
+      v35 = v34;
+    }
+    else
+    {
+      v35 = nullptr;
+    }
+    v36 = v65;
+    *v65 = v35;
+    v35[17] = this;
+    *(_BYTE *)(*v36 + 16) = 0;
+    v56 = v59[2 * (_DWORD)Blockd];
+    v53 = v59[2 * (_DWORD)Blockd - 1];
+    v67 = -1;
+    sub_69A5F0(v53, v56);
+    sub_69A840(*v36);
+    v14 = (int)Blockd + 1 < 4;
+    Blockd = (char *)Blockd + 1;
+    v65 = v36 + 1;
+  }
+  while ( v14 );
+  v37 = operator new(0x84u);
+  v38 = v37;
+  v60 = v37;
+  v67 = 21;
+  if ( v37 != nullptr )
+  {
+    Blockj = *(void **)(this + 352);
+    sub_426BD0(v37);
+    LOBYTE(v67) = 22;
+    *v38 = &nengine::CNButton::`vftable';
+    sub_69C780(v38);
+    sub_69C7B0(Blockj, 49, 50, 51, 49, 0, 0);
+    v39 = v38;
+  }
+  else
+  {
+    v39 = nullptr;
+  }
+  v67 = -1;
+  *(_DWORD *)(this + 112) = v39;
+  sub_69A5F0(192, 313);
+  *(_BYTE *)(*(_DWORD *)(this + 112) + 16) = 0;
+  sub_69A840(*(_DWORD *)(this + 112));
+  v40 = operator new(0x84u);
+  v41 = v40;
+  v60 = v40;
+  v67 = 23;
+  if ( v40 != nullptr )
+  {
+    Blockk = *(void **)(this + 352);
+    sub_426BD0(v40);
+    LOBYTE(v67) = 24;
+    *v41 = &nengine::CNButton::`vftable';
+    sub_69C780(v41);
+    sub_69C7B0(Blockk, 68, 69, 70, 68, 0, 0);
+    v42 = v41;
+  }
+  else
+  {
+    v42 = nullptr;
+  }
+  v67 = -1;
+  *(_DWORD *)(this + 132) = v42;
+  sub_69A5F0(458, 114);
+  sub_69A840(*(_DWORD *)(this + 132));
+  sub_52C940(this);
+  v43 = operator new(0x84u);
+  v44 = v43;
+  v60 = v43;
+  v67 = 25;
+  if ( v43 != nullptr )
+  {
+    Blockl = *(void **)(this + 352);
+    sub_426BD0(v43);
+    LOBYTE(v67) = 26;
+    *v44 = &nengine::CNButton::`vftable';
+    sub_69C780(v44);
+    sub_69C7B0(Blockl, 46, 47, 48, 46, 0, 0);
+    v45 = v44;
+  }
+  else
+  {
+    v45 = nullptr;
+  }
+  v67 = -1;
+  *(_DWORD *)(this + 136) = v45;
+  sub_69A5F0(113, 321);
+  sub_69A840(*(_DWORD *)(this + 136));
+  v46 = operator new(0x84u);
+  v47 = v46;
+  v60 = v46;
+  v67 = 27;
+  if ( v46 != nullptr )
+  {
+    Blockm = *(void **)(this + 352);
+    sub_426BD0(v46);
+    LOBYTE(v67) = 28;
+    *v47 = &nengine::CNButton::`vftable';
+    sub_69C780(v47);
+    sub_69C7B0(Blockm, 29, 30, 31, 28, 0, 0);
+    v48 = v47;
+  }
+  else
+  {
+    v48 = nullptr;
+  }
+  v67 = -1;
+  *(_DWORD *)(this + 100) = v48;
+  sub_69A5F0(77, 387);
+  sub_69A840(*(_DWORD *)(this + 100));
+  v49 = operator new(0x68u);
+  v67 = 29;
+  if ( v49 != nullptr )
+    v50 = sub_426BD0(v49);
+  else
+    v50 = 0;
+  *(_DWORD *)(this + 140) = v50;
+  *(_DWORD *)(v50 + 68) = this;
+  v57 = *(_DWORD *)(this + 140);
+  v67 = -1;
+  sub_69A840(v57);
+  *(_BYTE *)(this + 144) = 0;
+  *(_BYTE *)(this + 145) = 0;
+  *(_BYTE *)(this + 146) = 0;
+  *(_BYTE *)(this + 147) = 0;
+  *(_DWORD *)(this + 156) = 0;
+  *(_DWORD *)(this + 168) = 0;
+  *(_DWORD *)(this + 176) = 0;
+  *(_DWORD *)(this + 180) = 0;
+  *(_DWORD *)(this + 184) = 0;
+  *(_DWORD *)(this + 188) = 0;
+  *(_DWORD *)(this + 192) = 0;
+  *(_DWORD *)(this + 172) = 1600;
+  *(_DWORD *)(this + 160) = 6;
+  *(_DWORD *)(this + 164) = 12;
+  *(_DWORD *)(this + 192) = dword_99FCCC;
+  *(_DWORD *)(this + 148) = -16777216;
+  *(_BYTE *)(this + 196) = 0;
+  *(_BYTE *)(this + 197) = 0;
+  *(_BYTE *)(this + 198) = 0;
+  *(_BYTE *)(this + 199) = 0;
+  *(_DWORD *)(this + 208) = 0;
+  *(_DWORD *)(this + 212) = 6;
+  *(_DWORD *)(this + 216) = 12;
+  *(_DWORD *)(this + 220) = 0;
+  *(_DWORD *)(this + 224) = 1600;
+  *(_DWORD *)(this + 228) = 0;
+  *(_DWORD *)(this + 232) = 0;
+  *(_DWORD *)(this + 236) = 0;
+  *(_DWORD *)(this + 240) = 0;
+  *(_DWORD *)(this + 244) = 0;
+  *(_DWORD *)(this + 244) = dword_99FCCC;
+  *(_DWORD *)(this + 224) = 72;
+  *(_DWORD *)(this + 208) = 1;
+  *(_BYTE *)(this + 248) = 0;
+  *(_BYTE *)(this + 249) = 0;
+  *(_BYTE *)(this + 250) = 0;
+  *(_BYTE *)(this + 251) = 0;
+  *(_DWORD *)(this + 260) = 0;
+  *(_DWORD *)(this + 264) = 6;
+  *(_DWORD *)(this + 268) = 12;
+  *(_DWORD *)(this + 272) = 0;
+  *(_DWORD *)(this + 276) = 1600;
+  *(_DWORD *)(this + 280) = 0;
+  *(_DWORD *)(this + 284) = 0;
+  *(_DWORD *)(this + 288) = 0;
+  *(_DWORD *)(this + 292) = 0;
+  *(_DWORD *)(this + 296) = 0;
+  *(_DWORD *)(this + 296) = dword_99FCCC;
+  *(_DWORD *)(this + 276) = 156;
+  *(_DWORD *)(this + 252) = -16777216;
+  *(_BYTE *)(this + 250) = 1;
+  *(_DWORD *)(this + 260) = 1;
+  *(_BYTE *)(this + 300) = 0;
+  *(_BYTE *)(this + 301) = 0;
+  *(_BYTE *)(this + 302) = 0;
+  *(_BYTE *)(this + 303) = 0;
+  *(_DWORD *)(this + 312) = 0;
+  *(_DWORD *)(this + 316) = 6;
+  *(_DWORD *)(this + 320) = 12;
+  *(_DWORD *)(this + 324) = 0;
+  *(_DWORD *)(this + 328) = 1600;
+  *(_DWORD *)(this + 332) = 0;
+  *(_DWORD *)(this + 336) = 0;
+  *(_DWORD *)(this + 340) = 0;
+  *(_DWORD *)(this + 344) = 0;
+  *(_DWORD *)(this + 348) = 0;
+  *(_DWORD *)(this + 348) = dword_99FCCC;
+  *(_DWORD *)(this + 328) = 120;
+  *(_DWORD *)(this + 312) = 1;
+  *(_DWORD *)(this + 304) = -16777216;
+  result = sub_69A5F0(369, 0);
+  v52 = *(_DWORD *)(this + 24);
+  if ( *(_BYTE *)(v52 + 16) != 0 )
+    *(_BYTE *)(v52 + 16) = 0;
+  return result;
+}
+
+
+  ================= func 00550D20 =================
+int __thiscall sub_550D20(int this)
+{
+  int v2; // eax
+  int v3; // eax
+  _DWORD *v4; // edi
+  int v5; // eax
+  _DWORD *v6; // edi
+  _DWORD *v7; // eax
+  _DWORD *v8; // edi
+  _DWORD *v9; // edi
+  _DWORD *v10; // ecx
+  _DWORD *v11; // eax
+  _DWORD *v12; // edi
+  _DWORD *v13; // ecx
+  _BYTE *v14; // edi
+  _BYTE *v15; // edi
+  _BYTE *v16; // eax
+  _BYTE *v17; // edi
+  void *Block; // [esp+10h] [ebp-18h]
+  void *Blocka; // [esp+10h] [ebp-18h]
+  void *Blockb; // [esp+10h] [ebp-18h]
+  void *Blockc; // [esp+10h] [ebp-18h]
+  void *Blockd; // [esp+10h] [ebp-18h]
+  void *Blocke; // [esp+10h] [ebp-18h]
+  void *Blockf; // [esp+10h] [ebp-18h]
+  _DWORD *v26; // [esp+14h] [ebp-14h]
+  int v27; // [esp+14h] [ebp-14h]
+  int v28; // [esp+14h] [ebp-14h]
+  int v29; // [esp+14h] [ebp-14h]
+  int v30; // [esp+14h] [ebp-14h]
+  int i; // [esp+18h] [ebp-10h]
+  int v32; // [esp+18h] [ebp-10h]
+  int v33; // [esp+18h] [ebp-10h]
+
+  *(_DWORD *)(this + 312) = *(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 44);
+  if ( operator new(0x6Cu) != nullptr )
+    v2 = sub_43C250(*(_DWORD *)(this + 312), 0);
+  else
+    v2 = 0;
+  *(_DWORD *)(this + 4) = v2;
+  *(_DWORD *)(v2 + 28) = *(_DWORD *)(v2 + 28);
+  *(_DWORD *)(v2 + 32) = 353;
+  *(_DWORD *)(*(_DWORD *)(this + 4) + 68) = this;
+  if ( operator new(0x70u) != nullptr )
+    v3 = sub_46F7A0(0);
+  else
+    v3 = 0;
+  *(_DWORD *)(this + 20) = v3;
+  v4 = (_DWORD *)(this + 24);
+  for ( i = 5; i != 0; --i )
+  {
+    if ( operator new(0x88u) != nullptr )
+      v5 = sub_46F880(*(_DWORD *)(this + 312), 95, 95, 94, -1, 0, 0);
+    else
+      v5 = 0;
+    *v4 = v5;
+    sub_69A840(v5);
+    ++v4;
+  }
+  sub_69CE50(0);
+  sub_69A840(*(_DWORD *)(this + 20));
+  v32 = 4;
+  v26 = (_DWORD *)(this + 44);
+  do
+  {
+    v6 = operator new(0x84u);
+    if ( v6 != nullptr )
+    {
+      Block = *(void **)(*(_DWORD *)(dword_99FCC8 + 20) + 44);
+      sub_426BD0(v6);
+      *v6 = &nengine::CNButton::`vftable';
+      sub_69C780(v6);
+      sub_69C7B0(Block, v32, v32, v32 + 1, v32, 0, 0);
+    }
+    else
+    {
+      v6 = nullptr;
+    }
+    *v26++ = v6;
+    v32 += 2;
+  }
+  while ( v32 < 8 );
+  v7 = operator new(0x88u);
+  v8 = v7;
+  if ( v7 != nullptr )
+  {
+    Blocka = *(void **)(this + 312);
+    sub_426BD0(v7);
+    *v8 = &nengine::CNSlider::`vftable';
+    sub_69CA20(v8);
+    sub_69CA50(Blocka, 2, 3);
+    *v8 = &nengine::CNVSlider::`vftable';
+  }
+  else
+  {
+    v8 = nullptr;
+  }
+  *(_DWORD *)(this + 52) = v8;
+  v9 = operator new(0x74u);
+  if ( v9 != nullptr )
+  {
+    v27 = *(_DWORD *)(this + 48);
+    Blockb = *(void **)(this + 52);
+    v33 = *(_DWORD *)(this + 44);
+    sub_426BD0(v9);
+    *v9 = &nengine::CNScroll::`vftable';
+    sub_69C5D0(v9);
+    *v9 = &nengine::CNVScroll::`vftable';
+    sub_69C5D0(v9);
+    sub_69CD70(v33, v27, Blockb);
+    v10 = v9;
+  }
+  else
+  {
+    v10 = nullptr;
+  }
+  *(_DWORD *)(this + 56) = v10;
+  sub_69A5F0(255, 51);
+  sub_69A840(*(_DWORD *)(this + 56));
+  v11 = operator new(0x84u);
+  v12 = v11;
+  if ( v11 != nullptr )
+  {
+    Blockc = *(void **)(this + 312);
+    sub_426BD0(v11);
+    *v12 = &nengine::CNButton::`vftable';
+    sub_69C780(v12);
+    sub_69C7B0(Blockc, 8, 9, 10, 8, 0, 0);
+    v13 = v12;
+  }
+  else
+  {
+    v13 = nullptr;
+  }
+  *(_DWORD *)(this + 60) = v13;
+  sub_69A5F0(112, 332);
+  sub_69A840(*(_DWORD *)(this + 60));
+  sub_69A5F0(29, 63);
+  v14 = operator new(0x2Cu);
+  if ( v14 != nullptr )
+  {
+    Blockd = *(void **)(*(_DWORD *)(dword_99FCC8 + 20) + 12);
+    v28 = dword_79C0B0;
+    v14[4] = 0;
+    *(_DWORD *)v14 = &nengine::CNNumberSet::`vftable';
+    sub_699E20(v14);
+    sub_699E40(v28, Blockd, 25, 4);
+  }
+  else
+  {
+    v14 = nullptr;
+  }
+  *(_DWORD *)(this + 144) = v14;
+  v15 = operator new(0x2Cu);
+  if ( v15 != nullptr )
+  {
+    Blocke = *(void **)(this + 312);
+    v29 = dword_79C0B0;
+    v15[4] = 0;
+    *(_DWORD *)v15 = &nengine::CNNumberSet::`vftable';
+    sub_699E20(v15);
+    sub_699E40(v29, Blocke, 13, 4);
+  }
+  else
+  {
+    v15 = nullptr;
+  }
+  *(_DWORD *)(this + 148) = v15;
+  v16 = operator new(0x2Cu);
+  v17 = v16;
+  if ( v16 != nullptr )
+  {
+    Blockf = *(void **)(this + 312);
+    v30 = dword_79C0B0;
+    v16[4] = 0;
+    *(_DWORD *)v16 = &nengine::CNNumberSet::`vftable';
+    sub_699E20(v16);
+    sub_699E40(v30, Blockf, 39, 4);
+  }
+  else
+  {
+    v17 = nullptr;
+  }
+  *(_DWORD *)(this + 152) = v17;
+  *(_BYTE *)(this + 156) = 0;
+  *(_BYTE *)(this + 157) = 0;
+  *(_BYTE *)(this + 158) = 0;
+  *(_BYTE *)(this + 159) = 0;
+  *(_DWORD *)(this + 168) = 0;
+  *(_DWORD *)(this + 180) = 0;
+  *(_DWORD *)(this + 188) = 0;
+  *(_DWORD *)(this + 192) = 0;
+  *(_DWORD *)(this + 196) = 0;
+  *(_DWORD *)(this + 200) = 0;
+  *(_DWORD *)(this + 204) = 0;
+  *(_DWORD *)(this + 172) = 6;
+  *(_DWORD *)(this + 176) = 12;
+  *(_DWORD *)(this + 184) = 1600;
+  *(_DWORD *)(this + 204) = dword_99FCCC;
+  *(_BYTE *)(this + 208) = 0;
+  *(_BYTE *)(this + 209) = 0;
+  *(_BYTE *)(this + 210) = 0;
+  *(_BYTE *)(this + 211) = 0;
+  *(_DWORD *)(this + 220) = 0;
+  *(_DWORD *)(this + 228) = 12;
+  *(_DWORD *)(this + 232) = 0;
+  *(_DWORD *)(this + 240) = 0;
+  *(_DWORD *)(this + 244) = 0;
+  *(_DWORD *)(this + 248) = 0;
+  *(_DWORD *)(this + 252) = 0;
+  *(_DWORD *)(this + 256) = 0;
+  *(_DWORD *)(this + 224) = 6;
+  *(_DWORD *)(this + 236) = 1600;
+  *(_DWORD *)(this + 256) = dword_99FCCC;
+  *(_BYTE *)(this + 260) = 0;
+  *(_BYTE *)(this + 261) = 0;
+  *(_BYTE *)(this + 262) = 0;
+  *(_BYTE *)(this + 263) = 0;
+  *(_DWORD *)(this + 272) = 0;
+  *(_DWORD *)(this + 280) = 12;
+  *(_DWORD *)(this + 284) = 0;
+  *(_DWORD *)(this + 292) = 0;
+  *(_DWORD *)(this + 296) = 0;
+  *(_DWORD *)(this + 300) = 0;
+  *(_DWORD *)(this + 304) = 0;
+  *(_DWORD *)(this + 308) = 0;
+  *(_DWORD *)(this + 276) = 6;
+  *(_DWORD *)(this + 288) = 1600;
+  *(_DWORD *)(this + 308) = dword_99FCCC;
+  *(_BYTE *)(this + 210) = 1;
+  *(_DWORD *)(this + 212) = -13484731;
+  return 1600;
+}
+
+
+  ================= func 00560D10 =================
+void *__thiscall sub_560D10(int this)
+{
+  void *v2; // eax
+  int v3; // eax
+  int v4; // eax
+  _DWORD *v5; // eax
+  void *v6; // eax
+  int v7; // eax
+  int v8; // eax
+  _DWORD *v9; // edi
+  int v10; // eax
+  int v11; // edi
+  void *v12; // ecx
+  void *v13; // eax
+  void *v14; // eax
+  void *v15; // ecx
+  void *v16; // eax
+  void *v17; // eax
+  void *v18; // ecx
+  void *v19; // eax
+  _DWORD *v20; // eax
+  _DWORD *v21; // edi
+  _DWORD *v22; // eax
+  char *v23; // edi
+  bool v24; // cc
+  int *v25; // edi
+  void *v26; // eax
+  void *v27; // ecx
+  void *v28; // eax
+  void *v29; // eax
+  void *v30; // ecx
+  int *v31; // edx
+  int *v32; // ecx
+  _DWORD *v33; // edi
+  void *v34; // eax
+  void *v35; // ecx
+  void *v36; // eax
+  int v37; // edx
+  int v38; // eax
+  int v39; // edx
+  int v40; // eax
+  char *v41; // ecx
+  int *v42; // edx
+  _DWORD *v43; // edi
+  _DWORD *v44; // edi
+  _DWORD *v45; // eax
+  _DWORD *v46; // edi
+  _DWORD *v47; // eax
+  _DWORD *v48; // edi
+  _DWORD *v49; // eax
+  _DWORD *v50; // edi
+  char *v51; // eax
+  _DWORD *v52; // eax
+  _DWORD *v53; // edi
+  _DWORD *v54; // eax
+  void *v55; // eax
+  int v56; // eax
+  int v57; // eax
+  int v58; // eax
+  int v59; // eax
+  int v60; // eax
+  int v61; // eax
+  int v62; // eax
+  int v63; // eax
+  int v64; // eax
+  int v65; // eax
+  int v66; // eax
+  int v67; // eax
+  int v68; // eax
+  int v69; // eax
+  void *result; // eax
+  int v71; // [esp-8h] [ebp-A8h]
+  int v72; // [esp-8h] [ebp-A8h]
+  int v73; // [esp-8h] [ebp-A8h]
+  int v74; // [esp-8h] [ebp-A8h]
+  int v75; // [esp-8h] [ebp-A8h]
+  int v76; // [esp-4h] [ebp-A4h]
+  int v77; // [esp+8h] [ebp-98h]
+  int v78; // [esp+Ch] [ebp-94h]
+  _DWORD v79[8]; // [esp+10h] [ebp-90h] BYREF
+  int v80; // [esp+30h] [ebp-70h]
+  int v81; // [esp+34h] [ebp-6Ch]
+  int v82; // [esp+38h] [ebp-68h] BYREF
+  int v83; // [esp+3Ch] [ebp-64h]
+  int v84; // [esp+40h] [ebp-60h]
+  int v85; // [esp+44h] [ebp-5Ch]
+  int v86; // [esp+48h] [ebp-58h]
+  int v87; // [esp+4Ch] [ebp-54h]
+  int v88; // [esp+50h] [ebp-50h]
+  int v89; // [esp+54h] [ebp-4Ch]
+  int v90; // [esp+58h] [ebp-48h]
+  int v91; // [esp+5Ch] [ebp-44h]
+  int v92; // [esp+60h] [ebp-40h]
+  int v93; // [esp+64h] [ebp-3Ch]
+  int v94; // [esp+68h] [ebp-38h]
+  int v95; // [esp+6Ch] [ebp-34h]
+  int v96; // [esp+70h] [ebp-30h]
+  int v97; // [esp+74h] [ebp-2Ch]
+  int v98; // [esp+78h] [ebp-28h]
+  int v99; // [esp+7Ch] [ebp-24h]
+  _DWORD *v100; // [esp+80h] [ebp-20h]
+  int *v101; // [esp+84h] [ebp-1Ch]
+  void *Block; // [esp+88h] [ebp-18h]
+  void *v103; // [esp+8Ch] [ebp-14h]
+  void *v104; // [esp+90h] [ebp-10h]
+  int v105; // [esp+9Ch] [ebp-4h]
+
+  *(_DWORD *)(this + 56) = *(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 156);
+  *(_DWORD *)(this + 60) = *(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 160);
+  v2 = operator new(0x68u);
+  Block = v2;
+  v105 = 0;
+  if ( v2 != nullptr )
+    v3 = sub_426BD0(v2);
+  else
+    v3 = 0;
+  *(_DWORD *)(this + 52) = v3;
+  *(_DWORD *)(v3 + 28) = 640;
+  *(_DWORD *)(v3 + 32) = 480;
+  *(_DWORD *)(*(_DWORD *)(this + 52) + 68) = this;
+  Block = operator new(0x2Cu);
+  v105 = 1;
+  if ( Block != nullptr )
+    v4 = sub_423B30(dword_79C0B0, *(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 16), 25, 4);
+  else
+    v4 = 0;
+  *(_DWORD *)(this + 48) = v4;
+  *(_BYTE *)(v4 + 24) = 1;
+  *(_BYTE *)(this + 64) = 0;
+  *(_BYTE *)(this + 65) = 0;
+  *(_BYTE *)(this + 66) = 0;
+  *(_BYTE *)(this + 67) = 0;
+  *(_DWORD *)(this + 76) = 0;
+  *(_DWORD *)(this + 88) = 0;
+  *(_DWORD *)(this + 96) = 0;
+  *(_DWORD *)(this + 100) = 0;
+  *(_DWORD *)(this + 104) = 0;
+  *(_DWORD *)(this + 108) = 0;
+  *(_DWORD *)(this + 112) = 0;
+  *(_DWORD *)(this + 80) = 6;
+  *(_DWORD *)(this + 92) = 1600;
+  *(_DWORD *)(this + 84) = 12;
+  *(_DWORD *)(this + 112) = dword_99FCCC;
+  *(_DWORD *)(this + 92) = 165;
+  *(_DWORD *)(this + 76) = 0;
+  *(_DWORD *)(this + 68) = -16777216;
+  *(_BYTE *)(this + 116) = 0;
+  *(_BYTE *)(this + 117) = 0;
+  *(_BYTE *)(this + 118) = 0;
+  *(_BYTE *)(this + 119) = 0;
+  *(_DWORD *)(this + 128) = 0;
+  *(_DWORD *)(this + 132) = 6;
+  *(_DWORD *)(this + 136) = 12;
+  *(_DWORD *)(this + 140) = 0;
+  *(_DWORD *)(this + 144) = 1600;
+  *(_DWORD *)(this + 148) = 0;
+  *(_DWORD *)(this + 152) = 0;
+  *(_DWORD *)(this + 156) = 0;
+  *(_DWORD *)(this + 160) = 0;
+  *(_DWORD *)(this + 164) = 0;
+  *(_DWORD *)(this + 164) = dword_99FCCC;
+  *(_DWORD *)(this + 144) = 165;
+  *(_DWORD *)(this + 128) = 2;
+  *(_DWORD *)(this + 120) = -16777216;
+  *(_BYTE *)(this + 168) = 0;
+  *(_BYTE *)(this + 169) = 0;
+  *(_BYTE *)(this + 170) = 0;
+  *(_BYTE *)(this + 171) = 0;
+  *(_DWORD *)(this + 180) = 0;
+  *(_DWORD *)(this + 184) = 6;
+  *(_DWORD *)(this + 188) = 12;
+  *(_DWORD *)(this + 192) = 0;
+  *(_DWORD *)(this + 196) = 1600;
+  *(_DWORD *)(this + 200) = 0;
+  *(_DWORD *)(this + 204) = 0;
+  *(_DWORD *)(this + 208) = 0;
+  *(_DWORD *)(this + 212) = 0;
+  *(_DWORD *)(this + 216) = 0;
+  *(_DWORD *)(this + 216) = dword_99FCCC;
+  *(_DWORD *)(this + 196) = 160;
+  *(_DWORD *)(this + 180) = 0;
+  *(_BYTE *)(this + 220) = 0;
+  *(_BYTE *)(this + 221) = 0;
+  *(_BYTE *)(this + 222) = 0;
+  *(_BYTE *)(this + 223) = 0;
+  *(_DWORD *)(this + 232) = 0;
+  *(_DWORD *)(this + 236) = 6;
+  *(_DWORD *)(this + 240) = 12;
+  *(_DWORD *)(this + 244) = 0;
+  *(_DWORD *)(this + 248) = 1600;
+  *(_DWORD *)(this + 252) = 0;
+  *(_DWORD *)(this + 256) = 0;
+  *(_DWORD *)(this + 260) = 0;
+  *(_DWORD *)(this + 264) = 0;
+  *(_DWORD *)(this + 268) = 0;
+  *(_DWORD *)(this + 268) = dword_99FCCC;
+  *(_DWORD *)(this + 248) = 165;
+  *(_DWORD *)(this + 232) = 1;
+  *(_DWORD *)(this + 224) = -16777216;
+  *(_BYTE *)(this + 272) = 0;
+  *(_BYTE *)(this + 273) = 0;
+  *(_BYTE *)(this + 274) = 0;
+  *(_BYTE *)(this + 275) = 0;
+  *(_DWORD *)(this + 284) = 0;
+  *(_DWORD *)(this + 288) = 6;
+  *(_DWORD *)(this + 292) = 12;
+  *(_DWORD *)(this + 296) = 0;
+  *(_DWORD *)(this + 300) = 1600;
+  *(_DWORD *)(this + 304) = 0;
+  *(_DWORD *)(this + 308) = 0;
+  *(_DWORD *)(this + 312) = 0;
+  *(_DWORD *)(this + 316) = 0;
+  *(_DWORD *)(this + 320) = 0;
+  *(_DWORD *)(this + 320) = dword_99FCCC;
+  *(_DWORD *)(this + 300) = 165;
+  *(_DWORD *)(this + 284) = 2;
+  *(_DWORD *)(this + 276) = -16777216;
+  v5 = operator new(0x4Cu);
+  Block = v5;
+  v105 = 2;
+  if ( v5 != nullptr )
+  {
+    *v5 = 6;
+    v103 = v5 + 1;
+    `eh vector constructor iterator'(v5 + 1, 0xCu, 6, unknown_libname_6, sub_55C100);
+    v6 = v103;
+  }
+  else
+  {
+    v6 = nullptr;
+  }
+  *(_DWORD *)(this + 596) = v6;
+  Block = operator new(0x84u);
+  v105 = 3;
+  if ( Block != nullptr )
+    v7 = sub_43C410(*(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 44), 4, 4, 5, 4, 0, 0);
+  else
+    v7 = 0;
+  *(_DWORD *)(this + 324) = v7;
+  Block = operator new(0x84u);
+  v105 = 4;
+  if ( Block != nullptr )
+    v8 = sub_43C410(*(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 44), 6, 6, 7, 6, 0, 0);
+  else
+    v8 = 0;
+  *(_DWORD *)(this + 328) = v8;
+  v9 = operator new(0x88u);
+  Block = v9;
+  v105 = 5;
+  if ( v9 != nullptr )
+  {
+    sub_43C4D0(*(_DWORD *)(this + 56), 9, 11);
+    *v9 = &nengine::CNVSlider::`vftable';
+  }
+  else
+  {
+    v9 = nullptr;
+  }
+  *(_DWORD *)(this + 332) = v9;
+  Block = operator new(0x74u);
+  v105 = 6;
+  if ( Block != nullptr )
+    v10 = sub_43C630(*(_DWORD *)(this + 324), *(_DWORD *)(this + 328), *(_DWORD *)(this + 332));
+  else
+    v10 = 0;
+  v105 = -1;
+  *(_DWORD *)(this + 336) = v10;
+  sub_69A5F0(604, 280);
+  sub_69A840(*(_DWORD *)(this + 336));
+  v11 = 0;
+  v101 = (int *)&unk_725C20;
+  do
+  {
+    v104 = operator new(0x84u);
+    v105 = 7;
+    if ( v104 != nullptr )
+    {
+      v103 = *(void **)(this + 56);
+      sub_426BD0(v104);
+      v12 = v104;
+      LOBYTE(v105) = 8;
+      *(_DWORD *)v104 = &nengine::CNButton::`vftable';
+      sub_69C780(v12);
+      sub_69C7B0(v103, 3, 3, 3, 3, 0, 0);
+      v13 = v104;
+    }
+    else
+    {
+      v13 = nullptr;
+    }
+    *(_DWORD *)(v11 + *(_DWORD *)(this + 596)) = v13;
+    v71 = *(_DWORD *)(v11 + *(_DWORD *)(this + 596));
+    v105 = -1;
+    sub_69A840(v71);
+    *(_DWORD *)(*(_DWORD *)(v11 + *(_DWORD *)(this + 596)) + 68) = this;
+    sub_69A5F0(*v101, v101[1]);
+    *(_BYTE *)(*(_DWORD *)(v11 + *(_DWORD *)(this + 596)) + 16) = 0;
+    v14 = operator new(0x84u);
+    v104 = v14;
+    v105 = 9;
+    if ( v14 != nullptr )
+    {
+      v103 = *(void **)(this + 60);
+      sub_426BD0(v14);
+      v15 = v104;
+      LOBYTE(v105) = 10;
+      *(_DWORD *)v104 = &nengine::CNButton::`vftable';
+      sub_69C780(v15);
+      sub_69C7B0(v103, 41, 41, 41, 41, 0, 0);
+      v16 = v104;
+    }
+    else
+    {
+      v16 = nullptr;
+    }
+    *(_DWORD *)(v11 + *(_DWORD *)(this + 596) + 4) = v16;
+    v72 = *(_DWORD *)(v11 + *(_DWORD *)(this + 596) + 4);
+    v105 = -1;
+    sub_69A840(v72);
+    sub_69A5F0(*v101 + 49, v101[1] + 63);
+    *(_BYTE *)(*(_DWORD *)(v11 + *(_DWORD *)(this + 596) + 4) + 16) = 1;
+    *(_BYTE *)(*(_DWORD *)(v11 + *(_DWORD *)(this + 596) + 4) + 17) = 0;
+    v17 = operator new(0x84u);
+    v104 = v17;
+    v105 = 11;
+    if ( v17 != nullptr )
+    {
+      v103 = *(void **)(this + 60);
+      sub_426BD0(v17);
+      v18 = v104;
+      LOBYTE(v105) = 12;
+      *(_DWORD *)v104 = &nengine::CNButton::`vftable';
+      sub_69C780(v18);
+      sub_69C7B0(v103, 42, 43, 44, 45, 0, 0);
+      v19 = v104;
+    }
+    else
+    {
+      v19 = nullptr;
+    }
+    *(_DWORD *)(v11 + *(_DWORD *)(this + 596) + 8) = v19;
+    v73 = *(_DWORD *)(v11 + *(_DWORD *)(this + 596) + 8);
+    v105 = -1;
+    sub_69A840(v73);
+    sub_69A5F0(*v101 + 112, v101[1] + 63);
+    *(_BYTE *)(*(_DWORD *)(v11 + *(_DWORD *)(this + 596) + 8) + 16) = 1;
+    v11 += 12;
+    v101 += 2;
+  }
+  while ( (int)v101 < (int)&dword_725C50 );
+  *(_DWORD *)(this + 600) = sub_418DD0(4);
+  v104 = &dword_725CB0;
+  v103 = (void *)(this + 7324);
+  do
+  {
+    v20 = operator new(0x84u);
+    v21 = v20;
+    Block = v20;
+    v105 = 13;
+    if ( v20 != nullptr )
+    {
+      v100 = *(_DWORD **)(this + 56);
+      sub_426BD0(v20);
+      LOBYTE(v105) = 14;
+      *v21 = &nengine::CNButton::`vftable';
+      sub_69C780(v21);
+      sub_69C7B0(v100, 2, 2, 2, -1, 0, 0);
+      v22 = v21;
+    }
+    else
+    {
+      v22 = nullptr;
+    }
+    v23 = (char *)v103;
+    *(_DWORD *)v103 = v22;
+    v105 = -1;
+    sub_69A840(v22);
+    *(_DWORD *)(*(_DWORD *)v23 + 68) = this;
+    sub_69A5F0(*(_DWORD *)v104, *((_DWORD *)v104 + 1));
+    *(_BYTE *)(*(_DWORD *)v23 + 16) = 1;
+    v24 = (int)((char *)v104 + 8) < (int)&dword_725D50;
+    v103 = v23 + 4;
+    v104 = (char *)v104 + 8;
+  }
+  while ( v24 );
+  *(_DWORD *)(this + 7416) = sub_418DD0(8);
+  v85 = 34;
+  v86 = 34;
+  v87 = -1;
+  v95 = -1;
+  v99 = -1;
+  v80 = 30;
+  v81 = 31;
+  v82 = 32;
+  v83 = 68;
+  v84 = 33;
+  v88 = 35;
+  v89 = 36;
+  v90 = 37;
+  v91 = 87;
+  v92 = 46;
+  v93 = 47;
+  v94 = 48;
+  v96 = 49;
+  v97 = 50;
+  v98 = 51;
+  v100 = &unk_725DC8;
+  v25 = &v82;
+  v101 = (int *)(this + 7480);
+  do
+  {
+    if ( v25[1] == -1 )
+    {
+      v29 = operator new(0x84u);
+      v104 = v29;
+      v105 = 17;
+      if ( v29 != nullptr )
+      {
+        v103 = *(void **)(this + 60);
+        sub_426BD0(v29);
+        v30 = v104;
+        LOBYTE(v105) = 18;
+        *(_DWORD *)v104 = &nengine::CNButton::`vftable';
+        sub_69C780(v30);
+        sub_69C7B0(v103, *(v25 - 2), *(v25 - 1), *v25, -1, 0, 0);
+        v28 = v104;
+        goto LABEL_45;
+      }
+    }
+    else
+    {
+      v26 = operator new(0x84u);
+      v104 = v26;
+      v105 = 15;
+      if ( v26 != nullptr )
+      {
+        v103 = *(void **)(this + 60);
+        sub_426BD0(v26);
+        v27 = v104;
+        LOBYTE(v105) = 16;
+        *(_DWORD *)v104 = &nengine::CNButton::`vftable';
+        sub_69C780(v27);
+        sub_69C7B0(v103, *(v25 - 2), *(v25 - 1), *v25, v25[1], 0, 0);
+        v28 = v104;
+        goto LABEL_45;
+      }
+    }
+    v28 = nullptr;
+LABEL_45:
+    v31 = v101;
+    *v101 = (int)v28;
+    v74 = *v31;
+    v105 = -1;
+    sub_69A840(v74);
+    *(_DWORD *)(*v101 + 68) = this;
+    sub_69A5F0(*v100, v100[1]);
+    v32 = v101;
+    *(_BYTE *)(*v101 + 16) = 1;
+    v25 += 4;
+    v24 = (int)(v100 + 2) < (int)&dword_725DF0;
+    v101 = v32 + 1;
+    v100 += 2;
+  }
+  while ( v24 );
+  v77 = 0;
+  v78 = 1;
+  v79[0] = 3;
+  v79[1] = 5;
+  v79[2] = 2;
+  v79[3] = 4;
+  v79[4] = 6;
+  v79[5] = 7;
+  v79[6] = 9;
+  v79[7] = 11;
+  v80 = 8;
+  v81 = 10;
+  v82 = 12;
+  v83 = 13;
+  v84 = 15;
+  v85 = 17;
+  v86 = 14;
+  v87 = 16;
+  v88 = 18;
+  v89 = 19;
+  v90 = 21;
+  v91 = 23;
+  v92 = 20;
+  v93 = 22;
+  v94 = 24;
+  v95 = 25;
+  v96 = 27;
+  v97 = 29;
+  v98 = 26;
+  v99 = 28;
+  v100 = &unk_725DA0;
+  v33 = v79;
+  v103 = (void *)(this + 7444);
+  v101 = (int *)(this + 7420);
+  do
+  {
+    v34 = operator new(0x84u);
+    v104 = v34;
+    v105 = 19;
+    if ( v34 != nullptr )
+    {
+      Block = *(void **)(this + 60);
+      sub_426BD0(v34);
+      v35 = v104;
+      LOBYTE(v105) = 20;
+      *(_DWORD *)v104 = &nengine::CNButton::`vftable';
+      sub_69C780(v35);
+      sub_69C7B0(Block, *(v33 - 2), *(v33 - 1), *v33, v33[1], 0, 0);
+      v36 = v104;
+    }
+    else
+    {
+      v36 = nullptr;
+    }
+    *v101 = (int)v36;
+    v105 = -1;
+    sub_69A840(v36);
+    *(_DWORD *)(*v101 + 68) = this;
+    sub_69A5F0(*v100, v100[1]);
+    v37 = v33[2];
+    *(_BYTE *)(*v101 + 16) = 1;
+    v38 = sub_418DD0(v37);
+    v39 = v33[3];
+    *((_DWORD *)v103 - 1) = v38;
+    v40 = sub_418DD0(v39);
+    v41 = (char *)v103;
+    v42 = v101;
+    *(_DWORD *)v103 = v40;
+    v33 += 6;
+    v24 = (int)(v100 + 2) < (int)&unk_725DC8;
+    v101 = v42 + 1;
+    v100 += 2;
+    v103 = v41 + 8;
+  }
+  while ( v24 );
+  v43 = operator new(0x84u);
+  v103 = v43;
+  v105 = 21;
+  if ( v43 != nullptr )
+  {
+    Block = *(void **)(*(_DWORD *)(dword_99FCC8 + 20) + 60);
+    sub_426BD0(v43);
+    LOBYTE(v105) = 22;
+    *v43 = &nengine::CNButton::`vftable';
+    sub_69C780(v43);
+    sub_69C7B0(Block, 175, 176, 177, -1, 0, 0);
+  }
+  else
+  {
+    v43 = nullptr;
+  }
+  v105 = -1;
+  *(_DWORD *)(this + 7404) = v43;
+  sub_69A840(v43);
+  sub_69A5F0(0, 0);
+  *(_BYTE *)(*(_DWORD *)(this + 7404) + 16) = 0;
+  v44 = operator new(0x84u);
+  v103 = v44;
+  v105 = 23;
+  if ( v44 != nullptr )
+  {
+    Block = *(void **)(*(_DWORD *)(dword_99FCC8 + 20) + 60);
+    sub_426BD0(v44);
+    LOBYTE(v105) = 24;
+    *v44 = &nengine::CNButton::`vftable';
+    sub_69C780(v44);
+    sub_69C7B0(Block, 178, 179, 180, -1, 0, 0);
+  }
+  else
+  {
+    v44 = nullptr;
+  }
+  v105 = -1;
+  *(_DWORD *)(this + 7408) = v44;
+  sub_69A840(v44);
+  sub_69A5F0(0, 0);
+  *(_BYTE *)(*(_DWORD *)(this + 7408) + 16) = 0;
+  v45 = operator new(0x70u);
+  v46 = v45;
+  Block = v45;
+  v105 = 25;
+  if ( v45 != nullptr )
+  {
+    sub_426BD0(v45);
+    LOBYTE(v105) = 26;
+    *v46 = &nengine::CNRadioButton::`vftable';
+    sub_69CE10(v46);
+    sub_69CF50(0);
+  }
+  else
+  {
+    v46 = nullptr;
+  }
+  v105 = -1;
+  *(_DWORD *)(this + 9916) = v46;
+  sub_69A840(v46);
+  v103 = &dword_725C50;
+  do
+  {
+    v100 = *(_DWORD **)v103;
+    v47 = operator new(0x88u);
+    v48 = v47;
+    v104 = v47;
+    v105 = 27;
+    if ( v47 != nullptr )
+    {
+      Block = *(void **)(this + 60);
+      sub_426BD0(v47);
+      LOBYTE(v105) = 28;
+      *v48 = &nengine::CNButton::`vftable';
+      sub_69C780(v48);
+      LOBYTE(v105) = 29;
+      *v48 = &nengine::CNCheckBox::`vftable';
+      sub_69CF80(v48);
+      sub_69CFB0(
+        Block,
+        2 * (_DWORD)v100 + 52,
+        2 * (_DWORD)v100 + 52,
+        2 * (_DWORD)v100 + 53,
+        2 * (_DWORD)v100 + 52,
+        0,
+        0);
+      v49 = v48;
+    }
+    else
+    {
+      v49 = nullptr;
+    }
+    v50 = v100;
+    *(_DWORD *)(this + 4 * (_DWORD)v100 + 9920) = v49;
+    v105 = -1;
+    sub_69A840(v49);
+    sub_69A5F0(dword_725C70[2 * (_DWORD)v50], dword_725C74[2 * (_DWORD)v50]);
+    *(_BYTE *)(*(_DWORD *)(this + 4 * (_DWORD)v50 + 9920) + 16) = 0;
+    v51 = (char *)v103 + 4;
+    v24 = (int)((char *)v103 + 4) < (int)dword_725C70;
+    *(_DWORD *)(*(_DWORD *)(this + 4 * (_DWORD)v50 + 9920) + 68) = this;
+    v103 = v51;
+  }
+  while ( v24 );
+  v52 = operator new(0x84u);
+  v53 = v52;
+  v103 = v52;
+  v105 = 30;
+  if ( v52 != nullptr )
+  {
+    Block = *(void **)(this + 60);
+    sub_426BD0(v52);
+    LOBYTE(v105) = 31;
+    *v53 = &nengine::CNButton::`vftable';
+    sub_69C780(v53);
+    sub_69C7B0(Block, 77, 77, 79, -1, 0, 0);
+    v54 = v53;
+  }
+  else
+  {
+    v54 = nullptr;
+  }
+  v105 = -1;
+  *(_DWORD *)(this + 9896) = v54;
+  sub_69A840(v54);
+  sub_69A5F0(582, 210);
+  *(_BYTE *)(*(_DWORD *)(this + 9896) + 16) = 0;
+  *(_DWORD *)(*(_DWORD *)(this + 9896) + 68) = this;
+  *(_DWORD *)(this + 9900) = sub_418DD0(78);
+  *(_DWORD *)(this + 9904) = sub_418DD0(80);
+  *(_DWORD *)(this + 9908) = sub_418DD0(14);
+  *(_DWORD *)(this + 9912) = sub_418DD0(15);
+  v55 = operator new(0x68u);
+  Block = v55;
+  v105 = 32;
+  if ( v55 != nullptr )
+    v56 = sub_426BD0(v55);
+  else
+    v56 = 0;
+  *(_DWORD *)(this + 10112) = v56;
+  *(_DWORD *)(v56 + 68) = this;
+  v75 = *(_DWORD *)(this + 10112);
+  v105 = -1;
+  sub_69A840(v75);
+  sub_4FB180("Etc/NewCashShop.etc", this + 508);
+  sub_560360(this);
+  v57 = *(_DWORD *)(this + 512);
+  if ( v57 != 0 && (v103 = (void *)((*(_DWORD *)(this + 516) - v57) / 84)) != nullptr )
+  {
+    v58 = *(_DWORD *)(this + 512);
+    if ( v58 != 0 )
+      v59 = (*(_DWORD *)(this + 516) - v58) / 84;
+    else
+      v59 = 0;
+    *(_DWORD *)(this + 492) = (v59 - 1) / 6u;
+  }
+  else
+  {
+    *(_BYTE *)(*(_DWORD *)(this + 7420) + 17) = 0;
+  }
+  v60 = *(_DWORD *)(this + 528);
+  if ( v60 != 0 && (v103 = (void *)((*(_DWORD *)(this + 532) - v60) / 84)) != nullptr )
+  {
+    v61 = *(_DWORD *)(this + 528);
+    if ( v61 != 0 )
+      v62 = (*(_DWORD *)(this + 532) - v61) / 84;
+    else
+      v62 = 0;
+    *(_DWORD *)(this + 496) = (v62 - 1) / 6u;
+  }
+  else
+  {
+    *(_BYTE *)(*(_DWORD *)(this + 7424) + 17) = 0;
+  }
+  v63 = *(_DWORD *)(this + 544);
+  if ( v63 != 0 && (v103 = (void *)((*(_DWORD *)(this + 548) - v63) / 84)) != nullptr )
+  {
+    v64 = *(_DWORD *)(this + 544);
+    if ( v64 != 0 )
+      v65 = (*(_DWORD *)(this + 548) - v64) / 84;
+    else
+      v65 = 0;
+    *(_DWORD *)(this + 500) = (v65 - 1) / 6u;
+  }
+  else
+  {
+    *(_BYTE *)(*(_DWORD *)(this + 7428) + 17) = 0;
+  }
+  v66 = *(_DWORD *)(this + 560);
+  if ( v66 != 0 && (v103 = (void *)((*(_DWORD *)(this + 564) - v66) / 84)) != nullptr )
+  {
+    v67 = *(_DWORD *)(this + 560);
+    if ( v67 != 0 )
+      v68 = (*(_DWORD *)(this + 564) - v67) / 84;
+    else
+      v68 = 0;
+    *(_DWORD *)(this + 504) = (v68 - 1) / 6u;
+  }
+  else
+  {
+    *(_BYTE *)(*(_DWORD *)(this + 7432) + 17) = 0;
+  }
+  sub_55F810(this);
+  sub_55FB40(this);
+  sub_55FC80(this);
+  Block = operator new(0x934u);
+  v105 = 33;
+  if ( Block != nullptr )
+    v69 = sub_55F4D0(this, *(_DWORD *)(this + 4));
+  else
+    v69 = 0;
+  *(_DWORD *)(this + 8) = v69;
+  v76 = *(_DWORD *)(v69 + 12);
+  v105 = -1;
+  sub_69A840(v76);
+  *(_BYTE *)(this + 7513) = 0;
+  *(_BYTE *)(this + 7514) = 0;
+  sub_698F90(0, 0);
+  *(_BYTE *)(this + 7540) = 0;
+  *(_BYTE *)(this + 7568) = 0;
+  *(_BYTE *)(this + 7584) = 0;
+  sub_560610(0);
+  result = *(void **)(this + 44);
+  if ( result != (void *)2 )
+  {
+    if ( result == nullptr )
+      sub_5604F0(0);
+    *(_DWORD *)(this + 44) = 2;
+    sub_5600A0(this);
+    return sub_432EA0("SELECT_CHARACTER", -1, 0, 0);
+  }
+  return result;
+}
+
+
+  ================= func 00568310 =================
+int __thiscall sub_568310(int *this, int ArgList)
+{
+  int v3; // eax
+  int v4; // edi
+  int result; // eax
+  int v6; // ebx
+  int v7; // eax
+  int v8; // eax
+
+  *(this + 71) = ArgList;
+  v3 = sub_56CFE0(ArgList);
+  v4 = v3;
+  if ( v3 == 0 )
+    return off_77F3FC("NPC CREATE FAIL! INDEX %d", ArgList);
+  v6 = *this;
+  v7 = sub_568240(v3);
+  (*(void (__thiscall **)(int *, int))(v6 + 92))(this, v7);
+  if ( *(this + 34) != 0 )
+  {
+    v8 = sub_4924C0(0);
+    *(this + 40) = sub_4918E0(v8, 2);
+  }
+  result = *(_DWORD *)(v4 + 188);
+  *(this + 72) = result;
+  return result;
+}
+
+
+  ================= func 0056F660 =================
+int __thiscall sub_56F660(int this)
+{
+  void *v1; // eax
+  int v2; // esi
+  int v3; // edx
+  int v4; // edi
+  int v5; // edx
+  unsigned int v6; // ecx
+  int *v7; // eax
+  int v8; // ecx
+  int v9; // eax
+  int v10; // edi
+  int v11; // eax
+  int v12; // edx
+  unsigned int v13; // ecx
+  int *v14; // eax
+  int v15; // ecx
+  int v16; // eax
+  int v17; // edi
+  int v18; // eax
+  int v19; // edx
+  unsigned int v20; // ecx
+  int *v21; // eax
+  int v22; // ecx
+  int v23; // eax
+  int v25; // eax
+  int v26; // esi
+  int v28; // [esp+8h] [ebp-8h]
+  int v29; // [esp+Ch] [ebp-4h] BYREF
+
+  v1 = *(void **)(this + 272);
+  v2 = this + 268;
+  if ( v1 != nullptr )
+    j__free(v1);
+  *(_DWORD *)(v2 + 4) = 0;
+  *(_DWORD *)(v2 + 8) = 0;
+  *(_DWORD *)(v2 + 12) = 0;
+  v3 = sub_479110(dword_8F8514);
+  v4 = 0;
+  v28 = v3;
+  v29 = 0;
+  if ( v3 > 0 )
+  {
+    do
+    {
+      if ( *(_DWORD *)(sub_479240(v4) + 48) != 0 )
+      {
+        v5 = *(_DWORD *)(v2 + 4);
+        if ( v5 != 0 )
+          v6 = (*(_DWORD *)(v2 + 8) - v5) >> 2;
+        else
+          v6 = 0;
+        if ( v5 != 0 && v6 < (*(_DWORD *)(v2 + 12) - v5) >> 2 )
+        {
+          v7 = *(int **)(v2 + 8);
+          *v7 = v4;
+          *(_DWORD *)(v2 + 8) = v7 + 1;
+        }
+        else
+        {
+          sub_430C80(*(void **)(v2 + 8), 1, (int)&v29);
+        }
+      }
+      v29 = ++v4;
+    }
+    while ( v4 < v28 );
+    v3 = v28;
+  }
+  v8 = *(_DWORD *)(v2 + 4);
+  if ( v8 != 0 )
+    v9 = (*(_DWORD *)(v2 + 8) - v8) >> 2;
+  else
+    v9 = 0;
+  v10 = 0;
+  *(_DWORD *)(this + 284) = v9;
+  v29 = 0;
+  if ( v3 > 0 )
+  {
+    do
+    {
+      v11 = sub_479240(v10);
+      if ( *(int *)(v11 + 40) >= 0 && *(_DWORD *)(v11 + 48) == 0 )
+      {
+        v12 = *(_DWORD *)(v2 + 4);
+        if ( v12 != 0 )
+          v13 = (*(_DWORD *)(v2 + 8) - v12) >> 2;
+        else
+          v13 = 0;
+        if ( v12 != 0 && v13 < (*(_DWORD *)(v2 + 12) - v12) >> 2 )
+        {
+          v14 = *(int **)(v2 + 8);
+          *v14 = v10;
+          *(_DWORD *)(v2 + 8) = v14 + 1;
+        }
+        else
+        {
+          sub_430C80(*(void **)(v2 + 8), 1, (int)&v29);
+        }
+      }
+      v29 = ++v10;
+    }
+    while ( v10 < v28 );
+    v3 = v28;
+  }
+  v15 = *(_DWORD *)(v2 + 4);
+  if ( v15 != 0 )
+    v16 = (*(_DWORD *)(v2 + 8) - v15) >> 2;
+  else
+    v16 = 0;
+  v17 = 0;
+  *(_DWORD *)(this + 288) = v16;
+  v29 = 0;
+  if ( v3 > 0 )
+  {
+    do
+    {
+      v18 = sub_479240(v17);
+      if ( *(int *)(v18 + 40) < 0 && *(_DWORD *)(v18 + 48) == 0 )
+      {
+        v19 = *(_DWORD *)(v2 + 4);
+        if ( v19 != 0 )
+          v20 = (*(_DWORD *)(v2 + 8) - v19) >> 2;
+        else
+          v20 = 0;
+        if ( v19 != 0 && v20 < (*(_DWORD *)(v2 + 12) - v19) >> 2 )
+        {
+          v21 = *(int **)(v2 + 8);
+          *v21 = v17;
+          *(_DWORD *)(v2 + 8) = v21 + 1;
+        }
+        else
+        {
+          sub_430C80(*(void **)(v2 + 8), 1, (int)&v29);
+        }
+      }
+      v29 = ++v17;
+    }
+    while ( v17 < v28 );
+  }
+  v22 = *(_DWORD *)(v2 + 4);
+  if ( v22 != 0 )
+    v23 = (*(_DWORD *)(v2 + 8) - v22) >> 2;
+  else
+    v23 = 0;
+  if ( v23 - 8 < 0 )
+    return (*(int (__thiscall **)(_DWORD, _DWORD))(**(_DWORD **)(this + 260) + 32))(*(_DWORD *)(this + 260), 0);
+  v25 = *(_DWORD *)(v2 + 4);
+  if ( v25 != 0 )
+    v26 = (*(_DWORD *)(v2 + 8) - v25) >> 2;
+  else
+    v26 = 0;
+  return (*(int (__thiscall **)(_DWORD, int))(**(_DWORD **)(this + 260) + 32))(*(_DWORD *)(this + 260), v26 - 8);
+}
+
+
+  ================= func 005FE330 =================
+int __thiscall sub_5FE330(int this)
+{
+  *(_DWORD *)(this + 284) = 0;
+  *(_DWORD *)(this + 288) = 0;
+  *(_DWORD *)(this + 292) = 0;
+  *(_DWORD *)(this + 296) = 0;
+  *(_BYTE *)(this + 300) = 0;
+  *(_DWORD *)(this + 304) = 0;
+  *(_DWORD *)(this + 308) = 1000;
+  *(_DWORD *)(this + 312) = 0;
+  *(_DWORD *)(this + 316) = 0;
+  *(_DWORD *)(this + 320) = 0;
+  *(_DWORD *)(this + 324) = 0;
+  return 0;
+}
+
+
+  ================= func 005FE3A0 =================
+int __userpurge sub_5FE3A0@<eax>(int a1@<ecx>, double a2@<st0>, void *Block, int a4, int a5, int a6, int a7)
+{
+  int v8; // eax
+  int v9; // eax
+  int v10; // edi
+
+  *(_DWORD *)(a1 + 284) = Block;
+  v8 = a4;
+  if ( a4 <= 30000 )
+  {
+    v8 = 30000;
+  }
+  else if ( a4 >= 170000 )
+  {
+    v8 = 170000;
+  }
+  *(_DWORD *)(a1 + 288) = v8;
+  *(_DWORD *)(a1 + 292) = a5;
+  *(_DWORD *)(a1 + 296) = a6;
+  *(_BYTE *)(a1 + 300) = 0;
+  if ( operator new(0x12Cu) != nullptr )
+    v9 = sub_428F30("Monster/Common/Particle/MonsterDieSmoke.ptl", 0);
+  else
+    v9 = 0;
+  *(_DWORD *)(a1 + 304) = v9;
+  (*(void (__thiscall **)(int))(*(_DWORD *)v9 + 28))(v9);
+  v10 = (*(int (__thiscall **)(_DWORD))(**(_DWORD **)(a1 + 304) + 36))(*(_DWORD *)(a1 + 304));
+  sub_4049C0(20.0, 60.0, *(_DWORD *)(a1 + 288) - 30000, 140000);
+  *(float *)v10 = a2;
+  sub_4049C0(50.0, 150.0, *(_DWORD *)(a1 + 288) - 30000, 140000);
+  *(_DWORD *)(v10 + 12) = (unsigned __int64)a2;
+  *(_DWORD *)(v10 + 20) = (unsigned __int64)a2;
+  *(_DWORD *)(v10 + 16) = 2 * (unsigned __int64)a2;
+  sub_4049C0(1000.0, 2000.0, *(_DWORD *)(a1 + 288) - 30000, 140000);
+  *(_DWORD *)(a1 + 308) = (unsigned __int64)a2;
+  *(_DWORD *)(a1 + 320) = a7;
+  return a7;
+}
+
+
+### 0x668444 (48 处时长常量调用点) 反编译
+void *__cdecl operator new(size_t Size)
+{
+  void *result; // eax
+
+  while ( 1 )
+  {
+    result = malloc(Size);
+    if ( result != nullptr )
+      break;
+    if ( _callnewh(Size) == 0 )
+      std::_Nomemory();
+  }
+  return result;
+}
+
+
+### 0x469DD0 (Shake1/2.ani) 头部反编译
+int __thiscall sub_469DD0(int this, void *Block)
+{
+  void *v3; // eax
+  int v4; // eax
+  int *v5; // edi
+  void *v6; // eax
+  int v7; // eax
+  int *v8; // edi
+  void *v9; // eax
+  int v10; // eax
+  int i; // edi
+  _DWORD *v12; // eax
+  _DWORD *v13; // eax
+  _DWORD *v14; // edi
+  _DWORD *v15; // ecx
+  int *v16; // edi
+  void *v17; // eax
+  int v18; // eax
+  _BYTE *v19; // eax
+  _BYTE *v20; // edi
+  _BYTE *v21; // edi
+  _BYTE *v22; // edi
+  int *v23; // edi
+  void *v24; // eax
+  int v25; // eax
+  int v26; // eax
+  int v27; // eax
+  int v28; // eax
+  int v29; // eax
+  _BYTE *v30; // eax
+  int j; // ecx
+  _DWORD *v32; // edi
+  _DWORD *v33; // eax
+  _DWORD *v34; // edi
+  _DWORD *v35; // ecx
+  void *v36; // eax
+  int v37; // eax
+  int v38; // eax
+  int v39; // edi
+  int v40; // eax
+  int v41; // eax
+  int v42; // ecx
+  int v43; // eax
+  _DWORD *v44; // eax
+  _DWORD *v45; // edi
+  _DWORD *v46; // ecx
+  void *v47; // eax
+  int v48; // eax
+  int v49; // eax
+  _BYTE *v50; // eax
+  _BYTE *v51; // edi
+  _BYTE *v52; // ecx
+  int v53; // eax
+  int v54; // edi
+  int v55; // ecx
+  _DWORD *v56; // edi
+  _DWORD *v57; // ecx
+  int result; // eax
+  _DWORD v59[3]; // [esp+Ch] [ebp-34h]
+  _DWORD v60[3]; // [esp+18h] [ebp-28h]
+  void *v61; // [esp+24h] [ebp-1Ch]
+  void *v62; // [esp+28h] [ebp-18h]
+  int v63; // [esp+2Ch] [ebp-14h]
+  int v64; // [esp+30h] [ebp-10h]
+  int v65; // [esp+3Ch] [ebp-4h]
+  int Blocka; // [esp+48h] [ebp+8h]
+  int Blockb; // [esp+48h] [ebp+8h]
+  _DWORD *Blockc; // [esp+48h] [ebp+8h]
+  void *Blockh; // [esp+48h] [ebp+8h]
+  int Blockd; // [esp+48h] [ebp+8h]
+  void *Blocki; // [esp+48h] [ebp+8h]
+  void *Blockj; // [esp+48h] [ebp+8h]
+  void *Blockk; // [esp+48h] [ebp+8h]
+  int Blocke; // [esp+48h] [ebp+8h]
+  void *Blockl; // [esp+48h] [ebp+8h]
+  void *Blockm; // [esp+48h] [ebp+8h]
+  int Blockf; // [esp+48h] [ebp+8h]
+  void *Blockn; // [esp+48h] [ebp+8h]
+  int Blockg; // [esp+48h] [ebp+8h]
+  void *Blocko; // [esp+48h] [ebp+8h]
+
+  sub_460590();
+  *(_DWORD *)(this + 4) = Block;
+  *(_DWORD *)(this + 100) = *(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 12);
+  *(_DWORD *)(this + 108) = *(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 68);
+  *(_DWORD *)(this + 1276) = (*(int (__thiscall **)(int, const char *))(*(_DWORD *)dword_8F84B8 + 60))(
+                               dword_8F84B8,
+                               "Common/Etc/pingsign.img");
+  *(_DWORD *)(this + 104) = *(_DWORD *)(*(_DWORD *)(dword_99FCC8 + 20) + 208);
+  v3 = operator new(0x68u);
+  v65 = 0;
+  if ( v3 != nullptr )
+    v4 = sub_426BD0(v3);
+  else
+    v4 = 0;
+  *(_DWORD *)(this + 8) = v4;
+  *(_DWORD *)(v4 + 28) = 640;
+  *(_DWORD *)(v4 + 32) = 64;
+  v65 = -1;
+  sub_69A5F0(0, 416);
+  *(_DWORD *)(*(_DWORD *)(this + 8) + 68) = this;
+  Blocka = 76;
+  v5 = (int *)(this + 12);
+  do
+  {
+    v6 = operator new(0x68u);
+    v62 = v6;
+    v65 = 1;
+    if ( v6 != nullptr )
+      v7 = sub_426BD0(v6);
+    else
+      v7 = 0;
+    *v5 = v7;
+    *(_DWORD *)(v7 + 28) = 28;
+    *(_DWORD *)(v7 + 32) = 28;
+    v65 = -1;
+    sub_69A5F0(Blocka, 447);
+    sub_69A840(*v5++);
+    Blocka += 31;
+  }
+  while ( Blocka < 262 );
+  Blockb = 381;
+  v8 = (int *)(this + 36);
+  do
+  {
+    v9 = operator new(0x68u);
+    v62 = v9;
+    v65 = 2;
+    if ( v9 != nullptr )
+      v10 = sub_426BD0(v9);
+    else
+      v10 = 0;
+    *v8 = v10;
+    *(_DWORD *)(v10 + 28) = 28;
+    *(_DWORD *)(v10 + 32) = 28;
+    v65 = -1;
+    sub_69A5F0(Blockb, 447);
+    sub_69A840(*v8++);
+    Blockb += 31;
+  }
+  while ( Blockb < 567 );
+  for ( i = 0; i < 5; ++i )
+  {
+    Blockc = operator new(0x84u);
+    v65 = 3;
+    if ( Blockc != nullptr )
+    {
+      if ( i == 2 )
+        v64 = 61;
+      else
+        v64 = 3 * i + 10;
+      v63 = *(_DWORD *)(this + 100);
+      sub_426BD0(Blockc);
+      LOBYTE(v65) = 4;
+      *Blockc = &nengine::CNButton::`vftable';
+      ((void (*)(void))sub_69C780)();
+      sub_69C7B0(v63, 3 * i + 10, 3 * i + 11, 3 * i + 12, v64, 0, 0);
+      v12 = Blockc;
+    }
+    else
+    {
+      v12 = nullptr;
+    }
+    *(_DWORD *)(this + 4 * i + 60) = v12;
+    v65 = -1;
+    sub_69A840(v12);
+  }
+  sub_69C980(*(_DWORD *)(this + 100), 16, 17, 18, 61, 0, 0);
+  sub_69A5F0(277, 460);
+  sub_69A5F0(287, 436);
+  sub_69A5F0(311, 426);
+  sub_69A5F0(335, 436);
+  sub_69A5F0(345, 460);
+  v13 = operator new(0x84u);
+  v14 = v13;
+  v62 = v13;
+  v65 = 5;
+  if ( v13 != nullptr )
+  {
+    Blockh = *(void **)(this + 100);
+    sub_426BD0(v13);
+    LOBYTE(v65) = 6;
+    *v14 = &nengine::CNButton::`vftable';
+    sub_69C780(v14);
+    sub_69C7B0(Blockh, 50, 50, 50, 50, 0, 0);
+    v15 = v14;
+  }
+  else
+  {
+    v15 = nullptr;
+  }
+  v65 = -1;
+  *(_DWORD *)(this + 80) = v15;
+  sub_69A5F0(404, 428);
+  sub_69A840(*(_DWORD *)(this + 80));
+  Blockd = 443;
+  v16 = (int *)(this + 84);
+  do
+  {
+    v17 = operator new(0x68u);
+    v62 = v17;
+    v65 = 7;
+    if ( v17 != nullptr )
+      v18 = sub_426BD0(v17);
+    else
+      v18 = 0;
+    *v16 = v18;
+    *(_DWORD *)(v18 + 28) = 36;
+    *(_DWORD *)(v18 + 32) = 12;
+    *(_DWORD *)(*v16 + 68) = this;
+    v65 = -1;
+    sub_69A5F0(Blockd, 428);
+    sub_69A840(*v16++);
+    Blockd += 38;
+  }
+  while ( Blockd < 557 );
+  v19 = operator new(0x2Cu);
+  v20 = v19;
+  v62 = v19;
+  v65 = 8;
+  if ( v19 != nullptr )
+  {
+    Blocki = *(void **)(this + 100);
+    v63 = dword_79C0B0;
+    v19[4] = 0;
+    LOBYTE(v65) = 9;
+    *(_DWORD *)v19 = &nengine::CNNumberSet::`vftable';
+    sub_699E20(v19);
+    sub_699E40(v63, Blocki, 25, 4);
+  }
+  else
+  {
+    v20 = nullptr;
+  }
+  *(_DWORD *)(this + 112) = v20;
+  v21 = operator new(0x2Cu);
+  v62 = v21;
+  v65 = 10;
+  if ( v21 != nullptr )
+  {
+    Blockj = *(void **)(this + 100);
+    v63 = dword_79C0B0;
+    v21[4] = 0;
+    LOBYTE(v65) = 11;
+    *(_DWORD *)v21 = &nengine::CNNumberSet::`vftable';
+    sub_699E20(v21);
+    sub_699E40(v63, Blockj, 72, 4);
+  }
+  else
+  {
+    v21 = nullptr;
+  }
+  *(_DWORD *)(this + 116) = v21;
+  v22 = operator new(0x2Cu);
+  v62 = v22;
+  v65 = 12;
+  if ( v22 != nullptr )
+  {
+    Blockk = *(void **)(*(_DWORD *)(dword_99FCC8 + 20) + 84);
+    v63 = dwor

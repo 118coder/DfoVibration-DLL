@@ -1,0 +1,746 @@
+### RT/RTTI 运行时符号
+   0066AF62 __CxxThrowException@8
+   0066D6CA ___RTDynamicCast
+   RTDynamicCast = 0066D6CA
+
+### 调用 RTDynamicCast 且附近有 push 0x211 的函数
+   func=00475810 has 0x211, size=1666
+   func=004C2A30 has 0x211, size=328
+   func=004D4D40 has 0x211, size=589
+   func=004E4710 has 0x211, size=445
+   func=004E5030 has 0x211, size=977
+   func=004E5B50 has 0x211, size=183
+   func=0057A980 has 0x211, size=36584
+   func=0057A980 has 0x211, size=36584
+   func=0057A980 has 0x211, size=36584
+   func=0057A980 has 0x211, size=36584
+   func=0057A980 has 0x211, size=36584
+   func=00583B90 has 0x211, size=27453
+   func=00583B90 has 0x211, size=27453
+   func=00583B90 has 0x211, size=27453
+   func=00583B90 has 0x211, size=27453
+   func=00583B90 has 0x211, size=27453
+   func=0058D1E0 has 0x211, size=153
+   func=0058D280 has 0x211, size=201
+   func=0058D350 has 0x211, size=520
+   func=0058DD70 has 0x211, size=609
+   func=0058DD70 has 0x211, size=609
+   func=0059B130 has 0x211, size=480
+   func=005A2590 has 0x211, size=518
+   func=005A8C70 has 0x211, size=343
+   func=005A8ED0 has 0x211, size=280
+   func=005A9410 has 0x211, size=395
+   func=005B5390 has 0x211, size=1096
+   func=005B5390 has 0x211, size=1096
+   func=005B87C0 has 0x211, size=286
+   func=005B95D0 has 0x211, size=451
+   func=005B97A0 has 0x211, size=334
+   func=005B98F0 has 0x211, size=526
+   func=005BD8F0 has 0x211, size=992
+   func=005BD8F0 has 0x211, size=992
+   func=005D3060 has 0x211, size=199
+   func=005D3060 has 0x211, size=199
+   func=005D3130 has 0x211, size=153
+   func=005D31D0 has 0x211, size=201
+   func=005D34C0 has 0x211, size=194
+   func=005D3590 has 0x211, size=174
+   func=005D3FD0 has 0x211, size=520
+   func=005D57B0 has 0x211, size=361
+   func=005DE100 has 0x211, size=1423
+   func=00616390 has 0x211, size=368
+   func=00623B50 has 0x211, size=64
+   func=00623B90 has 0x211, size=64
+   func=00626A20 has 0x211, size=772
+   func=006282A0 has 0x211, size=229
+   func=0062ABF0 has 0x211, size=96
+   func=00649750 has 0x211, size=399
+   func=00649750 has 0x211, size=399
+
+### sub_4E88A0 (命中特效路径) 反编译
+void __userpurge sub_4E88A0(int a1@<ecx>, int a2@<ebx>, int a3@<esi>, int a4, float *a5)
+{
+  unsigned int v6; // esi
+  int v7; // esi
+  int v8; // ecx
+  char v9; // al
+  bool v10; // zf
+  double v11; // st7
+  unsigned __int64 v12; // rax
+  int v13; // eax
+  double v14; // st7
+  bool v15; // bl
+  int v16; // eax
+  int v17; // esi
+  int v18; // esi
+  int v19; // eax
+  int v20; // eax
+  int v21; // esi
+  int v22; // esi
+  int v23; // eax
+  int v24; // eax
+  _DWORD *v25; // ecx
+  int v26; // eax
+  int v27; // esi
+  _DWORD *v28; // ecx
+  int v29; // eax
+  int v30; // esi
+  int v31; // esi
+  _DWORD *v32; // ecx
+  int v33; // eax
+  int v34; // esi
+  int v35; // esi
+  _DWORD *v36; // ecx
+  int v37; // eax
+  int v38; // esi
+  int v39; // esi
+  int v40; // esi
+  int v41; // eax
+  int v42; // eax
+  int v43; // eax
+  int v44; // eax
+  int v45; // eax
+  int v46; // eax
+  int v47; // eax
+  void *v48; // eax
+  void **v49; // ecx
+  int v50; // esi
+  int v51; // esi
+  int v52; // esi
+  int v53; // eax
+  void **v54; // ecx
+  int v55; // eax
+  int v56; // esi
+  void **v57; // ecx
+  int v58; // eax
+  int *v59; // esi
+  int v60; // eax
+  int v61; // eax
+  int i; // ebx
+  int v63; // eax
+  void **v64; // ecx
+  int v65; // eax
+  int v66; // esi
+  double v67; // st7
+  float v68; // [esp-Ch] [ebp-B8h]
+  int v69; // [esp-8h] [ebp-B4h]
+  int v71; // [esp-4h] [ebp-B0h]
+  char v72[4]; // [esp+4h] [ebp-A8h] BYREF
+  void *Block; // [esp+8h] [ebp-A4h]
+  int v74; // [esp+Ch] [ebp-A0h]
+  int v75; // [esp+10h] [ebp-9Ch]
+  int v76; // [esp+14h] [ebp-98h]
+  _BYTE v77[16]; // [esp+18h] [ebp-94h] BYREF
+  int v78; // [esp+28h] [ebp-84h]
+  int v79; // [esp+2Ch] [ebp-80h]
+  int v80; // [esp+30h] [ebp-7Ch]
+  char v81; // [esp+37h] [ebp-75h] BYREF
+  float v82; // [esp+38h] [ebp-74h]
+  int v83; // [esp+3Ch] [ebp-70h]
+  int v84; // [esp+40h] [ebp-6Ch]
+  char v85; // [esp+47h] [ebp-65h]
+  char v86[4]; // [esp+48h] [ebp-64h] BYREF
+  _DWORD v87[6]; // [esp+4Ch] [ebp-60h] BYREF
+  char v88[4]; // [esp+64h] [ebp-48h] BYREF
+  _BYTE v89[8]; // [esp+68h] [ebp-44h] BYREF
+  _BYTE v90[8]; // [esp+70h] [ebp-3Ch] BYREF
+  int v91; // [esp+78h] [ebp-34h]
+  unsigned int v92; // [esp+7Ch] [ebp-30h]
+  char v93[4]; // [esp+80h] [ebp-2Ch] BYREF
+  void *v94[4]; // [esp+84h] [ebp-28h] BYREF
+  int v95; // [esp+94h] [ebp-18h]
+  unsigned int v96; // [esp+98h] [ebp-14h]
+  int v97; // [esp+9Ch] [ebp-10h]
+  int v98; // [esp+A8h] [ebp-4h]
+  float v99; // [esp+B4h] [ebp+8h]
+
+  v97 = dword_796E50;
+  if ( *(_DWORD *)(a1 + 116) == 0 )
+    return;
+  if ( *(_BYTE *)(a1 + 642) != 0 )
+  {
+    v6 = *(_DWORD *)(a1 + 644);
+  }
+  else
+  {
+    v7 = *(_DWORD *)(a1 + 120);
+    if ( v7 == 0 )
+      goto LABEL_9;
+    if ( *(_DWORD *)(v7 + 148) == -1 )
+      sub_4938F0(*(_DWORD *)(a1 + 120));
+    v6 = *(_DWORD *)(v7 + 112);
+  }
+  if ( v6 > 1 )
+    return;
+LABEL_9:
+  v8 = (*(int (__thiscall **)(int))(*(_DWORD *)a4 + 348))(a4);
+  v9 = *(_BYTE *)(v8 + 16);
+  v79 = v8;
+  if ( v9 == 0 && *(float *)v8 <= 0.0 )
+    return;
+  v10 = *(_DWORD *)(v8 + 124) == 1;
+  v85 = 0;
+  if ( v10 )
+    v10 = (*(int (__thiscall **)(int, int))(*(_DWORD *)a4 + 152))(a4, a3) == 0;
+  else
+    v10 = (*(int (__thiscall **)(int, int, int))(*(_DWORD *)a4 + 660))(a4, a1, a3) == 1;
+  if ( v10 )
+    v85 = 1;
+  v11 = a5[3] * 0.5;
+  v76 = *(_DWORD *)(v79 + 120);
+  v12 = (unsigned __int64)(v11 + *a5);
+  v84 = v12;
+  v13 = (*(int (__fastcall **)(int, _DWORD, int))(*(_DWORD *)a1 + 124))(a1, HIDWORD(v12), a2);
+  v14 = a5[5] * 0.5;
+  v83 = v13;
+  LODWORD(v82) = (unsigned __int64)(v14 + a5[2]);
+  v15 = rand() % 2 == 0;
+  v96 = 15;
+  v95 = 0;
+  LOBYTE(v94[0]) = 0;
+  v16 = *(_DWORD *)(v79 + 20);
+  v98 = 0;
+  switch ( v16 )
+  {
+    case 0:
+      v17 = dword_8F8278;
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)dword_8F8278 + 12))(dword_8F8278, 0);
+      (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v17 + 40))(v17, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+      *(_BYTE *)((*(int (__thiscall **)(int))(*(_DWORD *)v17 + 28))(v17) + 84) = v85;
+      (*(void (__thiscall **)(int, _BYTE *))(*(_DWORD *)v17 + 92))(v17, v77);
+      LOBYTE(v98) = 1;
+      sub_4600B0(2, 0, v77);
+      v18 = dword_8F827C;
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)dword_8F827C + 12))(dword_8F827C, 0);
+      (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v18 + 40))(v18, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+      v19 = (*(int (__thiscall **)(int))(*(_DWORD *)v18 + 28))(v18);
+      *(_BYTE *)(v19 + 84) = v85;
+      v20 = (*(int (__thiscall **)(int, _BYTE *))(*(_DWORD *)v18 + 92))(v18, v90);
+      LOBYTE(v98) = 2;
+      sub_4E77D0(v20);
+      LOBYTE(v98) = 1;
+LABEL_18:
+      sub_5E5260(v90);
+      sub_4600B0(2, 0, v77);
+      LOBYTE(v98) = 0;
+      sub_5E5260(v77);
+      goto LABEL_68;
+    case 1:
+      v21 = dword_8F8280;
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)dword_8F8280 + 12))(dword_8F8280, 0);
+      (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v21 + 40))(v21, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+      *(_BYTE *)((*(int (__thiscall **)(int))(*(_DWORD *)v21 + 28))(v21) + 84) = v85;
+      (*(void (__thiscall **)(int, _BYTE *))(*(_DWORD *)v21 + 92))(v21, v77);
+      LOBYTE(v98) = 3;
+      sub_4600B0(2, 0, v77);
+      v22 = dword_8F8284;
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)dword_8F8284 + 12))(dword_8F8284, 0);
+      (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v22 + 40))(v22, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+      v23 = (*(int (__thiscall **)(int))(*(_DWORD *)v22 + 28))(v22);
+      *(_BYTE *)(v23 + 84) = v85;
+      v24 = (*(int (__thiscall **)(int, _BYTE *))(*(_DWORD *)v22 + 92))(v22, v90);
+      LOBYTE(v98) = 4;
+      sub_4E77D0(v24);
+      LOBYTE(v98) = 3;
+      goto LABEL_18;
+    case 2:
+      sub_401710("Common/HitEffect/Animation/DarkHit2.ani");
+      v78 = sub_44B6C0(284);
+      LOBYTE(v98) = 6;
+      if ( v78 != 0 )
+      {
+        v80 = sub_42FCB0(228);
+        LOBYTE(v98) = 7;
+        if ( v80 != 0 )
+        {
+          LOBYTE(v25) = v89[0];
+          if ( v92 < 0x10 )
+            v25 = v89;
+          v26 = sub_431860((char)v25, 1);
+        }
+        else
+        {
+          v26 = 0;
+        }
+        LOBYTE(v98) = 6;
+        v27 = sub_44E1F0(v26, 1);
+      }
+      else
+      {
+        v27 = 0;
+      }
+      LOBYTE(v98) = 5;
+      sub_45FE80(2, 0, v27, a1, 0);
+      if ( v85 != 0 )
+        (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v27 + 148))(v27, 0);
+      (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v27 + 112))(v27, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+      sub_406D60("Common/HitEffect/Animation/DarkHit1.ani");
+      v80 = sub_44B6C0(284);
+      LOBYTE(v98) = 8;
+      if ( v80 != 0 )
+      {
+        v78 = sub_42FCB0(228);
+        LOBYTE(v98) = 9;
+        if ( v78 != 0 )
+        {
+          LOBYTE(v28) = v89[0];
+          if ( v92 < 0x10 )
+            v28 = v89;
+          v29 = sub_431860((char)v28, 1);
+        }
+        else
+        {
+          v29 = 0;
+        }
+        LOBYTE(v98) = 8;
+        v30 = sub_44E1F0(v29, 1);
+      }
+      else
+      {
+        v30 = 0;
+      }
+      LOBYTE(v98) = 5;
+      sub_45FE80(2, 0, v30, a1, 0);
+      if ( v85 != 0 )
+        (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v30 + 148))(v30, 0);
+      (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v30 + 112))(v30, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+      v31 = dword_8F8288;
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)dword_8F8288 + 12))(dword_8F8288, 0);
+      (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v31 + 40))(v31, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+      *(_BYTE *)((*(int (__thiscall **)(int))(*(_DWORD *)v31 + 28))(v31) + 84) = v85;
+      (*(void (__thiscall **)(int, _BYTE *))(*(_DWORD *)v31 + 92))(v31, v77);
+      LOBYTE(v98) = 10;
+LABEL_43:
+      sub_4600B0(2, 0, v77);
+      sub_5E5260(v77);
+      LOBYTE(v98) = 0;
+      sub_501490(v88);
+      goto LABEL_68;
+    case 3:
+      sub_401710("Common/HitEffect/Animation/LightHit.ani");
+      v80 = sub_44B6C0(284);
+      LOBYTE(v98) = 12;
+      if ( v80 != 0 )
+      {
+        v78 = sub_42FCB0(228);
+        LOBYTE(v98) = 13;
+        if ( v78 != 0 )
+        {
+          LOBYTE(v32) = v89[0];
+          if ( v92 < 0x10 )
+            v32 = v89;
+          v33 = sub_431860((char)v32, 1);
+        }
+        else
+        {
+          v33 = 0;
+        }
+        LOBYTE(v98) = 12;
+        v34 = sub_44E1F0(v33, 1);
+      }
+      else
+      {
+        v34 = 0;
+      }
+      LOBYTE(v98) = 11;
+      sub_45FE80(2, 0, v34, a1, 0);
+      if ( v85 != 0 )
+        (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v34 + 148))(v34, 0);
+      (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v34 + 112))(v34, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+      v35 = dword_8F828C;
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)dword_8F828C + 12))(dword_8F828C, 0);
+      (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v35 + 40))(v35, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+      *(_BYTE *)((*(int (__thiscall **)(int))(*(_DWORD *)v35 + 28))(v35) + 84) = v85;
+      (*(void (__thiscall **)(int, _BYTE *))(*(_DWORD *)v35 + 92))(v35, v77);
+      LOBYTE(v98) = 14;
+      goto LABEL_43;
+    default:
+      break;
+  }
+  if ( *(_DWORD *)(v79 + 12) == 1 )
+  {
+    sub_401710("Common/HitEffect/Animation/MagicHit3.ani");
+    v80 = sub_44B6C0(284);
+    LOBYTE(v98) = 16;
+    if ( v80 != 0 )
+    {
+      v78 = sub_42FCB0(228);
+      LOBYTE(v98) = 17;
+      if ( v78 != 0 )
+      {
+        LOBYTE(v36) = v87[0];
+        if ( v87[5] < 0x10u )
+          v36 = v87;
+        v37 = sub_431860((char)v36, 1);
+      }
+      else
+      {
+        v37 = 0;
+      }
+      LOBYTE(v98) = 16;
+      v38 = sub_44E1F0(v37, 1);
+    }
+    else
+    {
+      v38 = 0;
+    }
+    LOBYTE(v98) = 15;
+    sub_45FE80(2, 0, v38, a1, 0);
+    if ( v85 != 0 )
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v38 + 148))(v38, 0);
+    (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v38 + 112))(v38, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+    v39 = dword_8F8290;
+    (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)dword_8F8290 + 12))(dword_8F8290, 0);
+    (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v39 + 40))(v39, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+    *(_BYTE *)((*(int (__thiscall **)(int))(*(_DWORD *)v39 + 28))(v39) + 84) = v85;
+    (*(void (__thiscall **)(int, _BYTE *))(*(_DWORD *)v39 + 92))(v39, v77);
+    LOBYTE(v98) = 18;
+    sub_4600B0(2, 0, v77);
+    v40 = dword_8F8294;
+    (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)dword_8F8294 + 12))(dword_8F8294, 0);
+    (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v40 + 40))(v40, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+    v41 = (*(int (__thiscall **)(int))(*(_DWORD *)v40 + 28))(v40);
+    *(_BYTE *)(v41 + 84) = v85;
+    v42 = (*(int (__thiscall **)(int, _BYTE *))(*(_DWORD *)v40 + 92))(v40, v90);
+    LOBYTE(v98) = 19;
+    sub_4E77D0(v42);
+    LOBYTE(v98) = 18;
+    sub_5E5260(v90);
+    sub_4600B0(2, 0, v77);
+    sub_5E5260(v77);
+    LOBYTE(v98) = 0;
+    sub_501490(v86);
+  }
+LABEL_68:
+  sub_4015C0("Common/HitEffect/Animation/", 0x1Bu);
+  v81 = 0;
+  v43 = *(_DWORD *)(v79 + 124);
+  if ( v43 == 0 )
+  {
+    v92 = 15;
+    v91 = 0;
+    v89[0] = 0;
+    v44 = *(_DWORD *)(dword_8F7A24 + 244);
+    LOBYTE(v98) = 20;
+    if ( v44 >= 0 )
+    {
+      if ( v44 <= 1 )
+      {
+        sub_406D60("Knock");
+      }
+      else if ( v44 == 2 )
+      {
+        sub_406D60("Age12/Knock");
+      }
+    }
+    if ( v15 )
+    {
+      v45 = sub_4E70B0(v86, v88, "Large.ani");
+      LOBYTE(v98) = 21;
+    }
+    else
+    {
+      v45 = sub_4E70B0(v86, v88, "Small.ani");
+      LOBYTE(v98) = 22;
+    }
+    sub_4021F0((std::_String_base *)v93, v45, 0, -1);
+    sub_501490(v86);
+    LOBYTE(v98) = 0;
+    sub_501490(v88);
+    goto LABEL_103;
+  }
+  if ( v43 != 1 )
+  {
+    if ( v43 == 3 && (v48 = (void *)(*(int (__thiscall **)(int, char *))(*(_DWORD *)a4 + 652))(a4, &v81)) != nullptr )
+      sub_406D60(v48);
+    else
+      sub_406D60((void *)szPassword);
+    goto LABEL_103;
+  }
+  v92 = 15;
+  v91 = 0;
+  v89[0] = 0;
+  v46 = *(_DWORD *)(dword_8F7A24 + 244);
+  LOBYTE(v98) = 23;
+  if ( v46 >= 0 )
+  {
+    if ( v46 <= 1 )
+    {
+      sub_406D60("Slash");
+    }
+    else if ( v46 == 2 )
+    {
+      sub_406D60("Age12/Slash");
+    }
+  }
+  if ( v15 )
+  {
+    switch ( v76 )
+    {
+      case 0:
+        v47 = sub_4E70B0(v86, v88, "Large3.ani");
+        LOBYTE(v98) = 24;
+LABEL_97:
+        sub_4021F0((std::_String_base *)v93, v47, 0, -1);
+        sub_501490(v86);
+        break;
+      case 1:
+        v47 = sub_4E70B0(v86, v88, "Large2.ani");
+        LOBYTE(v98) = 25;
+        goto LABEL_97;
+      case 2:
+        v47 = sub_4E70B0(v86, v88, "Large1.ani");
+        LOBYTE(v98) = 26;
+        goto LABEL_97;
+      default:
+        break;
+    }
+  }
+  else
+  {
+    switch ( v76 )
+    {
+      case 0:
+        v47 = sub_4E70B0(v86, v88, "Small3.ani");
+        LOBYTE(v98) = 27;
+        goto LABEL_97;
+      case 1:
+        v47 = sub_4E70B0(v86, v88, "Small2.ani");
+        LOBYTE(v98) = 28;
+        goto LABEL_97;
+      case 2:
+        v47 = sub_4E70B0(v86, v88, "Small1.ani");
+        LOBYTE(v98) = 29;
+        goto LABEL_97;
+      default:
+        break;
+    }
+  }
+  LOBYTE(v98) = 0;
+  sub_501490(v88);
+LABEL_103:
+  if ( sub_40BF00(0, v95, szPassword, 0) != 0 )
+  {
+    v80 = sub_42FCB0(228);
+    LOBYTE(v98) = 30;
+    if ( v80 != 0 )
+    {
+      LOBYTE(v49) = v94[0];
+      if ( v96 < 0x10 )
+        v49 = v94;
+      v50 = sub_431860((char)v49, 1);
+    }
+    else
+    {
+      v50 = 0;
+    }
+    LOBYTE(v98) = 0;
+    if ( (unsigned __int8)sub_4E5B50(a1, a4) != 0 )
+      sub_4920E0(1.5, 1.5);
+    v80 = sub_44B6C0(284);
+    LOBYTE(v98) = 31;
+    if ( v80 != 0 )
+      v51 = sub_44E1F0(v50, 1);
+    else
+      v51 = 0;
+    LOBYTE(v98) = 0;
+    sub_45FE80(2, 0, v51, a1, 0);
+    if ( v85 != 0 )
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v51 + 148))(v51, 0);
+    (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v51 + 112))(v51, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+    if ( v81 != 0 )
+    {
+      (*(void (__thiscall **)(int))(*(_DWORD *)v51 + 60))(v51);
+      sub_4A06D0(a1);
+    }
+  }
+  v52 = dword_8F8270[!v15];
+  (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v52 + 12))(v52, 0);
+  (*(void (__thiscall **)(int, int, int, float))(*(_DWORD *)v52 + 40))(v52, v84, v83, COERCE_FLOAT(LODWORD(v82)));
+  v53 = (*(int (__thiscall **)(int))(*(_DWORD *)v52 + 28))(v52);
+  *(_BYTE *)(v53 + 84) = v85;
+  (*(void (__thiscall **)(int, char *))(*(_DWORD *)v52 + 92))(v52, v72);
+  LOBYTE(v98) = 32;
+  sub_4600B0(2, 0, v72);
+  if ( *(_BYTE *)(v79 + 128) != 0 && (*(unsigned __int8 (__thiscall **)(int, int))(*(_DWORD *)a1 + 40))(a1, 17) != 0 )
+  {
+    if ( *(_DWORD *)(dword_8F7A24 + 244) == 2
+      || (*(unsigned __int8 (__thiscall **)(int, int))(*(_DWORD *)a1 + 40))(a1, 529) != 0
+      && (*(_BYTE *)((*(int (__thiscall **)(int))(*(_DWORD *)a1 + 1032))(a1) + 64) & 2) != 0 )
+    {
+      sub_5E5260(v72);
+      sub_501490(v93);
+      return;
+    }
+    sub_406D60("Common/HitEffect/Animation/");
+    if ( v15 )
+    {
+      sub_402410("SplashBloodLarge");
+    }
+    else if ( v76 != 0 )
+    {
+      if ( v76 == 1 )
+      {
+        sub_402410("SplashBloodSmall2");
+      }
+      else if ( v76 == 2 )
+      {
+        sub_402410("SplashBloodSmall3");
+      }
+    }
+    else
+    {
+      sub_402410("SplashBloodSmall1");
+    }
+    if ( *(_DWORD *)(dword_8F7A24 + 244) != 1 )
+      sub_402410("Young");
+    sub_402410(".ani");
+    v80 = sub_44B6C0(284);
+    LOBYTE(v98) = 33;
+    if ( v80 != 0 )
+    {
+      v78 = sub_42FCB0(228);
+      LOBYTE(v98) = 34;
+      if ( v78 != 0 )
+      {
+        LOBYTE(v54) = v94[0];
+        if ( v96 < 0x10 )
+          v54 = v94;
+        v55 = sub_431860((char)v54, 1);
+        LOBYTE(v98) = 33;
+        v56 = sub_44E1F0(v55, 1);
+      }
+      else
+      {
+        LOBYTE(v98) = 33;
+        v56 = sub_44E1F0(0, 1);
+      }
+    }
+    else
+    {
+      v56 = 0;
+    }
+    LOBYTE(v98) = 32;
+    sub_45FE80(2, 0, v56, a1, 0);
+    if ( v85 != 0 )
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v56 + 148))(v56, 0);
+    (*(void (__thiscall **)(int, int, int, float, int, int))(*(_DWORD *)v56 + 112))(
+      v56,
+      v84,
+      v83,
+      COERCE_FLOAT(LODWORD(v82)),
+      v69,
+      v71);
+    sub_406D60("Monster/Common/Animation/MonsterDieBlood");
+    if ( *(_DWORD *)(dword_8F7A24 + 244) != 1 )
+      sub_402410("Young");
+    sub_402410(".ani");
+    v80 = sub_44B6C0(284);
+    LOBYTE(v98) = 35;
+    if ( v80 != 0 )
+    {
+      v78 = sub_42FCB0(228);
+      LOBYTE(v98) = 36;
+      if ( v78 != 0 )
+      {
+        LOBYTE(v57) = v94[0];
+        if ( v96 < 0x10 )
+          v57 = v94;
+        v58 = sub_431860((char)v57, 1);
+        LOBYTE(v98) = 35;
+        v59 = (int *)sub_44E1F0(v58, 1);
+      }
+      else
+      {
+        LOBYTE(v98) = 35;
+        v59 = (int *)sub_44E1F0(0, 1);
+      }
+    }
+    else
+    {
+      v59 = nullptr;
+    }
+    v60 = *v59;
+    LOBYTE(v98) = 32;
+    *(_DWORD *)((*(int (__thiscall **)(int *))(v60 + 36))(v59) + 8) = 2;
+    sub_45FE80(2, 0, v59, 0, 0);
+    if ( v85 != 0 )
+    {
+      (*(void (__thiscall **)(int *, _DWORD))(*v59 + 148))(v59, 0);
+      v61 = v84 + 10;
+    }
+    else
+    {
+      v61 = v84 - 10;
+    }
+    (*(void (__thiscall **)(int *, int))(*v59 + 112))(v59, v61);
+  }
+  for ( i = 0; i < 2; ++i )
+  {
+    if ( *(float *)(v79 + 4 * i + 84) <= 100.0 )
+      continue;
+    if ( i != 0 )
+    {
+      if ( i != 1 )
+        continue;
+      v63 = 17;
+    }
+    else
+    {
+      v63 = 16;
+    }
+    if ( (unsigned __int8)sub_4DAB60(v63) != 0 )
+    {
+      sub_4015C0("Common/HitEffect/Animation/", 0x1Bu);
+      if ( i != 0 )
+        sub_402410("OptionalDamageRateFort.ani");
+      else
+        sub_402410("OptionalDamageRateHuman.ani");
+      v80 = sub_44B6C0(284);
+      LOBYTE(v98) = 37;
+      if ( v80 != 0 )
+      {
+        v78 = sub_42FCB0(228);
+        LOBYTE(v98) = 38;
+        if ( v78 != 0 )
+        {
+          LOBYTE(v64) = v94[0];
+          if ( v96 < 0x10 )
+            v64 = v94;
+          v65 = sub_431860((char)v64, 1);
+        }
+        else
+        {
+          v65 = 0;
+        }
+        LOBYTE(v98) = 37;
+        v66 = sub_44E1F0(v65, 1);
+      }
+      else
+      {
+        v66 = 0;
+      }
+      LOBYTE(v98) = 32;
+      sub_45FE80(2, 0, v66, a1, 0);
+      if ( v85 != 0 )
+        (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v66 + 148))(v66, 0);
+      v68 = v82;
+      (*(void (__thiscall **)(int, int, int))(*(_DWORD *)v66 + 112))(v66, v84, v83);
+      v67 = *(float *)(v79 + 4 * i + 84) - 100.0;
+      sub_4049C0(0.69999999, 1.5, (unsigned __int64)v67, 100);
+      v99 = v67;
+      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v66 + 200))(v66, LODWORD(v99));
+      sub_4922F0(v68);
+    }
+  }
+  if ( Block != nullptr )
+    j__free(Block);
+  Block = nullptr;
+  v74 = 0;
+  v75 = 0;
+  if ( v96 >= 0x10 )
+    j__free(v94[0]);
+}
+
+
+### sub_4E88A0 的调用者
+   count=345: 006CBD44 006CC27C 006CC7AC 006CCA4C 006CCE4C 006CD36C 006CD88C 006CDDAC 006CE2CC 006CE7EC 006CED14 006CF234 006CF764 006CFC84 006D01A4 006D06C4 006D1114 006D163C 006D1B64 006D2094 006D25C4 006D2AF4 006D3024 006D3554 006D3A7C

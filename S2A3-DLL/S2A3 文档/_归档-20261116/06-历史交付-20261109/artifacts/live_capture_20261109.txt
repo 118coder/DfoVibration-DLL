@@ -1,0 +1,31 @@
+﻿# DNF 5.382 客户端真实帧抓取（2026-11-09 10:00-10:05，本机实测）
+# 服务栈：MySQL 3306 / bridge 7000 / channel 7001 / game 10011 / shim 7005 / gproxy 10050
+
+## 入口服（客户端 -> 7005 -> 7001）
+C->S op=0x0b len=43  000b2b0000000000000001f2f7f142f7dea0499f6bf6129fe6184fcdd15e4d68f812e08af778b4f0
+S->C op=0x0c len=47  7c0c2f00000000000000010000000032303236313130393039353930350000000000000000000000
+C->S op=0x05 len=27  00051b0000000000000001e7eb588312ad23c355e883f9dcc20279
+S->C op=0x06 len=43  7c062b00000000000000016ca89834ec1eedb491699c64de9fa120368e471e0f559fb39d49165049
+C->S op=0x09 len=11  00090b0000000000000001
+S->C op=0x0a len=7566 7c0a8e1d00000000000001789cad9ae55b94edd3c76916a405a4bb1b09e986a53b45baa4bb1be94e...
+C->S op=0x11 len=31  00111f00000000000000016469726567696500010101010101010101010101
+                     ^^ 明文账号 "diregie" + 10 个 0x01
+
+## 游戏服（客户端 -> 10050 -> 10011）
+S->C 首包替换: 438 -> 465 bytes
+C->S op=0x0001 len=61
+     01 01 00 3d 00 00 00 | c4 cc 63 f2 00 00 02 34 5c de 5f 50 06 46 c4 06 47
+     fd eb 61 8c d6 d1 2f 9c 87 7b 27 b9 0f ca 08 ed 7d bb 6f 45 e5 c4 33 ad
+     3a 1b 7a 7b ea a1 b2 47 8d f8 0c 6d ef a
+     header: class=0x01 op=0x0001 len=61, body 48 字节（加密）
+     body 首 dword = 0xf263ccc4
+
+## 服务端反应（df_game_r 日志）
+[10:04:35] send_packet(687): SEND ERROR DISCONNNECT NOW FD[256] : 32(Broken pipe)  x4
+=> 服务端拒绝该登录包并断开，客户端停在黑屏（与 docs 记录一致）
+
+## 关键状态
+- nengine.dll 仍未加载（tasklist 确认）：客户端没到"进世界"阶段
+- 客户端画面在频道选择界面，需输入才能前进；实测 ESC/点击可驱动（见下）
+- 输入注入要点：窗口在 (0,0) 640x480；游戏内绘制光标 ≈ OS 坐标 x1.36；
+  必须先 SetForegroundWindow 再 SendInput，纯 PostMessage 无效

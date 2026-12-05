@@ -1,0 +1,9035 @@
+{
+ "exe": "DNF95__h2_20261003.exe",
+ "exe_size": 106881024,
+ "registrations": 1046,
+ "unique_ids": 807,
+ "method": "push 0; push handler; push id(imm8|imm32); mov ecx,esi; call rel32",
+ "ids": {
+  "0x0001": {
+   "name": "CHANNELINFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233EA10",
+     "reg": "0x02349D0A"
+    },
+    {
+     "handler": "0x023B7870",
+     "reg": "0x023CC901"
+    }
+   ]
+  },
+  "0x0002": {
+   "name": "USERINFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233BD20",
+     "reg": "0x02349D3A"
+    }
+   ]
+  },
+  "0x0003": {
+   "name": "USER_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233BCC0",
+     "reg": "0x02349D1A"
+    }
+   ]
+  },
+  "0x0004": {
+   "name": "STAMINA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CDCF0",
+     "reg": "0x023E2A51"
+    }
+   ]
+  },
+  "0x0005": {
+   "name": "DUNGEON_PERMISSION",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02343150",
+     "reg": "0x02349CA1"
+    }
+   ]
+  },
+  "0x0006": {
+   "name": "USER_LEAVE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233DD20",
+     "reg": "0x02349CC4"
+    },
+    {
+     "handler": "0x023D1790",
+     "reg": "0x023E2A61"
+    }
+   ]
+  },
+  "0x0007": {
+   "name": "REQUEST_PEER",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02348C70",
+     "reg": "0x02349E4E"
+    },
+    {
+     "handler": "0x023D19D0",
+     "reg": "0x023E2AA1"
+    }
+   ]
+  },
+  "0x0008": {
+   "name": "RESPONSE_PEER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D2050",
+     "reg": "0x023E2AB1"
+    }
+   ]
+  },
+  "0x0009": {
+   "name": "PARTY_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023542D0",
+     "reg": "0x0237BE5D"
+    },
+    {
+     "handler": "0x023B9E70",
+     "reg": "0x023CC911"
+    }
+   ]
+  },
+  "0x000A": {
+   "name": "WALKOUT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02363C00",
+     "reg": "0x0237BE6D"
+    },
+    {
+     "handler": "0x023A19C0",
+     "reg": "0x023CCA05"
+    }
+   ]
+  },
+  "0x000B": {
+   "name": "USER_UDP_IP_PORT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02354540",
+     "reg": "0x0237BE7D"
+    },
+    {
+     "handler": "0x023CDD80",
+     "reg": "0x023E2AC1"
+    }
+   ]
+  },
+  "0x000C": {
+   "name": "MESSAGE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02364B70",
+     "reg": "0x0237BEFF"
+    },
+    {
+     "handler": "0x023D0BA0",
+     "reg": "0x023E2AD1"
+    }
+   ]
+  },
+  "0x000D": {
+   "name": "ITEM_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234AAC0",
+     "reg": "0x0237BF0F"
+    },
+    {
+     "handler": "0x023BDDF0",
+     "reg": "0x023CCA15"
+    }
+   ]
+  },
+  "0x000E": {
+   "name": "UPDATE_ITEM_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234AB70",
+     "reg": "0x0237BF1F"
+    },
+    {
+     "handler": "0x023BEC30",
+     "reg": "0x023CCA38"
+    }
+   ]
+  },
+  "0x000F": {
+   "name": "CHANGE_ITEMTRADE_ITEM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02348ED0",
+     "reg": "0x02349E71"
+    },
+    {
+     "handler": "0x023C0900",
+     "reg": "0x023CCA5B"
+    }
+   ]
+  },
+  "0x0010": {
+   "name": "CANCEL_ITEMTRADE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A1D60",
+     "reg": "0x023CCA6B"
+    }
+   ]
+  },
+  "0x0011": {
+   "name": "STATE_ITEMTRADE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D280",
+     "reg": "0x0237C579"
+    },
+    {
+     "handler": "0x023A2110",
+     "reg": "0x023CCA7B"
+    }
+   ]
+  },
+  "0x0012": {
+   "name": "FINISH_ITEMTRADE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02364DD0",
+     "reg": "0x0237BF42"
+    },
+    {
+     "handler": "0x023A8D20",
+     "reg": "0x023CCA8B"
+    }
+   ]
+  },
+  "0x0013": {
+   "name": "SKILLINFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02372610",
+     "reg": "0x0237BF52"
+    },
+    {
+     "handler": "0x023B5910",
+     "reg": "0x023CCA9B"
+    }
+   ]
+  },
+  "0x0014": {
+   "name": "CHANGE_BONUSSP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234AC00",
+     "reg": "0x0237BF62"
+    }
+   ]
+  },
+  "0x0015": {
+   "name": "ACCEPTABLE_QUEST_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0236B0A0",
+     "reg": "0x0237BF72"
+    },
+    {
+     "handler": "0x023B6310",
+     "reg": "0x023CCAAB"
+    }
+   ]
+  },
+  "0x0016": {
+   "name": "USER_POSITION",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023552A0",
+     "reg": "0x0237BF82"
+    },
+    {
+     "handler": "0x023D2790",
+     "reg": "0x023E2AE1"
+    }
+   ]
+  },
+  "0x0017": {
+   "name": "USER_AREA",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02355D60",
+     "reg": "0x0237BFA5"
+    },
+    {
+     "handler": "0x023D7AD0",
+     "reg": "0x023E2AF1"
+    }
+   ]
+  },
+  "0x0018": {
+   "name": "AREA_USERS",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234AEA0",
+     "reg": "0x0237BFB5"
+    },
+    {
+     "handler": "0x023DF080",
+     "reg": "0x023E2B01"
+    }
+   ]
+  },
+  "0x0019": {
+   "name": "FISHING",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0236C6D0",
+     "reg": "0x0237BFC5"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCABB"
+    }
+   ]
+  },
+  "0x001A": {
+   "name": "UDP_HOST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0236CED0",
+     "reg": "0x0237BFD5"
+    },
+    {
+     "handler": "0x023A2200",
+     "reg": "0x023CCACB"
+    }
+   ]
+  },
+  "0x001B": {
+   "name": "ENTER_SELECT_DUNGEON",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02375CB0",
+     "reg": "0x0237C01E"
+    },
+    {
+     "handler": "0x023D8AC0",
+     "reg": "0x023E2A91"
+    }
+   ]
+  },
+  "0x001C": {
+   "name": "DUNGEON_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234B050",
+     "reg": "0x0237C02E"
+    },
+    {
+     "handler": "0x0238A3F0",
+     "reg": "0x023980E1"
+    }
+   ]
+  },
+  "0x001D": {
+   "name": "START_MAP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02360630",
+     "reg": "0x0237C03E"
+    },
+    {
+     "handler": "0x0238E3F0",
+     "reg": "0x023980F1"
+    }
+   ]
+  },
+  "0x001E": {
+   "name": "FINISH_LOADING",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023612D0",
+     "reg": "0x0237C087"
+    },
+    {
+     "handler": "0x02384210",
+     "reg": "0x02398101"
+    }
+   ]
+  },
+  "0x001F": {
+   "name": "ENABLE_CLEAR_DUNGEON",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0236DDE0",
+     "reg": "0x0237C097"
+    },
+    {
+     "handler": "0x02381210",
+     "reg": "0x02398111"
+    }
+   ]
+  },
+  "0x0020": {
+   "name": "DIE_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02352C40",
+     "reg": "0x0237CE1F"
+    },
+    {
+     "handler": "0x02386690",
+     "reg": "0x02398121"
+    }
+   ]
+  },
+  "0x0021": {
+   "name": "FAIL_CLEAR_DUNGEON",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023530F0",
+     "reg": "0x0237CE42"
+    },
+    {
+     "handler": "0x0237FC40",
+     "reg": "0x02398141"
+    }
+   ]
+  },
+  "0x0022": {
+   "name": "PLAY_RESULT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02376BF0",
+     "reg": "0x0237CE52"
+    },
+    {
+     "handler": "0x023816A0",
+     "reg": "0x02398151"
+    }
+   ]
+  },
+  "0x0023": {
+   "name": "CLEAR_DUNGEON_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02393C80",
+     "reg": "0x02398161"
+    }
+   ]
+  },
+  "0x0024": {
+   "name": "FATIGUE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02378C00",
+     "reg": "0x0237C0A7"
+    },
+    {
+     "handler": "0x023C74A0",
+     "reg": "0x023CCADB"
+    }
+   ]
+  },
+  "0x0025": {
+   "name": "EXP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02333D20",
+     "reg": "0x0233B673"
+    },
+    {
+     "handler": "0x023C4CB0",
+     "reg": "0x023CCAEB"
+    }
+   ]
+  },
+  "0x0026": {
+   "name": "DIE_MONSTER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02395310",
+     "reg": "0x02398171"
+    }
+   ]
+  },
+  "0x0027": {
+   "name": "GET_ITEM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02333440",
+     "reg": "0x0233B594"
+    },
+    {
+     "handler": "0x023C8E00",
+     "reg": "0x023CCAFB"
+    }
+   ]
+  },
+  "0x0028": {
+   "name": "DROP_ITEM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0233B5A4"
+    },
+    {
+     "handler": "0x023C0D10",
+     "reg": "0x023CCB0B"
+    }
+   ]
+  },
+  "0x0029": {
+   "name": "PVP_ROOM_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02334950",
+     "reg": "0x0233B5B4"
+    },
+    {
+     "handler": "0x023ADE10",
+     "reg": "0x023CCB1B"
+    }
+   ]
+  },
+  "0x002A": {
+   "name": "PVP_ROOM_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02333520",
+     "reg": "0x0233B5C4"
+    },
+    {
+     "handler": "0x0239B4F0",
+     "reg": "0x023CCB2B"
+    }
+   ]
+  },
+  "0x002B": {
+   "name": "PVP_SEAT_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023359A0",
+     "reg": "0x0233B5D4"
+    },
+    {
+     "handler": "0x023A2520",
+     "reg": "0x023CCB3B"
+    }
+   ]
+  },
+  "0x002C": {
+   "name": "PVP_READY_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02356A00",
+     "reg": "0x0237C0B7"
+    },
+    {
+     "handler": "0x0239B830",
+     "reg": "0x023CCB4B"
+    }
+   ]
+  },
+  "0x002D": {
+   "name": "START_PVP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02333990",
+     "reg": "0x0233B5E4"
+    },
+    {
+     "handler": "0x023AE7F0",
+     "reg": "0x023CCB5B"
+    }
+   ]
+  },
+  "0x002E": {
+   "name": "DIE_PVP_CHARACTER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B6860",
+     "reg": "0x023CCB6B"
+    }
+   ]
+  },
+  "0x002F": {
+   "name": "END_PVP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02356FA0",
+     "reg": "0x0237C100"
+    },
+    {
+     "handler": "0x023AEB10",
+     "reg": "0x023CCB7B"
+    }
+   ]
+  },
+  "0x0030": {
+   "name": "PVP_RECORD",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02334E10",
+     "reg": "0x0233B5F4"
+    },
+    {
+     "handler": "0x023A2BA0",
+     "reg": "0x023CCB8B"
+    }
+   ]
+  },
+  "0x0031": {
+   "name": "REQ_PVP_RANK",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A7340",
+     "reg": "0x023CCB9B"
+    }
+   ]
+  },
+  "0x0032": {
+   "name": "KEY_COUNT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02357340",
+     "reg": "0x0237C110"
+    },
+    {
+     "handler": "0x0239BB20",
+     "reg": "0x023CCBAB"
+    }
+   ]
+  },
+  "0x0033": {
+   "name": "MONEY_FULL",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023575A0",
+     "reg": "0x0237C146"
+    },
+    {
+     "handler": "0x023A3450",
+     "reg": "0x023CCBBB"
+    }
+   ]
+  },
+  "0x0034": {
+   "name": "FRIEND_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E2B11"
+    }
+   ]
+  },
+  "0x0035": {
+   "name": "CERA",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BF20",
+     "reg": "0x02349E3E"
+    },
+    {
+     "handler": "0x023D2A30",
+     "reg": "0x023E2B21"
+    }
+   ]
+  },
+  "0x0036": {
+   "name": "BUDDY_IN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CDF00",
+     "reg": "0x023E2B31"
+    }
+   ]
+  },
+  "0x0037": {
+   "name": "BUDDY_OUT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CDFA0",
+     "reg": "0x023E2B41"
+    }
+   ]
+  },
+  "0x0038": {
+   "name": "BUDDY_CONN_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E2B51"
+    }
+   ]
+  },
+  "0x0039": {
+   "name": "PVPEXP_OF_WEEK",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239BB70",
+     "reg": "0x023CCBCB"
+    }
+   ]
+  },
+  "0x003A": {
+   "name": "GUILD_ENTER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D34A0",
+     "reg": "0x023E2B61"
+    }
+   ]
+  },
+  "0x003B": {
+   "name": "GUILD_SECEDE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D3650",
+     "reg": "0x023E2B71"
+    }
+   ]
+  },
+  "0x003C": {
+   "name": "GUILD_MARK_CHANGE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237C156"
+    },
+    {
+     "handler": "0x023CE040",
+     "reg": "0x023E2B81"
+    }
+   ]
+  },
+  "0x003D": {
+   "name": "GUILD_DISMISS",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237C166"
+    },
+    {
+     "handler": "0x023D3750",
+     "reg": "0x023E2B91"
+    }
+   ]
+  },
+  "0x003E": {
+   "name": "GUILD_CHAT_MSG",
+   "count": 4,
+   "handlers": [
+    {
+     "handler": "0x0233BF00",
+     "reg": "0x02349E1B"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E2BA1"
+    },
+    {
+     "handler": "0x02131CB0",
+     "reg": "0x02627349"
+    },
+    {
+     "handler": "0x02131CB0",
+     "reg": "0x026279E6"
+    }
+   ]
+  },
+  "0x003F": {
+   "name": "GUILD_CHAR_NAMES",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E2BB1"
+    }
+   ]
+  },
+  "0x0040": {
+   "name": "GUILD_MEMBER_LOGIN_OUT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02357A40",
+     "reg": "0x0237C1A6"
+    },
+    {
+     "handler": "0x023D3860",
+     "reg": "0x023E2BC1"
+    }
+   ]
+  },
+  "0x0041": {
+   "name": "MESSAGE_OTHER_CHANNEL",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234B520",
+     "reg": "0x0237C1C9"
+    },
+    {
+     "handler": "0x023B0210",
+     "reg": "0x023CCBDB"
+    }
+   ]
+  },
+  "0x0042": {
+   "name": "CERA_SPECIALITEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A90A0",
+     "reg": "0x023CCBEB"
+    }
+   ]
+  },
+  "0x0043": {
+   "name": "CARD_SELECT_COMPLETE_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02369D10",
+     "reg": "0x0237C1FF"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCBFB"
+    }
+   ]
+  },
+  "0x0044": {
+   "name": "CERA_GROUP_HISTORY",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234B7D0",
+     "reg": "0x0237C25B"
+    },
+    {
+     "handler": "0x023DCB50",
+     "reg": "0x023E2BD1"
+    }
+   ]
+  },
+  "0x0045": {
+   "name": "SERVEREVENT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233D840",
+     "reg": "0x02349FCB"
+    },
+    {
+     "handler": "0x023CE0B0",
+     "reg": "0x023E2BE1"
+    }
+   ]
+  },
+  "0x0046": {
+   "name": "GUILD_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02340460",
+     "reg": "0x02349FAB"
+    },
+    {
+     "handler": "0x023DAE90",
+     "reg": "0x023E2BF1"
+    }
+   ]
+  },
+  "0x0047": {
+   "name": "GUILD_CREATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023336C0",
+     "reg": "0x0233B696"
+    },
+    {
+     "handler": "0x023D3A10",
+     "reg": "0x023E2C01"
+    }
+   ]
+  },
+  "0x0048": {
+   "name": "MEMBER_MEMBER_LOGIN_OUT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02334F60",
+     "reg": "0x0233B604"
+    }
+   ]
+  },
+  "0x0049": {
+   "name": "REQUEST_MEMBER_ENTER_TO_RESPONSER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023585A0",
+     "reg": "0x0237C26B"
+    }
+   ]
+  },
+  "0x004B": {
+   "name": "DELETE_MEMBER_ID",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233E480",
+     "reg": "0x02349E94"
+    }
+   ]
+  },
+  "0x004E": {
+   "name": "CREATE_PRIVATE_STORE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF820",
+     "reg": "0x023E2A71"
+    }
+   ]
+  },
+  "0x004F": {
+   "name": "REMOVE_PRIVATE_STORE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF8F0",
+     "reg": "0x023E2A81"
+    }
+   ]
+  },
+  "0x0050": {
+   "name": "FROCE_REMOVE_PRIVATE_STORE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02373D90",
+     "reg": "0x0237C323"
+    },
+    {
+     "handler": "0x023CF970",
+     "reg": "0x023E2C11"
+    }
+   ]
+  },
+  "0x0051": {
+   "name": "COMPLETE_DISPLAY",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02358B50",
+     "reg": "0x0237C2DA"
+    },
+    {
+     "handler": "0x023CF980",
+     "reg": "0x023E2C21"
+    }
+   ]
+  },
+  "0x0052": {
+   "name": "BUY_PRIVATE_STORE_ITEM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023591A0",
+     "reg": "0x0237C359"
+    },
+    {
+     "handler": "0x023D5710",
+     "reg": "0x023E2C31"
+    }
+   ]
+  },
+  "0x0053": {
+   "name": "PRIVATE_STORE_ITEM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023596D0",
+     "reg": "0x0237C37C"
+    },
+    {
+     "handler": "0x023CFA40",
+     "reg": "0x023E2C41"
+    }
+   ]
+  },
+  "0x0054": {
+   "name": "PRIVATE_STORE_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CB50",
+     "reg": "0x0237C38C"
+    },
+    {
+     "handler": "0x023CFA80",
+     "reg": "0x023E2C51"
+    }
+   ]
+  },
+  "0x0055": {
+   "name": "PRIVATE_STORE_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CB60",
+     "reg": "0x0237C39C"
+    },
+    {
+     "handler": "0x023D3BA0",
+     "reg": "0x023E2C61"
+    }
+   ]
+  },
+  "0x0056": {
+   "name": "SERVER_BROADCAST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CBA0",
+     "reg": "0x0237C3AC"
+    },
+    {
+     "handler": "0x023C11E0",
+     "reg": "0x023CCC0B"
+    }
+   ]
+  },
+  "0x0057": {
+   "name": "WARROOM_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CBE0",
+     "reg": "0x0237C3BC"
+    },
+    {
+     "handler": "0x02384860",
+     "reg": "0x02398181"
+    }
+   ]
+  },
+  "0x0058": {
+   "name": "WARROOM_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CB50",
+     "reg": "0x0237C3CC"
+    },
+    {
+     "handler": "0x0237D500",
+     "reg": "0x02398191"
+    }
+   ]
+  },
+  "0x0059": {
+   "name": "WARROOM_SEAT_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02381980",
+     "reg": "0x023981A1"
+    }
+   ]
+  },
+  "0x005A": {
+   "name": "START_WARROOM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02359D10",
+     "reg": "0x0237C569"
+    },
+    {
+     "handler": "0x0237D620",
+     "reg": "0x023981B1"
+    }
+   ]
+  },
+  "0x005B": {
+   "name": "WARROOM_MONSTER_SPAWN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237D630",
+     "reg": "0x023981C1"
+    }
+   ]
+  },
+  "0x005C": {
+   "name": "CLEAR_WARAREA_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237D9C0",
+     "reg": "0x023981F7"
+    }
+   ]
+  },
+  "0x005D": {
+   "name": "WARROOM_GET_ITEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02381C20",
+     "reg": "0x02398207"
+    }
+   ]
+  },
+  "0x005E": {
+   "name": "ADD_KP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023524C0",
+     "reg": "0x0237C4BD"
+    },
+    {
+     "handler": "0x0239BBB0",
+     "reg": "0x023CCC1B"
+    }
+   ]
+  },
+  "0x005F": {
+   "name": "WARROOM_DIE_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02366310",
+     "reg": "0x0237C4E0"
+    },
+    {
+     "handler": "0x02388310",
+     "reg": "0x02398217"
+    }
+   ]
+  },
+  "0x0060": {
+   "name": "CLEAR_WARAREA_FP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D1E0",
+     "reg": "0x0237C4F0"
+    },
+    {
+     "handler": "0x0237DB30",
+     "reg": "0x02398227"
+    }
+   ]
+  },
+  "0x0061": {
+   "name": "MAILBOX_MAIL_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023E0290",
+     "reg": "0x023E2C71"
+    }
+   ]
+  },
+  "0x0062": {
+   "name": "MAILBOX_REMOVE_MAIL",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02359A50",
+     "reg": "0x0237C49A"
+    },
+    {
+     "handler": "0x023CE2B0",
+     "reg": "0x023E2C81"
+    }
+   ]
+  },
+  "0x0063": {
+   "name": "MAILBOX_ALARM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235EC10",
+     "reg": "0x0237C513"
+    },
+    {
+     "handler": "0x023CE310",
+     "reg": "0x023E2C91"
+    }
+   ]
+  },
+  "0x0064": {
+   "name": "DIED_CREATURE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235FB20",
+     "reg": "0x0237C559"
+    },
+    {
+     "handler": "0x023863E0",
+     "reg": "0x02398237"
+    }
+   ]
+  },
+  "0x0065": {
+   "name": "RENAME_CREATURE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D3E10",
+     "reg": "0x023E2CA1"
+    }
+   ]
+  },
+  "0x0066": {
+   "name": "GAIN_EXP_CREATURE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D220",
+     "reg": "0x0237C549"
+    },
+    {
+     "handler": "0x023A36B0",
+     "reg": "0x023CCC2B"
+    }
+   ]
+  },
+  "0x0067": {
+   "name": "CREATURE_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237DC10",
+     "reg": "0x02398247"
+    }
+   ]
+  },
+  "0x0068": {
+   "name": "RESPONSE_CREATURE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CE420",
+     "reg": "0x023E2CB1"
+    }
+   ]
+  },
+  "0x0069": {
+   "name": "CREATURE_ITEM_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239F760",
+     "reg": "0x023CCC3B"
+    }
+   ]
+  },
+  "0x006A": {
+   "name": "EVOLUTE_CREATURE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237DC50",
+     "reg": "0x02398257"
+    }
+   ]
+  },
+  "0x006B": {
+   "name": "REVIVAL_CREATURE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02349D2A"
+    },
+    {
+     "handler": "0x0237DD10",
+     "reg": "0x02398267"
+    }
+   ]
+  },
+  "0x006F": {
+   "name": "CODE_CHECKSUM_RANGE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BAE0",
+     "reg": "0x02349CD4"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCC5E"
+    }
+   ]
+  },
+  "0x0070": {
+   "name": "PVP_TURN_PLAYER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239BD10",
+     "reg": "0x023CCC6E"
+    }
+   ]
+  },
+  "0x0071": {
+   "name": "PVP_REQUEST_FIGHT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234FD60",
+     "reg": "0x0237CDE9"
+    },
+    {
+     "handler": "0x0239BE40",
+     "reg": "0x023CCC7E"
+    }
+   ]
+  },
+  "0x0072": {
+   "name": "CREATURE_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D8190",
+     "reg": "0x023E2CC1"
+    }
+   ]
+  },
+  "0x0073": {
+   "name": "BOSS_DIE_CHECK",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02384CF0",
+     "reg": "0x02398277"
+    }
+   ]
+  },
+  "0x0074": {
+   "name": "SEAL_DOOR_ITEMS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCC8E"
+    }
+   ]
+  },
+  "0x0076": {
+   "name": "MEGAPHONE_MSG",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02365650",
+     "reg": "0x0237C176"
+    },
+    {
+     "handler": "0x023A3AE0",
+     "reg": "0x023CCC9E"
+    }
+   ]
+  },
+  "0x0077": {
+   "name": "CREATURE_SCRIPT_MESSAGE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234B440",
+     "reg": "0x0237C186"
+    },
+    {
+     "handler": "0x023D7140",
+     "reg": "0x023E2CD1"
+    }
+   ]
+  },
+  "0x0078": {
+   "name": "PVP_REVIVE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02365910",
+     "reg": "0x0237C196"
+    },
+    {
+     "handler": "0x02387ED0",
+     "reg": "0x02398131"
+    }
+   ]
+  },
+  "0x0079": {
+   "name": "TIME_CHECK",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02333640",
+     "reg": "0x02349FBB"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCCAE"
+    }
+   ]
+  },
+  "0x007A": {
+   "name": "SP_RETURN_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0238BFE0",
+     "reg": "0x02398287"
+    }
+   ]
+  },
+  "0x007C": {
+   "name": "ENTER_GAMEWORLD_COMPLETE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023E09C0",
+     "reg": "0x023E2CE1"
+    }
+   ]
+  },
+  "0x007D": {
+   "name": "REQ_HUMAN_CERTIFY",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233C0A0",
+     "reg": "0x02349EF0"
+    },
+    {
+     "handler": "0x0239BEB0",
+     "reg": "0x023CCCBE"
+    }
+   ]
+  },
+  "0x007E": {
+   "name": "GM_REQUEST_MID",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02366490",
+     "reg": "0x0237C589"
+    },
+    {
+     "handler": "0x023D3FE0",
+     "reg": "0x023E2CF1"
+    }
+   ]
+  },
+  "0x007F": {
+   "name": "GUILD_MEMBER_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D40B0",
+     "reg": "0x023E2D01"
+    }
+   ]
+  },
+  "0x0080": {
+   "name": "MOVE_ASSAULT_PLACE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0238D0D0",
+     "reg": "0x02398297"
+    }
+   ]
+  },
+  "0x0081": {
+   "name": "COMPLETE_LOAD_ASSAULT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237DDF0",
+     "reg": "0x023982AA"
+    }
+   ]
+  },
+  "0x0082": {
+   "name": "START_ASSAULT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237DE30",
+     "reg": "0x023982BD"
+    }
+   ]
+  },
+  "0x0083": {
+   "name": "DIE_ASSAULT_PLAYER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237DF20",
+     "reg": "0x023982D0"
+    }
+   ]
+  },
+  "0x0084": {
+   "name": "END_ASSAULT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237DF70",
+     "reg": "0x023982E3"
+    }
+   ]
+  },
+  "0x0085": {
+   "name": "REVIVAL_ASSAULT_PLAYER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02382190",
+     "reg": "0x023982F6"
+    }
+   ]
+  },
+  "0x0086": {
+   "name": "VIEW_ASSAULT_ICON",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02369D20",
+     "reg": "0x0237C500"
+    },
+    {
+     "handler": "0x0237E040",
+     "reg": "0x02398309"
+    }
+   ]
+  },
+  "0x0087": {
+   "name": "LEAVE_ASSAULT_PLACE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BB00",
+     "reg": "0x02349CE4"
+    },
+    {
+     "handler": "0x0237E170",
+     "reg": "0x0239831C"
+    }
+   ]
+  },
+  "0x0088": {
+   "name": "CHANGE_HP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023438B0",
+     "reg": "0x02349D4A"
+    },
+    {
+     "handler": "0x02382280",
+     "reg": "0x0239832F"
+    }
+   ]
+  },
+  "0x0089": {
+   "name": "CLOSE_ASSAULT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233E080",
+     "reg": "0x02349D70"
+    },
+    {
+     "handler": "0x0237FD50",
+     "reg": "0x02398342"
+    }
+   ]
+  },
+  "0x008A": {
+   "name": "TELEPORT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239C030",
+     "reg": "0x023CCCCE"
+    }
+   ]
+  },
+  "0x008B": {
+   "name": "GIVE_ALARM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02369D10",
+     "reg": "0x02349E81"
+    },
+    {
+     "handler": "0x0239C0C0",
+     "reg": "0x023CCCE1"
+    }
+   ]
+  },
+  "0x008C": {
+   "name": "CHANGE_GUILD_MEMBER_GRADE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02369D10",
+     "reg": "0x0237C222"
+    },
+    {
+     "handler": "0x023DBC90",
+     "reg": "0x023E2D11"
+    }
+   ]
+  },
+  "0x008D": {
+   "name": "GUILD_MESSAGE_TO_GUILD_MEMBER",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02365BE0",
+     "reg": "0x0237C20F"
+    },
+    {
+     "handler": "0x023D41B0",
+     "reg": "0x023E2D24"
+    }
+   ]
+  },
+  "0x008E": {
+   "name": "DEATH_TOWER_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BD60",
+     "reg": "0x02349D5D"
+    },
+    {
+     "handler": "0x02382370",
+     "reg": "0x02398355"
+    }
+   ]
+  },
+  "0x008F": {
+   "name": "START_DEATH_TOWER_MAP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023901E0",
+     "reg": "0x02398368"
+    }
+   ]
+  },
+  "0x0090": {
+   "name": "DEATH_TOWER_STATE_RANKING",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0238C460",
+     "reg": "0x0239837B"
+    }
+   ]
+  },
+  "0x0091": {
+   "name": "DEATH_TOWER_STATE_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237FEF0",
+     "reg": "0x0239838E"
+    }
+   ]
+  },
+  "0x0092": {
+   "name": "DEATH_TOWER_STATE_EPLP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237E1B0",
+     "reg": "0x023983A1"
+    }
+   ]
+  },
+  "0x0093": {
+   "name": "CALL_GUILD_INVITE_TO_INVITED",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023DBE40",
+     "reg": "0x023E2D37"
+    }
+   ]
+  },
+  "0x0094": {
+   "name": "REPLY_GUILD_INVITE_TO_CALLER",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D3F0",
+     "reg": "0x0237C5AC"
+    },
+    {
+     "handler": "0x023D42E0",
+     "reg": "0x023E2D4A"
+    }
+   ]
+  },
+  "0x0095": {
+   "name": "GUILD_MASTER_DELEGATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D43D0",
+     "reg": "0x023E2D5D"
+    }
+   ]
+  },
+  "0x0096": {
+   "name": "HAS_BEEN_GUILD_MASTER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E2D70"
+    }
+   ]
+  },
+  "0x0097": {
+   "name": "GUILD_SECEDE_TO_USER",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234BBA0",
+     "reg": "0x0237C2C7"
+    },
+    {
+     "handler": "0x023D4450",
+     "reg": "0x023E2D83"
+    }
+   ]
+  },
+  "0x0098": {
+   "name": "SECURITY_CARD_AUTH_REQ",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234BA70",
+     "reg": "0x0237C2B4"
+    },
+    {
+     "handler": "0x02385040",
+     "reg": "0x023983B4"
+    }
+   ]
+  },
+  "0x0099": {
+   "name": "PARTY_MEMBER_REALTIME_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023588C0",
+     "reg": "0x0237C27B"
+    },
+    {
+     "handler": "0x023CE4B0",
+     "reg": "0x023E2D96"
+    }
+   ]
+  },
+  "0x009A": {
+   "name": "NEW_FD",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234B9F0",
+     "reg": "0x0237C2A1"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCCF4"
+    }
+   ]
+  },
+  "0x009B": {
+   "name": "TOTAL_POWER_WAR_POINT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234B980",
+     "reg": "0x0237C28E"
+    },
+    {
+     "handler": "0x0237E200",
+     "reg": "0x023983C7"
+    }
+   ]
+  },
+  "0x009C": {
+   "name": "TRY_ENCHANT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234B6F0",
+     "reg": "0x0237C235"
+    }
+   ]
+  },
+  "0x009D": {
+   "name": "PUT_ITEM_FOR_ENCHANT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234B770",
+     "reg": "0x0237C248"
+    }
+   ]
+  },
+  "0x009F": {
+   "name": "POWER_WAR_START",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x00BEA8D0",
+     "reg": "0x023983DA"
+    }
+   ]
+  },
+  "0x00A0": {
+   "name": "POWER_WAR_END",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023707F0",
+     "reg": "0x0237C5BF"
+    },
+    {
+     "handler": "0x02382920",
+     "reg": "0x023983ED"
+    }
+   ]
+  },
+  "0x00A1": {
+   "name": "POWER_WAR_START_TIME",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023403C0",
+     "reg": "0x02349DA9"
+    },
+    {
+     "handler": "0x0237E240",
+     "reg": "0x02398400"
+    }
+   ]
+  },
+  "0x00A2": {
+   "name": "POWER_WAR_END_TIME",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BEA0",
+     "reg": "0x02349DF5"
+    },
+    {
+     "handler": "0x0237E2A0",
+     "reg": "0x02398413"
+    }
+   ]
+  },
+  "0x00A3": {
+   "name": "POWER_WAR_PROLONG",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02340990",
+     "reg": "0x02349D83"
+    },
+    {
+     "handler": "0x0237E2F0",
+     "reg": "0x02398426"
+    }
+   ]
+  },
+  "0x00A4": {
+   "name": "SET_CHARAC_UNLIMIT_CHALLENGE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02340B80",
+     "reg": "0x02349F00"
+    },
+    {
+     "handler": "0x0239C160",
+     "reg": "0x023CCD07"
+    }
+   ]
+  },
+  "0x00A5": {
+   "name": "AA_STARTINFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BD80",
+     "reg": "0x02349D96"
+    },
+    {
+     "handler": "0x023A4130",
+     "reg": "0x023CCD1A"
+    }
+   ]
+  },
+  "0x00A6": {
+   "name": "AA_TIME",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A42F0",
+     "reg": "0x023CCD2D"
+    }
+   ]
+  },
+  "0x00A7": {
+   "name": "MANGLE_HEADER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCD40"
+    }
+   ]
+  },
+  "0x00A8": {
+   "name": "HAS_NO_GO_WITH_APC_QUEST_IN_PARTY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239F8C0",
+     "reg": "0x023CCD53"
+    }
+   ]
+  },
+  "0x00A9": {
+   "name": "AUCTION_ALARM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CE540",
+     "reg": "0x023E2DA9"
+    }
+   ]
+  },
+  "0x00AA": {
+   "name": "DUNGEON_EVENT_STORY_PAUSE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02380050",
+     "reg": "0x02398439"
+    }
+   ]
+  },
+  "0x00AB": {
+   "name": "MOUSE_REGIST_DISCARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E2DBC"
+    }
+   ]
+  },
+  "0x00AC": {
+   "name": "LOAD_COOLTIME_ITEM_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C2C80",
+     "reg": "0x023CCD66"
+    }
+   ]
+  },
+  "0x00AD": {
+   "name": "GAME_OPTION",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239C1B0",
+     "reg": "0x023CCD79"
+    }
+   ]
+  },
+  "0x00AE": {
+   "name": "LOAD_EFFECT_ITEM_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C2D80",
+     "reg": "0x023CCD9F"
+    }
+   ]
+  },
+  "0x00AF": {
+   "name": "MATCH_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239C240",
+     "reg": "0x023CCDB2"
+    }
+   ]
+  },
+  "0x00B0": {
+   "name": "SECURE_INPUT_MSG_TRADING",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BF00",
+     "reg": "0x02349E08"
+    },
+    {
+     "handler": "0x0237E320",
+     "reg": "0x0239844C"
+    }
+   ]
+  },
+  "0x00B1": {
+   "name": "SHOP_COIN_EVENT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D6D0",
+     "reg": "0x0237C5D2"
+    },
+    {
+     "handler": "0x023CE650",
+     "reg": "0x023E2DCF"
+    }
+   ]
+  },
+  "0x00B2": {
+   "name": "USE_RANDOMBOX_ITEM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D7D0",
+     "reg": "0x0237C5F8"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCDC5"
+    }
+   ]
+  },
+  "0x00B3": {
+   "name": "SET_DURABILITY",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234DDE0",
+     "reg": "0x0237C7AD"
+    },
+    {
+     "handler": "0x023A4400",
+     "reg": "0x023CCDD8"
+    }
+   ]
+  },
+  "0x00B4": {
+   "name": "ONE_DAY_LETHE_INIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A44E0",
+     "reg": "0x023CCDEB"
+    }
+   ]
+  },
+  "0x00B5": {
+   "name": "GLOBAL_EFFECT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A45C0",
+     "reg": "0x023CCDFE"
+    }
+   ]
+  },
+  "0x00B6": {
+   "name": "POWER_WAR_REWARD_CHARACTER_RANKING",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235FC90",
+     "reg": "0x0237C61E"
+    },
+    {
+     "handler": "0x02382A90",
+     "reg": "0x0239845F"
+    }
+   ]
+  },
+  "0x00B7": {
+   "name": "AUCTION_NOTIFY_AUCTION_SERVICE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02359FF0",
+     "reg": "0x0237C631"
+    },
+    {
+     "handler": "0x023CE6B0",
+     "reg": "0x023E2DE2"
+    }
+   ]
+  },
+  "0x00B8": {
+   "name": "MINIINFO_DUNGEON_TO_VILLAGE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235A230",
+     "reg": "0x0237C644"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E2DF5"
+    }
+   ]
+  },
+  "0x00B9": {
+   "name": "MINIINFO_GUILD_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235A3F0",
+     "reg": "0x0237C657"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E2E08"
+    }
+   ]
+  },
+  "0x00BA": {
+   "name": "PCROOM_PLAYER_LOGIN_LOGOUT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023524E0",
+     "reg": "0x0237C67D"
+    },
+    {
+     "handler": "0x0239C290",
+     "reg": "0x023CCE11"
+    }
+   ]
+  },
+  "0x00BB": {
+   "name": "SERVER_EVENT_PHASE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239C320",
+     "reg": "0x023CCE24"
+    }
+   ]
+  },
+  "0x00BC": {
+   "name": "POWER_WAR_WINNER_SIDE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02352810",
+     "reg": "0x0237C690"
+    },
+    {
+     "handler": "0x0237E370",
+     "reg": "0x02398472"
+    }
+   ]
+  },
+  "0x00BD": {
+   "name": "CREATE_GUILD_AGIT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02352A00",
+     "reg": "0x0237C6A3"
+    },
+    {
+     "handler": "0x023CE7C0",
+     "reg": "0x023E2E1B"
+    }
+   ]
+  },
+  "0x00BE": {
+   "name": "DELETE_GUILD_AGIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D45B0",
+     "reg": "0x023E2E2E"
+    }
+   ]
+  },
+  "0x00BF": {
+   "name": "GUILD_AGIT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D46E0",
+     "reg": "0x023E2E41"
+    }
+   ]
+  },
+  "0x00C0": {
+   "name": "SERVER_MESSAGE_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D720",
+     "reg": "0x0237C5E5"
+    },
+    {
+     "handler": "0x0239C350",
+     "reg": "0x023CCE37"
+    }
+   ]
+  },
+  "0x00C1": {
+   "name": "HACKSHIELD_CLIENT_REQUEST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02349DCF"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCE4A"
+    }
+   ]
+  },
+  "0x00C2": {
+   "name": "NPC_FAVOR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D7400",
+     "reg": "0x023E2E54"
+    }
+   ]
+  },
+  "0x00C3": {
+   "name": "NPC_MOOD",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234B340",
+     "reg": "0x0237C133"
+    },
+    {
+     "handler": "0x023CE7F0",
+     "reg": "0x023E2E67"
+    }
+   ]
+  },
+  "0x00C4": {
+   "name": "RETURNEE_COUNT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234B2F0",
+     "reg": "0x0237C120"
+    },
+    {
+     "handler": "0x023A4AC0",
+     "reg": "0x023CCE5D"
+    }
+   ]
+  },
+  "0x00C5": {
+   "name": "GUILD_MEMBER_MEMO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D48C0",
+     "reg": "0x023E2E7A"
+    }
+   ]
+  },
+  "0x00C6": {
+   "name": "MILEAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCE70"
+    }
+   ]
+  },
+  "0x00C7": {
+   "name": "DISCONNECT_REASON",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233E1A0",
+     "reg": "0x02349DBC"
+    },
+    {
+     "handler": "0x0239C440",
+     "reg": "0x023CCE83"
+    }
+   ]
+  },
+  "0x00C8": {
+   "name": "POWER_WAR_POINT_AFTER_ASSAULT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023583A0",
+     "reg": "0x0237C1B6"
+    },
+    {
+     "handler": "0x0237E3B0",
+     "reg": "0x02398485"
+    }
+   ]
+  },
+  "0x00C9": {
+   "name": "POWER_WAR_PROCESS_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023603B0",
+     "reg": "0x0237BFE5"
+    },
+    {
+     "handler": "0x0237E3E0",
+     "reg": "0x02398498"
+    }
+   ]
+  },
+  "0x00CA": {
+   "name": "VILLAGE_OBJECT_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0236D8B0",
+     "reg": "0x0237BFF8"
+    },
+    {
+     "handler": "0x023DA190",
+     "reg": "0x023E2E8D"
+    }
+   ]
+  },
+  "0x00CB": {
+   "name": "REQUEST_DISJOINT_ITEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CE850",
+     "reg": "0x023E2EA0"
+    }
+   ]
+  },
+  "0x00CC": {
+   "name": "NEXON_CASH_EVENT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235A990",
+     "reg": "0x0237C6C9"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCE96"
+    }
+   ]
+  },
+  "0x00CD": {
+   "name": "EXPERT_JOB_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02374FE0",
+     "reg": "0x0237C6DC"
+    },
+    {
+     "handler": "0x023D81A0",
+     "reg": "0x023E2EB3"
+    }
+   ]
+  },
+  "0x00CE": {
+   "name": "CREATE_DISJOINT_STORE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02356890",
+     "reg": "0x0237C00B"
+    },
+    {
+     "handler": "0x023CE9A0",
+     "reg": "0x023E2EC6"
+    }
+   ]
+  },
+  "0x00CF": {
+   "name": "HELLPARTY_VALUE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235A6E0",
+     "reg": "0x0237C6B6"
+    },
+    {
+     "handler": "0x02382F20",
+     "reg": "0x023984AB"
+    }
+   ]
+  },
+  "0x00D0": {
+   "name": "BLOOD_DUNGEON_STATE_RANKING",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023460C0",
+     "reg": "0x02349FDB"
+    },
+    {
+     "handler": "0x0237E450",
+     "reg": "0x023984BE"
+    }
+   ]
+  },
+  "0x00D1": {
+   "name": "BLOOD_DUNGEON_STATE_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023801B0",
+     "reg": "0x023984D1"
+    }
+   ]
+  },
+  "0x00D2": {
+   "name": "BLOOD_MONSTER_SPAWN",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235ABB0",
+     "reg": "0x0237C6EF"
+    },
+    {
+     "handler": "0x0237E530",
+     "reg": "0x023984E4"
+    }
+   ]
+  },
+  "0x00D3": {
+   "name": "START_BLOOD_MAP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02390810",
+     "reg": "0x023984F7"
+    }
+   ]
+  },
+  "0x00D4": {
+   "name": "BLOOD_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B0E70",
+     "reg": "0x023CCEA9"
+    }
+   ]
+  },
+  "0x00D5": {
+   "name": "BLOOD_CRAZY_MONSTER_SPAWN",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234B5C0",
+     "reg": "0x0237C1EC"
+    },
+    {
+     "handler": "0x0237E6C0",
+     "reg": "0x0239850A"
+    }
+   ]
+  },
+  "0x00D6": {
+   "name": "BLOOD_ROUND_MAX_TIME",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02358460",
+     "reg": "0x0237C1D9"
+    },
+    {
+     "handler": "0x0237E710",
+     "reg": "0x0239851D"
+    }
+   ]
+  },
+  "0x00D7": {
+   "name": "BLOOD_ROUND_INTERVAL_TIME",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0237ACC0",
+     "reg": "0x0237C702"
+    },
+    {
+     "handler": "0x0237E7A0",
+     "reg": "0x02398530"
+    }
+   ]
+  },
+  "0x00D8": {
+   "name": "POWER_UP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237E800",
+     "reg": "0x02398543"
+    }
+   ]
+  },
+  "0x00D9": {
+   "name": "CLOSE_DISJOINT_STORE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CFC30",
+     "reg": "0x023E2ED9"
+    }
+   ]
+  },
+  "0x00DA": {
+   "name": "CHANGE_GUILD_NAME_TO_GUILD_MEMBERS",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D860",
+     "reg": "0x0237C715"
+    },
+    {
+     "handler": "0x023D4960",
+     "reg": "0x023E2EEC"
+    }
+   ]
+  },
+  "0x00DB": {
+   "name": "USE_SHARED_EFFECT_ITEM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235ACC0",
+     "reg": "0x0237C728"
+    },
+    {
+     "handler": "0x023A9650",
+     "reg": "0x023CCEBC"
+    }
+   ]
+  },
+  "0x00DC": {
+   "name": "POWER_WAR_POWER_UP_TIME",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237E2F0",
+     "reg": "0x02398556"
+    }
+   ]
+  },
+  "0x00DD": {
+   "name": "POWER_WAR_POWER_UP_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237E880",
+     "reg": "0x02398569"
+    }
+   ]
+  },
+  "0x00DE": {
+   "name": "PUNISH_END_TIME",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02355740",
+     "reg": "0x0237BF92"
+    },
+    {
+     "handler": "0x0239C620",
+     "reg": "0x023CCECF"
+    }
+   ]
+  },
+  "0x00DF": {
+   "name": "POWER_WAR_RESULT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02349DE2"
+    },
+    {
+     "handler": "0x0237E8C0",
+     "reg": "0x0239857C"
+    }
+   ]
+  },
+  "0x00E0": {
+   "name": "POWER_WAR_STRAIGHT_VICTORIES",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D7F0",
+     "reg": "0x0237C60B"
+    },
+    {
+     "handler": "0x0238D390",
+     "reg": "0x0239858F"
+    }
+   ]
+  },
+  "0x00E1": {
+   "name": "ITEM_LIMIT_EDITION_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239C750",
+     "reg": "0x023CCEE2"
+    }
+   ]
+  },
+  "0x00E2": {
+   "name": "POWER_WAR_BAN_ABUSER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E2EFF"
+    }
+   ]
+  },
+  "0x00E3": {
+   "name": "POWER_WAR_HP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D8C0",
+     "reg": "0x0237C74E"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023985A2"
+    }
+   ]
+  },
+  "0x00E4": {
+   "name": "REVIVAL_CHARAC_TIMEOUT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234D9D0",
+     "reg": "0x0237C761"
+    },
+    {
+     "handler": "0x0239C8F0",
+     "reg": "0x023CCEF5"
+    }
+   ]
+  },
+  "0x00E5": {
+   "name": "CHARAC_DAILY_CONNECTION",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234DB30",
+     "reg": "0x0237C774"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCF08"
+    }
+   ]
+  },
+  "0x00E6": {
+   "name": "ASK_LEAVE_PARTY",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02366A80",
+     "reg": "0x0237C73B"
+    },
+    {
+     "handler": "0x0237E950",
+     "reg": "0x023985B5"
+    }
+   ]
+  },
+  "0x00E7": {
+   "name": "POWER_WAR_USER_JOIN_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234DC80",
+     "reg": "0x0237C787"
+    },
+    {
+     "handler": "0x023CEB00",
+     "reg": "0x023E2F12"
+    }
+   ]
+  },
+  "0x00E8": {
+   "name": "LOCK_IN_SERIA_ROOM_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CEB30",
+     "reg": "0x023E2F25"
+    }
+   ]
+  },
+  "0x00E9": {
+   "name": "REQUEST_EXIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239C920",
+     "reg": "0x023CCF1B"
+    }
+   ]
+  },
+  "0x00EA": {
+   "name": "CONDITION_EVENT_CLEAR_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CD50",
+     "reg": "0x0237C415"
+    },
+    {
+     "handler": "0x0239C990",
+     "reg": "0x023CCF2E"
+    }
+   ]
+  },
+  "0x00EB": {
+   "name": "BLOOD_DUNGEON_CLEAR_COUNT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0236FDB0",
+     "reg": "0x0237C402"
+    },
+    {
+     "handler": "0x0237E980",
+     "reg": "0x023985C8"
+    }
+   ]
+  },
+  "0x00EC": {
+   "name": "BLACKLIST_PROBLEM_CHILD_TIME",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CDA0",
+     "reg": "0x0237C43B"
+    },
+    {
+     "handler": "0x023D4B90",
+     "reg": "0x023E2F38"
+    }
+   ]
+  },
+  "0x00ED": {
+   "name": "GUILD_CARGO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CC40",
+     "reg": "0x0237C3EF"
+    },
+    {
+     "handler": "0x023DE2C0",
+     "reg": "0x023E2F4B"
+    }
+   ]
+  },
+  "0x00EE": {
+   "name": "VILLAGE_MONSTER_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0236F570",
+     "reg": "0x0237C3DC"
+    },
+    {
+     "handler": "0x023CEB70",
+     "reg": "0x023E2F5E"
+    }
+   ]
+  },
+  "0x00EF": {
+   "name": "VILLAGE_MONSTER_POSITION",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023624B0",
+     "reg": "0x0237C474"
+    },
+    {
+     "handler": "0x023D0E50",
+     "reg": "0x023E2F71"
+    }
+   ]
+  },
+  "0x00F0": {
+   "name": "UPDATE_VILLAGE_MONSTER_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023598D0",
+     "reg": "0x0237C44E"
+    },
+    {
+     "handler": "0x023CED20",
+     "reg": "0x023E2F84"
+    }
+   ]
+  },
+  "0x00F1": {
+   "name": "START_VILLAGE_ATTACKED",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023661D0",
+     "reg": "0x0237C428"
+    },
+    {
+     "handler": "0x023CEE80",
+     "reg": "0x023E2F97"
+    }
+   ]
+  },
+  "0x00F2": {
+   "name": "END_VILLAGE_ATTACKED",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CEF50",
+     "reg": "0x023E2FAA"
+    }
+   ]
+  },
+  "0x00F3": {
+   "name": "FIGHT_VILLAGE_MONSTER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CEF70",
+     "reg": "0x023E2FBD"
+    }
+   ]
+  },
+  "0x00F4": {
+   "name": "TAKE_SCREEN_SHOT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CEA0",
+     "reg": "0x0237C461"
+    },
+    {
+     "handler": "0x0239CA20",
+     "reg": "0x023CCF41"
+    }
+   ]
+  },
+  "0x00F5": {
+   "name": "MOVE_MAP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239CA50",
+     "reg": "0x023CCF54"
+    }
+   ]
+  },
+  "0x00F6": {
+   "name": "CREATE_VILLAGE_MONSTER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CEF90",
+     "reg": "0x023E2FD0"
+    }
+   ]
+  },
+  "0x00F7": {
+   "name": "UPDATE_VILLAGE_ATTACKED",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02366D40",
+     "reg": "0x0237C832"
+    },
+    {
+     "handler": "0x023CF040",
+     "reg": "0x023E2FE3"
+    }
+   ]
+  },
+  "0x00F8": {
+   "name": "STARTED_VILLAGE_ATTACKED",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235B2D0",
+     "reg": "0x0237C845"
+    },
+    {
+     "handler": "0x023CF0B0",
+     "reg": "0x023E2FF6"
+    }
+   ]
+  },
+  "0x00F9": {
+   "name": "FINISH_VILLAGE_MONSTER_FIGHTING",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234E310",
+     "reg": "0x0237C858"
+    },
+    {
+     "handler": "0x023CF170",
+     "reg": "0x023E301C"
+    }
+   ]
+  },
+  "0x00FA": {
+   "name": "VILLAGE_ATTACKED_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E302F"
+    }
+   ]
+  },
+  "0x00FB": {
+   "name": "ITEM_LOCK_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235ADC0",
+     "reg": "0x0237C79A"
+    },
+    {
+     "handler": "0x0239CA80",
+     "reg": "0x023CCF67"
+    }
+   ]
+  },
+  "0x00FC": {
+   "name": "ITEM_UNLOCK",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234DFE0",
+     "reg": "0x0237C7C0"
+    },
+    {
+     "handler": "0x0239CB30",
+     "reg": "0x023CCF7A"
+    }
+   ]
+  },
+  "0x00FE": {
+   "name": "ELEVATOR_CLEAR_TIME_CHECK",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235B080",
+     "reg": "0x0237C7D3"
+    },
+    {
+     "handler": "0x0237E9B0",
+     "reg": "0x023985DB"
+    }
+   ]
+  },
+  "0x00FF": {
+   "name": "EXERCISE_MODE_CLEAR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023802E0",
+     "reg": "0x023985EE"
+    }
+   ]
+  },
+  "0x0100": {
+   "name": "SAFE_PUNISH_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0236A910",
+     "reg": "0x0237C536"
+    }
+   ]
+  },
+  "0x0101": {
+   "name": "ADD_EFFECT_ITEM_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C2FB0",
+     "reg": "0x023CCF8D"
+    }
+   ]
+  },
+  "0x0102": {
+   "name": "ARS_ALERT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CCFA0"
+    }
+   ]
+  },
+  "0x0103": {
+   "name": "MAX_LEVEL_LETHE_REWARD",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02370EE0",
+     "reg": "0x0237C7E6"
+    },
+    {
+     "handler": "0x0237EA80",
+     "reg": "0x02398601"
+    }
+   ]
+  },
+  "0x0104": {
+   "name": "ITEM_EFFECT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234E170",
+     "reg": "0x0237C7F9"
+    },
+    {
+     "handler": "0x023C6460",
+     "reg": "0x023CCFB3"
+    }
+   ]
+  },
+  "0x0105": {
+   "name": "EPLP_RECHALLENGE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023710C0",
+     "reg": "0x0237C80C"
+    },
+    {
+     "handler": "0x023A5F40",
+     "reg": "0x023CCFC6"
+    }
+   ]
+  },
+  "0x0106": {
+   "name": "ONTIME_EVENT_REWARD_START",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02379780",
+     "reg": "0x0237C81F"
+    }
+   ]
+  },
+  "0x0107": {
+   "name": "ONTIME_EVENT_REWARD_END",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234E410",
+     "reg": "0x0237C87E"
+    }
+   ]
+  },
+  "0x0108": {
+   "name": "ZERO_EXP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239CB80",
+     "reg": "0x023CCFEC"
+    }
+   ]
+  },
+  "0x0109": {
+   "name": "POWER_WAR_VICTORY_BONUS",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235B530",
+     "reg": "0x0237C86B"
+    },
+    {
+     "handler": "0x0237EAB0",
+     "reg": "0x02398614"
+    }
+   ]
+  },
+  "0x010A": {
+   "name": "HOLD_VICTORY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B6FE0",
+     "reg": "0x023CCFFF"
+    }
+   ]
+  },
+  "0x010B": {
+   "name": "VICTORY_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234E450",
+     "reg": "0x0237C891"
+    },
+    {
+     "handler": "0x023CF230",
+     "reg": "0x023E3055"
+    }
+   ]
+  },
+  "0x010C": {
+   "name": "PROPER_DUNGEON_CLEAR_COUNT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235B620",
+     "reg": "0x0237C8A4"
+    },
+    {
+     "handler": "0x0237EB10",
+     "reg": "0x02398627"
+    }
+   ]
+  },
+  "0x010D": {
+   "name": "REQUEST_ADD_PVP_BUDDY",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234E540",
+     "reg": "0x0237C8B7"
+    },
+    {
+     "handler": "0x023B7520",
+     "reg": "0x023CD012"
+    }
+   ]
+  },
+  "0x010E": {
+   "name": "PVP_BUDDY_IN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD025"
+    }
+   ]
+  },
+  "0x010F": {
+   "name": "PVP_BUDDY_OUT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234BD90",
+     "reg": "0x0237C2FD"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD038"
+    }
+   ]
+  },
+  "0x0110": {
+   "name": "PVP_BUDDY_CONN_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234CF40",
+     "reg": "0x0237C487"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD04B"
+    }
+   ]
+  },
+  "0x0111": {
+   "name": "UNITED_SERVER_FRIEND_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02352BD0",
+     "reg": "0x0237C8CA"
+    },
+    {
+     "handler": "0x0239CBC0",
+     "reg": "0x023CD05E"
+    }
+   ]
+  },
+  "0x0112": {
+   "name": "INOUT_UNITED_SERVER_FRIEND",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A9D70",
+     "reg": "0x023CD071"
+    }
+   ]
+  },
+  "0x0113": {
+   "name": "NCC",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239CC90",
+     "reg": "0x023CD084"
+    }
+   ]
+  },
+  "0x0114": {
+   "name": "BREAK_AWAY_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237EB40",
+     "reg": "0x0239863A"
+    }
+   ]
+  },
+  "0x0115": {
+   "name": "RENEWAL_LETHE_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237EB50",
+     "reg": "0x0239864D"
+    }
+   ]
+  },
+  "0x0116": {
+   "name": "TRADE_PUNISH_END_TIME",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD097"
+    }
+   ]
+  },
+  "0x0117": {
+   "name": "SECRET_SHOP_NPC",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237EB90",
+     "reg": "0x02398660"
+    }
+   ]
+  },
+  "0x0118": {
+   "name": "SECRET_SHOP_ITEM_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0238C950",
+     "reg": "0x02398673"
+    }
+   ]
+  },
+  "0x0119": {
+   "name": "COMPLETE_LOAD_PVP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239CCA0",
+     "reg": "0x023CD0AA"
+    }
+   ]
+  },
+  "0x011A": {
+   "name": "CONNECT_P2P_PVP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239CD30",
+     "reg": "0x023CD0BD"
+    }
+   ]
+  },
+  "0x011B": {
+   "name": "ONLIE_PRELIMINARY_TEAM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A4D70",
+     "reg": "0x023CD0D0"
+    }
+   ]
+  },
+  "0x011C": {
+   "name": "SELECT_ROUTING",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234E610",
+     "reg": "0x0237C8DD"
+    },
+    {
+     "handler": "0x0239CDA0",
+     "reg": "0x023CD0E3"
+    }
+   ]
+  },
+  "0x011D": {
+   "name": "ROUTING_RESULT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02380540",
+     "reg": "0x02398686"
+    }
+   ]
+  },
+  "0x011E": {
+   "name": "TEMPORARY_PASSPAD_ALARM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237BEA0"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD0F6"
+    }
+   ]
+  },
+  "0x011F": {
+   "name": "USE_SAMSUNG_RANDOMBOX_ITEM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237BEB3"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD109"
+    }
+   ]
+  },
+  "0x0120": {
+   "name": "USE_GOBLIN_RANDOMBOX_ITEM",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237BEC6"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD11C"
+    }
+   ]
+  },
+  "0x0121": {
+   "name": "BREAK_GUILD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D4D30",
+     "reg": "0x023E3068"
+    }
+   ]
+  },
+  "0x0122": {
+   "name": "LIMIT_ITEM_USAGE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234A9B0",
+     "reg": "0x0237BED9"
+    },
+    {
+     "handler": "0x023A4EE0",
+     "reg": "0x023CD12F"
+    }
+   ]
+  },
+  "0x0123": {
+   "name": "QUEST_TRIGGER_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234AA80",
+     "reg": "0x0237BEEC"
+    },
+    {
+     "handler": "0x0239CDE0",
+     "reg": "0x023CD142"
+    }
+   ]
+  },
+  "0x0124": {
+   "name": "REDEEM_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02349E5E"
+    },
+    {
+     "handler": "0x023C9BF0",
+     "reg": "0x023CD155"
+    }
+   ]
+  },
+  "0x0125": {
+   "name": "CHARAC_LINK_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02398699"
+    }
+   ]
+  },
+  "0x0126": {
+   "name": "CHARAC_LINK_BONUS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023830C0",
+     "reg": "0x023986AC"
+    }
+   ]
+  },
+  "0x0127": {
+   "name": "DISCONNECT_LOW_LEVEL_LINK_CHARAC",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233C410",
+     "reg": "0x0234A0F8"
+    },
+    {
+     "handler": "0x023D5220",
+     "reg": "0x023E307B"
+    }
+   ]
+  },
+  "0x0128": {
+   "name": "SPAWN_RIDABLE_OBJECT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02337B60",
+     "reg": "0x0233B581"
+    },
+    {
+     "handler": "0x0239F9C0",
+     "reg": "0x023CD168"
+    }
+   ]
+  },
+  "0x0129": {
+   "name": "ULTIMATE_DIFFICULTY_UI",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0F00",
+     "reg": "0x023E308E"
+    }
+   ]
+  },
+  "0x012A": {
+   "name": "DUNGEON_INOUT_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237EBE0",
+     "reg": "0x023986BF"
+    }
+   ]
+  },
+  "0x012B": {
+   "name": "MEMBER_BONUS_FATIGUE_LIMIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D52C0",
+     "reg": "0x023E30A1"
+    }
+   ]
+  },
+  "0x012C": {
+   "name": "EVENT_RIDABLE_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02333C00",
+     "reg": "0x0233B614"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD17B"
+    }
+   ]
+  },
+  "0x012D": {
+   "name": "PREMIUM_GOLD_CARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237EC60",
+     "reg": "0x023986D2"
+    }
+   ]
+  },
+  "0x012F": {
+   "name": "TIME_SYNC",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234F9A0",
+     "reg": "0x0237CD64"
+    },
+    {
+     "handler": "0x0239CF00",
+     "reg": "0x023CD1A1"
+    }
+   ]
+  },
+  "0x0130": {
+   "name": "RETURN_USER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF280",
+     "reg": "0x023E30B4"
+    }
+   ]
+  },
+  "0x0131": {
+   "name": "REQUEST_VIDEO_OBSERVER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235B790",
+     "reg": "0x0237C8F0"
+    }
+   ]
+  },
+  "0x0132": {
+   "name": "STOP_VIDEO_OBSERVER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235B8B0",
+     "reg": "0x0237C903"
+    }
+   ]
+  },
+  "0x0133": {
+   "name": "TODAY_GUILD_MEMBER",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234E650",
+     "reg": "0x0237C916"
+    },
+    {
+     "handler": "0x023CF380",
+     "reg": "0x023E30C7"
+    }
+   ]
+  },
+  "0x0134": {
+   "name": "JOIN_GUILD_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234E750",
+     "reg": "0x0237C929"
+    },
+    {
+     "handler": "0x023DC4A0",
+     "reg": "0x023E30DA"
+    }
+   ]
+  },
+  "0x0136": {
+   "name": "RESPONSE_VIDEO_OBSERVER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235BAE0",
+     "reg": "0x0237C93C"
+    }
+   ]
+  },
+  "0x0137": {
+   "name": "ACHIEVE_GUILD_ATTENDANCE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E3126"
+    }
+   ]
+  },
+  "0x0138": {
+   "name": "COMPLETE_CONDITION_PASS_GATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D9DE0",
+     "reg": "0x023E31F7"
+    }
+   ]
+  },
+  "0x0139": {
+   "name": "BREAK_AWAY_QUEST_DATA",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BC60",
+     "reg": "0x02349CF7"
+    },
+    {
+     "handler": "0x023CFBB0",
+     "reg": "0x023E320A"
+    }
+   ]
+  },
+  "0x013B": {
+   "name": "SPECIFIC_EVENT_NOTIFICATION",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023524C0",
+     "reg": "0x0237C4CD"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E321D"
+    }
+   ]
+  },
+  "0x013C": {
+   "name": "CASH_INVENTORY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD1DA"
+    }
+   ]
+  },
+  "0x013D": {
+   "name": "END_PVP_RESULT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02333CA0",
+     "reg": "0x0233B627"
+    }
+   ]
+  },
+  "0x0141": {
+   "name": "DEBUG_FILE_PRINT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E3230"
+    }
+   ]
+  },
+  "0x0142": {
+   "name": "PUNISH_CANCEL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D1A0",
+     "reg": "0x023CD213"
+    }
+   ]
+  },
+  "0x0144": {
+   "name": "PVP_MISSION_CLEAR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234D0B0",
+     "reg": "0x0237C4AA"
+    }
+   ]
+  },
+  "0x0145": {
+   "name": "PVP_MISSION_NEW",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235F360",
+     "reg": "0x0237C523"
+    }
+   ]
+  },
+  "0x014A": {
+   "name": "BATTLE_MODE_LABYRINTH",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234E930",
+     "reg": "0x0237C988"
+    }
+   ]
+  },
+  "0x014B": {
+   "name": "LABYRINTH_SEAT_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234E850",
+     "reg": "0x0237C962"
+    }
+   ]
+  },
+  "0x014C": {
+   "name": "LABYRINTH_ROOM_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235BD90",
+     "reg": "0x0237C94F"
+    }
+   ]
+  },
+  "0x014E": {
+   "name": "REPLY_LABYRINTH_MONSTER_UID",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235A590",
+     "reg": "0x0237C66A"
+    }
+   ]
+  },
+  "0x014F": {
+   "name": "FINISH_LOADING_LABYRINTH",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235BE10",
+     "reg": "0x0237C975"
+    }
+   ]
+  },
+  "0x0152": {
+   "name": "REVIVAL_LABYRINTH_CHARACTER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02352340",
+     "reg": "0x0237C074"
+    }
+   ]
+  },
+  "0x0154": {
+   "name": "WARROOM_WP_PER_MONSTER",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237C04E"
+    },
+    {
+     "handler": "0x0237D7F0",
+     "reg": "0x023981E4"
+    }
+   ]
+  },
+  "0x0155": {
+   "name": "PVP_BONUS_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237C061"
+    }
+   ]
+  },
+  "0x0156": {
+   "name": "EXPAND_EQUIPSLOT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C6FB0",
+     "reg": "0x023CD5C9"
+    }
+   ]
+  },
+  "0x0158": {
+   "name": "RESET_ONE_A_DAY_ITEM_SHOP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C8080",
+     "reg": "0x023CD4D2"
+    }
+   ]
+  },
+  "0x0159": {
+   "name": "WARROOM_PENALTY_WP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237D750",
+     "reg": "0x023981D1"
+    }
+   ]
+  },
+  "0x015A": {
+   "name": "SECU_SERVICE_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237C99B"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD4E5"
+    }
+   ]
+  },
+  "0x015B": {
+   "name": "USER_APC_INFO_TOD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02367070",
+     "reg": "0x0237C9D4"
+    }
+   ]
+  },
+  "0x015C": {
+   "name": "TOD_CLEAR_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234E9C0",
+     "reg": "0x0237C9E7"
+    }
+   ]
+  },
+  "0x015D": {
+   "name": "CHARAC_QP_POINT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023986E5"
+    }
+   ]
+  },
+  "0x015E": {
+   "name": "QUEST_SHOP_BUYING_STATUS_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02371570",
+     "reg": "0x0237C9C1"
+    }
+   ]
+  },
+  "0x0160": {
+   "name": "GAIN_ITEM_MAKING_SKILL_POINT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02375560",
+     "reg": "0x0237C9AE"
+    }
+   ]
+  },
+  "0x0161": {
+   "name": "CHANGE_HOST_WARROOM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02380DA0",
+     "reg": "0x0239891F"
+    }
+   ]
+  },
+  "0x0164": {
+   "name": "CLEAR_QUEST_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0000",
+     "reg": "0x023CD4F8"
+    }
+   ]
+  },
+  "0x0165": {
+   "name": "CHARAC_INVISIBLE_FALGS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D880",
+     "reg": "0x023CD50B"
+    }
+   ]
+  },
+  "0x0166": {
+   "name": "TITLE_BOOK_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C3110",
+     "reg": "0x023CD226"
+    }
+   ]
+  },
+  "0x0167": {
+   "name": "ACHIEVEMENT_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023AA1E0",
+     "reg": "0x023CD239"
+    }
+   ]
+  },
+  "0x0168": {
+   "name": "ACHIEVEMENT_COMPLETE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C34C0",
+     "reg": "0x023CD24C"
+    }
+   ]
+  },
+  "0x0169": {
+   "name": "EVENT_SERVER_AUTO_QUEST_CLEAR_REWARD_DATA",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CBC2"
+    },
+    {
+     "handler": "0x023A56F0",
+     "reg": "0x023CD51E"
+    }
+   ]
+  },
+  "0x016A": {
+   "name": "CREATE_GROUP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234EE30",
+     "reg": "0x0237CBD5"
+    }
+   ]
+  },
+  "0x016B": {
+   "name": "INVITE_MEMBER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CBAF"
+    }
+   ]
+  },
+  "0x016C": {
+   "name": "INVITE_MEMBER_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234EE60",
+     "reg": "0x0237CBE8"
+    }
+   ]
+  },
+  "0x0171": {
+   "name": "EVENT_ALL_USER_GIFT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D910",
+     "reg": "0x023CD531"
+    }
+   ]
+  },
+  "0x0172": {
+   "name": "CHECK_PICK_UP_RANDOM_OPTION_ITEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0236EEF0",
+     "reg": "0x0237C310"
+    }
+   ]
+  },
+  "0x0175": {
+   "name": "MEGAPHONE_MSG_HYPER_LINK",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C0F0",
+     "reg": "0x02349F13"
+    }
+   ]
+  },
+  "0x0179": {
+   "name": "START_GIVE_ITEM_GROWTH_POWER_SYSTEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D5340",
+     "reg": "0x023E3139"
+    }
+   ]
+  },
+  "0x017A": {
+   "name": "PARTY_TELEPORT_STATUS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D1F0",
+     "reg": "0x023CD25F"
+    }
+   ]
+  },
+  "0x017B": {
+   "name": "AURA_TYPE_COOLTIME",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023AA760",
+     "reg": "0x023CD272"
+    }
+   ]
+  },
+  "0x017C": {
+   "name": "SHOW_EFFECT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023937B0",
+     "reg": "0x023986F8"
+    }
+   ]
+  },
+  "0x017D": {
+   "name": "SECURITY_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A5030",
+     "reg": "0x023CD285"
+    }
+   ]
+  },
+  "0x0182": {
+   "name": "ITEM_DICTIONARY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0238D630",
+     "reg": "0x0239870B"
+    }
+   ]
+  },
+  "0x0183": {
+   "name": "TOURNAMENT_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02369EA0",
+     "reg": "0x0237CC0E"
+    },
+    {
+     "handler": "0x02391470",
+     "reg": "0x0239871E"
+    }
+   ]
+  },
+  "0x0184": {
+   "name": "TOURNAMENT_MAP_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023807C0",
+     "reg": "0x02398731"
+    }
+   ]
+  },
+  "0x0186": {
+   "name": "REMAIN_GHOST_TIME",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237ECA0",
+     "reg": "0x02398744"
+    }
+   ]
+  },
+  "0x018B": {
+   "name": "ITEM_DICTIONARY_TOTAL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CBFB"
+    }
+   ]
+  },
+  "0x018D": {
+   "name": "SOCIAL_EVENT_REQUEST_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C230",
+     "reg": "0x0234A014"
+    }
+   ]
+  },
+  "0x018E": {
+   "name": "SOCIAL_EVENT_CHARAC_LOGIN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C120",
+     "reg": "0x0234A001"
+    }
+   ]
+  },
+  "0x018F": {
+   "name": "RESPONSE_SOCIAL_EVENT_MEMBER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CC21"
+    }
+   ]
+  },
+  "0x0190": {
+   "name": "SOCIAL_EVENT_SLOT_DEL_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CC34"
+    }
+   ]
+  },
+  "0x0192": {
+   "name": "LIMIT_NPC_BUY_ITEM_CHANGE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237ECB0",
+     "reg": "0x0239876A"
+    }
+   ]
+  },
+  "0x0194": {
+   "name": "LIMIT_NPC_BUY_ITEM_INFO_ALL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF800",
+     "reg": "0x023E31E4"
+    }
+   ]
+  },
+  "0x0195": {
+   "name": "CHRISTMAS_TREE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0236F330",
+     "reg": "0x0237C369"
+    }
+   ]
+  },
+  "0x0198": {
+   "name": "SOCIAL_EVENT_SEVER_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234EE80",
+     "reg": "0x0237CC47"
+    }
+   ]
+  },
+  "0x019C": {
+   "name": "EMOTICON_CONF_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234EED0",
+     "reg": "0x0237CC5A"
+    }
+   ]
+  },
+  "0x019D": {
+   "name": "BOOSTER_GAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234F1A0",
+     "reg": "0x0237CC6D"
+    }
+   ]
+  },
+  "0x01A0": {
+   "name": "MANAGE_LEVEL_UP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02371A30",
+     "reg": "0x0237CC93"
+    },
+    {
+     "handler": "0x023CF5E0",
+     "reg": "0x023E314C"
+    }
+   ]
+  },
+  "0x01A1": {
+   "name": "INFORM_NOTICE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023673C0",
+     "reg": "0x0237CC80"
+    },
+    {
+     "handler": "0x023CF6A0",
+     "reg": "0x023E3172"
+    }
+   ]
+  },
+  "0x01A2": {
+   "name": "VERIFY_PVP_LAG_USER",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0235BFF0",
+     "reg": "0x0237CCA6"
+    },
+    {
+     "handler": "0x023A5140",
+     "reg": "0x023CD298"
+    }
+   ]
+  },
+  "0x01A3": {
+   "name": "PVP_LAG_USER_PENALTY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD2AB"
+    }
+   ]
+  },
+  "0x01A4": {
+   "name": "GM_CHECK_LAG_OCCUR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD2BE"
+    }
+   ]
+  },
+  "0x01A5": {
+   "name": "GM_CHECK_LAG_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023E3185"
+    }
+   ]
+  },
+  "0x01A6": {
+   "name": "GM_CHECK_KICK_OUT_ROOM_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D2C0",
+     "reg": "0x023CD330"
+    }
+   ]
+  },
+  "0x01A8": {
+   "name": "RESET_CRANE_NEED_MATERIAL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234F530",
+     "reg": "0x0237CCB9"
+    }
+   ]
+  },
+  "0x01A9": {
+   "name": "PC_ROOM_PLAY_TIME",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D270",
+     "reg": "0x023CD2D1"
+    }
+   ]
+  },
+  "0x01AA": {
+   "name": "SKILL_INIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235C610",
+     "reg": "0x0237CCCC"
+    }
+   ]
+  },
+  "0x01AB": {
+   "name": "PC_ROOM_RERENT_ITEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A6440",
+     "reg": "0x023CD2E4"
+    }
+   ]
+  },
+  "0x01AD": {
+   "name": "SERIAROOM_DECO_EVENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02349F26"
+    }
+   ]
+  },
+  "0x01B2": {
+   "name": "BLUE_MARBLE_CLEAR_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234F540",
+     "reg": "0x0237CCDF"
+    }
+   ]
+  },
+  "0x01B6": {
+   "name": "DYNAMIC_SCRIPT_RELOADING",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A54C0",
+     "reg": "0x023CD30A"
+    }
+   ]
+  },
+  "0x01B8": {
+   "name": "NEW_ACCOUNT_USER_EVENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF640",
+     "reg": "0x023E315F"
+    }
+   ]
+  },
+  "0x01BB": {
+   "name": "GROWTH_WEAPON_UESR_GIFT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233B400",
+     "reg": "0x0233B660"
+    }
+   ]
+  },
+  "0x01BE": {
+   "name": "HORROR_BONUSCERA_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D2A0",
+     "reg": "0x023CD31D"
+    }
+   ]
+  },
+  "0x01BF": {
+   "name": "RETURN_USER_LOGIN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02391A40",
+     "reg": "0x0239877D"
+    }
+   ]
+  },
+  "0x01C5": {
+   "name": "BINGO_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234F7B0",
+     "reg": "0x0237CCF2"
+    }
+   ]
+  },
+  "0x01C6": {
+   "name": "BINGO_MARK",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239C200",
+     "reg": "0x023CCD8C"
+    }
+   ]
+  },
+  "0x01C8": {
+   "name": "DUAL_RAID_PARTY_GROUP_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234F860",
+     "reg": "0x0237CD05"
+    },
+    {
+     "handler": "0x0239D420",
+     "reg": "0x023CD3C8"
+    }
+   ]
+  },
+  "0x01C9": {
+   "name": "MULTIBOX_FAIL_CNT_OVER",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02333550",
+     "reg": "0x0233B63A"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD3DB"
+    }
+   ]
+  },
+  "0x01CA": {
+   "name": "START_SCRIPT_RELOAD",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02333590",
+     "reg": "0x0233B64D"
+    },
+    {
+     "handler": "0x023B2090",
+     "reg": "0x023CD3EE"
+    }
+   ]
+  },
+  "0x01D1": {
+   "name": "MOVE_DUAL_RAID_BOSS_DUNGEON",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234F8B0",
+     "reg": "0x0237CD18"
+    }
+   ]
+  },
+  "0x01D4": {
+   "name": "DUAL_RAID_DUNGEON_RESULT_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02393A60",
+     "reg": "0x023988AD"
+    }
+   ]
+  },
+  "0x01D5": {
+   "name": "REWARD_ITEMS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023988C0"
+    }
+   ]
+  },
+  "0x01D6": {
+   "name": "ENTER_RACING_DUNGEON",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F150",
+     "reg": "0x0239890C"
+    }
+   ]
+  },
+  "0x01D7": {
+   "name": "ENTER_RACING_DUNGEON_FAIL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F070",
+     "reg": "0x023988D3"
+    }
+   ]
+  },
+  "0x01D8": {
+   "name": "RACING_DUNGEON_GOAL_IN_PLAYER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F0D0",
+     "reg": "0x023988E6"
+    }
+   ]
+  },
+  "0x01D9": {
+   "name": "RACING_DUNGEON_PLAY_RESULT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F130",
+     "reg": "0x023988F9"
+    }
+   ]
+  },
+  "0x01DB": {
+   "name": "DUAL_RAID_DUNGEON_READY_COMPLETE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234F940",
+     "reg": "0x0237CD2B"
+    },
+    {
+     "handler": "0x0239D340",
+     "reg": "0x023CD343"
+    }
+   ]
+  },
+  "0x01DC": {
+   "name": "GET_ITEMBOX",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239FAB0",
+     "reg": "0x023CD356"
+    }
+   ]
+  },
+  "0x01E0": {
+   "name": "MONSTER_MOVE_SYSTEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CC420",
+     "reg": "0x023CD43A"
+    }
+   ]
+  },
+  "0x01E1": {
+   "name": "GROWTH_ITEM_RENEW_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A6A60",
+     "reg": "0x023CD44D"
+    }
+   ]
+  },
+  "0x01EB": {
+   "name": "USER_FATIGUE_ACCELERATION_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D490",
+     "reg": "0x023CD460"
+    }
+   ]
+  },
+  "0x01F6": {
+   "name": "DNF_VIP_SERVICE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C65D0",
+     "reg": "0x023CD499"
+    }
+   ]
+  },
+  "0x01F7": {
+   "name": "SERVER_NOTICE_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B22F0",
+     "reg": "0x023CD4AC"
+    }
+   ]
+  },
+  "0x01FD": {
+   "name": "INTEGRATE_PVP_TIMEOUT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234D2E0",
+     "reg": "0x0237C599"
+    }
+   ]
+  },
+  "0x01FE": {
+   "name": "INTEGRATE_MATCHING_USER_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02333690",
+     "reg": "0x0233B683"
+    }
+   ]
+  },
+  "0x0207": {
+   "name": "UPGRADE_ROOM_PUT_UP_ITEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234FC30",
+     "reg": "0x0237CDC3"
+    }
+   ]
+  },
+  "0x020F": {
+   "name": "UPGRADE_ROOM_MASTER_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C69E0",
+     "reg": "0x023CD4BF"
+    }
+   ]
+  },
+  "0x0210": {
+   "name": "SPECIFIC_MONSTER_APPEAR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02337540",
+     "reg": "0x0233B777"
+    }
+   ]
+  },
+  "0x0211": {
+   "name": "FREE_UPGRADE_AVAILABLE_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234FA20",
+     "reg": "0x0237CD77"
+    }
+   ]
+  },
+  "0x0212": {
+   "name": "WRONG_PUNISH_USER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234FBB0",
+     "reg": "0x0237CD8A"
+    }
+   ]
+  },
+  "0x0213": {
+   "name": "EVENT_SLOT_MARK",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CD9D"
+    },
+    {
+     "handler": "0x0237F180",
+     "reg": "0x02398932"
+    }
+   ]
+  },
+  "0x0214": {
+   "name": "DUNGEON_SYSTEM_MESSAGE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234FBF0",
+     "reg": "0x0237CDB0"
+    },
+    {
+     "handler": "0x023CF130",
+     "reg": "0x023E3009"
+    }
+   ]
+  },
+  "0x0215": {
+   "name": "VILLAGE_ATTACKED_MY_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CFC40",
+     "reg": "0x023E32B5"
+    }
+   ]
+  },
+  "0x0219": {
+   "name": "EXP_KEEPING_AMOUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B1890",
+     "reg": "0x023CD2F7"
+    }
+   ]
+  },
+  "0x021A": {
+   "name": "UPDATE_MILEAGE_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023DA6E0",
+     "reg": "0x023E328F"
+    }
+   ]
+  },
+  "0x021B": {
+   "name": "CREATE_EXPERT_JOB_STORE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CFC30",
+     "reg": "0x023E32A2"
+    }
+   ]
+  },
+  "0x021D": {
+   "name": "AUCTIONPOINT_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C7CB0",
+     "reg": "0x023CD544"
+    }
+   ]
+  },
+  "0x0220": {
+   "name": "UPDATE_CARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023DA980",
+     "reg": "0x023E32C8"
+    }
+   ]
+  },
+  "0x0221": {
+   "name": "UPDATE_EXPERT_JOB_STORE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D940",
+     "reg": "0x023CD57D"
+    }
+   ]
+  },
+  "0x0223": {
+   "name": "STRONGEST_PVP_MEMBER_CHANNELINFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02394E80",
+     "reg": "0x02398945"
+    }
+   ]
+  },
+  "0x0225": {
+   "name": "TERA_PIECE_CLEAR_TIME_RANK_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023DCDB0",
+     "reg": "0x023E32DB"
+    }
+   ]
+  },
+  "0x0226": {
+   "name": "CONDITION_PASS_GATE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0200",
+     "reg": "0x023CD590"
+    }
+   ]
+  },
+  "0x022A": {
+   "name": "CARD_BIND_UPGRADE_DAY_EVENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CFD00",
+     "reg": "0x023E32EE"
+    }
+   ]
+  },
+  "0x022B": {
+   "name": "GIVE_FIGHT_DOLL_TICKET",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CDD6"
+    },
+    {
+     "handler": "0x023AAC40",
+     "reg": "0x023CD401"
+    }
+   ]
+  },
+  "0x022C": {
+   "name": "FIGHT_DOLL_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D430",
+     "reg": "0x023CD414"
+    }
+   ]
+  },
+  "0x022D": {
+   "name": "GAUGE_OBJECT_BAR_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02383A60",
+     "reg": "0x02398958"
+    }
+   ]
+  },
+  "0x022E": {
+   "name": "UPDATE_GOLD_ONLY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02383BA0",
+     "reg": "0x0239896B"
+    }
+   ]
+  },
+  "0x022F": {
+   "name": "MINIMAP_ICON_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D59B0",
+     "reg": "0x023E3301"
+    }
+   ]
+  },
+  "0x0232": {
+   "name": "PCROOM_TIME_POINT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B23F0",
+     "reg": "0x023CD5A3"
+    }
+   ]
+  },
+  "0x0233": {
+   "name": "AVATAR_SPEC_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237B930",
+     "reg": "0x0237BE24"
+    }
+   ]
+  },
+  "0x0234": {
+   "name": "ACCOUNT_MATERIAL_STORAGE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239BC90",
+     "reg": "0x023CCC4B"
+    }
+   ]
+  },
+  "0x0235": {
+   "name": "DURING_LOGIN_TIME_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234A660",
+     "reg": "0x0237BE37"
+    }
+   ]
+  },
+  "0x0236": {
+   "name": "MYBID_LEGENDARY_AUCTION",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234A7F0",
+     "reg": "0x0237BE4A"
+    },
+    {
+     "handler": "0x0239DA40",
+     "reg": "0x023CD5B6"
+    }
+   ]
+  },
+  "0x0237": {
+   "name": "RETURN_USER_REWARD_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023891E0",
+     "reg": "0x0239897E"
+    }
+   ]
+  },
+  "0x023B": {
+   "name": "PVP_STRONGEST_RELAY_TIME",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CFD20",
+     "reg": "0x023E333A"
+    }
+   ]
+  },
+  "0x023D": {
+   "name": "EVENT_GIFT_AVAILABILITY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A58A0",
+     "reg": "0x023CD615"
+    }
+   ]
+  },
+  "0x023E": {
+   "name": "CREATABLE_HARDCORE_CHARAC",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023AAF10",
+     "reg": "0x023CD628"
+    }
+   ]
+  },
+  "0x0244": {
+   "name": "UPDATE_NEW_DAILY_PVP_MISSION",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0060",
+     "reg": "0x023E334D"
+    }
+   ]
+  },
+  "0x0245": {
+   "name": "SEND_DECK_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D5CA0",
+     "reg": "0x023E3360"
+    }
+   ]
+  },
+  "0x0246": {
+   "name": "HARDCORE_STATUE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02389390",
+     "reg": "0x023989A4"
+    }
+   ]
+  },
+  "0x0247": {
+   "name": "RAID_DO_BEHAVIOR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F210",
+     "reg": "0x023989B7"
+    }
+   ]
+  },
+  "0x0248": {
+   "name": "RAID_SET_SYMBOL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02389A10",
+     "reg": "0x023989CA"
+    }
+   ]
+  },
+  "0x0249": {
+   "name": "RAID_DUNGEON_PARTICIPATION_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F2C0",
+     "reg": "0x023989DD"
+    }
+   ]
+  },
+  "0x024A": {
+   "name": "RAID_DUNGEON_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02380E70",
+     "reg": "0x023989F0"
+    }
+   ]
+  },
+  "0x024B": {
+   "name": "RAID_CHANGE_DUNGEON_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02396DE0",
+     "reg": "0x02398A03"
+    }
+   ]
+  },
+  "0x024C": {
+   "name": "RAID_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F390",
+     "reg": "0x02398A16"
+    }
+   ]
+  },
+  "0x024D": {
+   "name": "RAID_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F420",
+     "reg": "0x02398A3C"
+    }
+   ]
+  },
+  "0x024E": {
+   "name": "RAID_MEMBER_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CAE20",
+     "reg": "0x023CC921"
+    }
+   ]
+  },
+  "0x024F": {
+   "name": "RAID_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C8260",
+     "reg": "0x023CC934"
+    }
+   ]
+  },
+  "0x0250": {
+   "name": "RAID_MODIFY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A1070",
+     "reg": "0x023CC947"
+    }
+   ]
+  },
+  "0x0251": {
+   "name": "RAID_WAITING_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A12D0",
+     "reg": "0x023CC95A"
+    }
+   ]
+  },
+  "0x0252": {
+   "name": "RAID_WAITING_MODIFY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023AD140",
+     "reg": "0x023CC96D"
+    }
+   ]
+  },
+  "0x0254": {
+   "name": "START_RAID",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02386120",
+     "reg": "0x02398A4F"
+    }
+   ]
+  },
+  "0x0255": {
+   "name": "RAID_SET_TIMER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F350",
+     "reg": "0x02398A29"
+    }
+   ]
+  },
+  "0x0256": {
+   "name": "RAID_REMAIN_TIME",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234FD90",
+     "reg": "0x0237CE62"
+    },
+    {
+     "handler": "0x0239B460",
+     "reg": "0x023CC980"
+    }
+   ]
+  },
+  "0x0257": {
+   "name": "RAID_ENTRY_COST_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02367800",
+     "reg": "0x0237CE75"
+    },
+    {
+     "handler": "0x023A7220",
+     "reg": "0x023CD6D3"
+    }
+   ]
+  },
+  "0x0258": {
+   "name": "RAID_MOVIE_SKIP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CA1B0",
+     "reg": "0x023CD6AD"
+    }
+   ]
+  },
+  "0x0259": {
+   "name": "RAID_REWARD_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234FE60",
+     "reg": "0x0237CE88"
+    },
+    {
+     "handler": "0x023B2A20",
+     "reg": "0x023CD6C0"
+    }
+   ]
+  },
+  "0x025A": {
+   "name": "RAID_RESULT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239DC70",
+     "reg": "0x023CD6F9"
+    }
+   ]
+  },
+  "0x025B": {
+   "name": "SEQUENTIAL_DUNGEON_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F460",
+     "reg": "0x02398A62"
+    }
+   ]
+  },
+  "0x025D": {
+   "name": "RESTRICTION_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CEAE"
+    }
+   ]
+  },
+  "0x025E": {
+   "name": "STAR_MARKETING_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CEC1"
+    }
+   ]
+  },
+  "0x0261": {
+   "name": "PVP_SEASON_WARM_UP_FINISH",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239B9F0",
+     "reg": "0x023CD63B"
+    }
+   ]
+  },
+  "0x0262": {
+   "name": "PVP_COLOSSEUM_CONTEXT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B6E80",
+     "reg": "0x023CD64E"
+    }
+   ]
+  },
+  "0x0263": {
+   "name": "PVP_COLOSSEUM_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350080",
+     "reg": "0x0237CE9B"
+    }
+   ]
+  },
+  "0x0264": {
+   "name": "DUNGEON_FEVER_TIME",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023383B0",
+     "reg": "0x0233B7D6"
+    },
+    {
+     "handler": "0x0239DC40",
+     "reg": "0x023CD69A"
+    }
+   ]
+  },
+  "0x0265": {
+   "name": "PVP_DISCONNECT_NOTI",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02389560",
+     "reg": "0x02398A75"
+    }
+   ]
+  },
+  "0x0266": {
+   "name": "MISSION_CAPTURE_OBJECT_START",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023896B0",
+     "reg": "0x02398A88"
+    }
+   ]
+  },
+  "0x026A": {
+   "name": "CHARAC_REWARD_AS_LEVEL_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02335520",
+     "reg": "0x0233B78A"
+    }
+   ]
+  },
+  "0x026B": {
+   "name": "GROWTYPE_EXPERIENCE_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023377F0",
+     "reg": "0x0233B79D"
+    }
+   ]
+  },
+  "0x026C": {
+   "name": "HOLIDAY_CERA_EVENT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BF00",
+     "reg": "0x0233B7B0"
+    },
+    {
+     "handler": "0x03BD1700",
+     "reg": "0x023E3386"
+    }
+   ]
+  },
+  "0x026F": {
+   "name": "LEVEL_UP_EVENT_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0233B7C3"
+    },
+    {
+     "handler": "0x0239E440",
+     "reg": "0x023CD803"
+    }
+   ]
+  },
+  "0x0270": {
+   "name": "LEVEL_AIMING_EVENT_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233C000",
+     "reg": "0x02349ECA"
+    },
+    {
+     "handler": "0x0239E2B0",
+     "reg": "0x023CD829"
+    }
+   ]
+  },
+  "0x0271": {
+   "name": "ILLUSION_UPGRADE_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E3A0",
+     "reg": "0x023CD83C"
+    }
+   ]
+  },
+  "0x0272": {
+   "name": "ILLUSION_UPGRADE_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02342BC0",
+     "reg": "0x02349EA4"
+    },
+    {
+     "handler": "0x023A0330",
+     "reg": "0x023CD6E6"
+    }
+   ]
+  },
+  "0x0273": {
+   "name": "CLEAR_RAID_BUFF",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233BFB0",
+     "reg": "0x02349EB7"
+    },
+    {
+     "handler": "0x0239DD70",
+     "reg": "0x023CD77E"
+    }
+   ]
+  },
+  "0x0275": {
+   "name": "MINIGAME_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02398AC1"
+    }
+   ]
+  },
+  "0x0277": {
+   "name": "DYNAMIC_MATERIAL_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F5B0",
+     "reg": "0x02398AD4"
+    }
+   ]
+  },
+  "0x0278": {
+   "name": "CRACK_OF_DIMENSION",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E190",
+     "reg": "0x023CD7B7"
+    }
+   ]
+  },
+  "0x0279": {
+   "name": "CRACK_DAILY_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023501D0",
+     "reg": "0x0237CED4"
+    },
+    {
+     "handler": "0x02397520",
+     "reg": "0x02398AE7"
+    }
+   ]
+  },
+  "0x027A": {
+   "name": "RAID_BUFF_SYSTEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02397850",
+     "reg": "0x02398AFA"
+    }
+   ]
+  },
+  "0x027B": {
+   "name": "RAID_MONSTER_HP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0233B7E9"
+    }
+   ]
+  },
+  "0x027C": {
+   "name": "PCROOM_ATTENDANCE_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C060",
+     "reg": "0x02349EDD"
+    }
+   ]
+  },
+  "0x027F": {
+   "name": "EVENT_NPC_DYNAMIC_DISPLAY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C280",
+     "reg": "0x0234A027"
+    }
+   ]
+  },
+  "0x0282": {
+   "name": "LINKED_DUNGEON_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237BF2F"
+    },
+    {
+     "handler": "0x02380F30",
+     "reg": "0x02398B0D"
+    }
+   ]
+  },
+  "0x0285": {
+   "name": "PAYBACK_CHARAC_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02343B30",
+     "reg": "0x0234A03A"
+    }
+   ]
+  },
+  "0x0286": {
+   "name": "DAILY_CHALLENGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023501E0",
+     "reg": "0x0237CEE7"
+    }
+   ]
+  },
+  "0x028A": {
+   "name": "RAID_INOUT_SYSTEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B3860",
+     "reg": "0x023CD7CA"
+    }
+   ]
+  },
+  "0x028C": {
+   "name": "USE_COIN_LIMIT_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D74E0",
+     "reg": "0x023E33BF"
+    }
+   ]
+  },
+  "0x028F": {
+   "name": "ITEMTRADE_REG_ITEM_FINISH",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D03A0",
+     "reg": "0x023E33AC"
+    }
+   ]
+  },
+  "0x0290": {
+   "name": "DUNGEON_COUNTING_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E1D0",
+     "reg": "0x023CD7DD"
+    }
+   ]
+  },
+  "0x0291": {
+   "name": "DUNGEON_VISIT_MAZE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C330",
+     "reg": "0x0234A04D"
+    }
+   ]
+  },
+  "0x0292": {
+   "name": "ENTRY_PARTY_WAIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C3E0",
+     "reg": "0x0234A060"
+    }
+   ]
+  },
+  "0x0293": {
+   "name": "ENTRY_INTO_PARTY_FINISH",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0234A10B"
+    }
+   ]
+  },
+  "0x0294": {
+   "name": "ENTRY_INTO_PARTY_UPDATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02344BA0",
+     "reg": "0x0234A0E5"
+    }
+   ]
+  },
+  "0x0298": {
+   "name": "REAL_ESTATE_USER_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02343D80",
+     "reg": "0x0234A073"
+    }
+   ]
+  },
+  "0x0299": {
+   "name": "REAL_ESTATE_MEMBER_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02344640",
+     "reg": "0x0234A086"
+    }
+   ]
+  },
+  "0x029A": {
+   "name": "REAL_ESTATE_MAP_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023441F0",
+     "reg": "0x0234A0AC"
+    }
+   ]
+  },
+  "0x029B": {
+   "name": "REAL_ESTATE_REMAIN_TIME",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023449F0",
+     "reg": "0x0234A099"
+    }
+   ]
+  },
+  "0x029C": {
+   "name": "REAL_ESTATE_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02344410",
+     "reg": "0x0234A0BF"
+    }
+   ]
+  },
+  "0x029D": {
+   "name": "REAL_ESTATE_USER_SCORE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C400",
+     "reg": "0x0234A0D2"
+    }
+   ]
+  },
+  "0x029E": {
+   "name": "PCROOM_CHOICE_AND_FOCUS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233CF90",
+     "reg": "0x0234A29A"
+    }
+   ]
+  },
+  "0x02A0": {
+   "name": "SHOP_PURCHASE_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D03B0",
+     "reg": "0x023E33D2"
+    }
+   ]
+  },
+  "0x02A2": {
+   "name": "UDP_PACKET_COLLECT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E270",
+     "reg": "0x023CD7F0"
+    }
+   ]
+  },
+  "0x02A7": {
+   "name": "HELL_PARTY_MONSTER_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F5E0",
+     "reg": "0x02398B20"
+    }
+   ]
+  },
+  "0x02AD": {
+   "name": "REQUEST_GUILD_CREATE_PERMIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF470",
+     "reg": "0x023E3100"
+    }
+   ]
+  },
+  "0x02AE": {
+   "name": "REPLY_GUILD_CREATE_PERMIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF3A0",
+     "reg": "0x023E30ED"
+    }
+   ]
+  },
+  "0x02AF": {
+   "name": "CANCEL_GUILD_CREATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF570",
+     "reg": "0x023E3113"
+    }
+   ]
+  },
+  "0x02B1": {
+   "name": "TERRITORY_COMBAT_RESPAWN",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02340F30",
+     "reg": "0x0234A16A"
+    },
+    {
+     "handler": "0x02380F90",
+     "reg": "0x02398B46"
+    }
+   ]
+  },
+  "0x02B2": {
+   "name": "TERRITORY_COMBAT_SYMBOL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0238CBF0",
+     "reg": "0x02398B33"
+    }
+   ]
+  },
+  "0x02B3": {
+   "name": "TERRITORY_COMBAT_SKILL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02336C90",
+     "reg": "0x0233B7FC"
+    }
+   ]
+  },
+  "0x02B4": {
+   "name": "TERRITORY_COMBAT_ENTRY_DUNGEON_WAIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233B8F0",
+     "reg": "0x02349CB1"
+    }
+   ]
+  },
+  "0x02B5": {
+   "name": "TERRITORY_COMBAT_HP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023386E0",
+     "reg": "0x0233B80F"
+    }
+   ]
+  },
+  "0x02BF": {
+   "name": "STORY_BOOK_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E5B0",
+     "reg": "0x023CD816"
+    }
+   ]
+  },
+  "0x02C0": {
+   "name": "RETURN_USER_WEB_EVENT_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C450",
+     "reg": "0x0234A131"
+    }
+   ]
+  },
+  "0x02C2": {
+   "name": "CASH_SHOP_PURCHASE_LIMIT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E6D0",
+     "reg": "0x023CD84F"
+    }
+   ]
+  },
+  "0x02C6": {
+   "name": "REQUEST_SCENE_STREAM_REPLAY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B1600",
+     "reg": "0x023CD1B4"
+    }
+   ]
+  },
+  "0x02C7": {
+   "name": "RESPONSE_SCENE_STREAM_REPLAY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B1740",
+     "reg": "0x023CD1C7"
+    }
+   ]
+  },
+  "0x02C9": {
+   "name": "GUILD_CHARAC_EXPAND_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233DB60",
+     "reg": "0x0234A144"
+    }
+   ]
+  },
+  "0x02CA": {
+   "name": "TERRITORY_COMBAT_DECLARATION_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233DBC0",
+     "reg": "0x0234A157"
+    },
+    {
+     "handler": "0x023E1DC0",
+     "reg": "0x023E33E5"
+    }
+   ]
+  },
+  "0x02CB": {
+   "name": "TERRITORY_COMBAT_INDIRECT_PART_STATUS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350220",
+     "reg": "0x0237CF59"
+    }
+   ]
+  },
+  "0x02CE": {
+   "name": "SERVER_CHARACTER_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CE120",
+     "reg": "0x023E33F8"
+    }
+   ]
+  },
+  "0x02CF": {
+   "name": "HIDDEN_MISSION_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0D50",
+     "reg": "0x023E340B"
+    }
+   ]
+  },
+  "0x02D0": {
+   "name": "DEVELOPER_CT_EVENT_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0233B822"
+    },
+    {
+     "handler": "0x0239F400",
+     "reg": "0x023CDC51"
+    }
+   ]
+  },
+  "0x02D1": {
+   "name": "RETURN_USERCAMP_EVENT_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02333810",
+     "reg": "0x0233B835"
+    },
+    {
+     "handler": "0x0239F3A0",
+     "reg": "0x023CDC3E"
+    }
+   ]
+  },
+  "0x02D6": {
+   "name": "TCB_EVENT_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D03C0",
+     "reg": "0x023E341E"
+    }
+   ]
+  },
+  "0x02D7": {
+   "name": "ATTEND_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023DE750",
+     "reg": "0x023E3431"
+    }
+   ]
+  },
+  "0x02DB": {
+   "name": "YUT_THROW_RESULT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0400",
+     "reg": "0x023E3444"
+    }
+   ]
+  },
+  "0x02E1": {
+   "name": "WARROOM_REWARD_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E810",
+     "reg": "0x023CD875"
+    }
+   ]
+  },
+  "0x02E3": {
+   "name": "TERRITORY_COMBAT_STATUS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234EB40",
+     "reg": "0x0237CA20"
+    }
+   ]
+  },
+  "0x02E4": {
+   "name": "COMMON_STRUCT_SERIALIZE_SAMPLE_EX_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234EBA0",
+     "reg": "0x0237CA33"
+    }
+   ]
+  },
+  "0x02E5": {
+   "name": "GUILD_DUNGEON_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0234EBF0",
+     "reg": "0x0237C9FA"
+    },
+    {
+     "handler": "0x023D0430",
+     "reg": "0x023E3457"
+    }
+   ]
+  },
+  "0x02E6": {
+   "name": "GUILD_DUNGEON_REPEAT_BONUS_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234ED30",
+     "reg": "0x0237CA0D"
+    }
+   ]
+  },
+  "0x02E8": {
+   "name": "EPIC_PIECE_EXCHANGE_NPC",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02367DF0",
+     "reg": "0x0237CA46"
+    }
+   ]
+  },
+  "0x02E9": {
+   "name": "EPIC_PIECE_EXCHANGE_METERIAL_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02368040",
+     "reg": "0x0237CA59"
+    }
+   ]
+  },
+  "0x02EA": {
+   "name": "RAID_OTHER_CHANNEL_WAITING_MODIFY",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02344D10",
+     "reg": "0x0234A17D"
+    },
+    {
+     "handler": "0x023A07B0",
+     "reg": "0x023CD888"
+    }
+   ]
+  },
+  "0x02EB": {
+   "name": "RAID_OTHER_CHANNEL_WAITING_LIST",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023536E0",
+     "reg": "0x0237CA6C"
+    },
+    {
+     "handler": "0x0237F680",
+     "reg": "0x02398B59"
+    }
+   ]
+  },
+  "0x02EC": {
+   "name": "RAID_OTHER_CHANNEL_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350430",
+     "reg": "0x0237CA7F"
+    }
+   ]
+  },
+  "0x02ED": {
+   "name": "RAID_OTHER_CHANNEL_USERINFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350480",
+     "reg": "0x0237CA92"
+    }
+   ]
+  },
+  "0x02EE": {
+   "name": "RAID_OTHER_CHANNEL_REQUEST_JOIN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D6490",
+     "reg": "0x023E3515"
+    }
+   ]
+  },
+  "0x02EF": {
+   "name": "RAID_OTHER_CHANNEL_RESPONSE_JOIN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D6850",
+     "reg": "0x023E3528"
+    }
+   ]
+  },
+  "0x02F0": {
+   "name": "RAID_RECENT_FRIEND_LOGIN_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D1340",
+     "reg": "0x023E353B"
+    }
+   ]
+  },
+  "0x02F1": {
+   "name": "RAID_OTHER_CHANNEL_CHARAC_NAME_CHANGE_LOG",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02350360",
+     "reg": "0x0237CF6C"
+    },
+    {
+     "handler": "0x023D05F0",
+     "reg": "0x023E354E"
+    }
+   ]
+  },
+  "0x02F2": {
+   "name": "RAID_OTHER_CHANNEL_USER_TITLE_BOOK",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CAA5"
+    },
+    {
+     "handler": "0x023AD4D0",
+     "reg": "0x023CC993"
+    }
+   ]
+  },
+  "0x02F3": {
+   "name": "RAID_OTHER_CHANNEL_USER_PVP_SCORE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CAB8"
+    },
+    {
+     "handler": "0x023AD910",
+     "reg": "0x023CC9B9"
+    }
+   ]
+  },
+  "0x02F4": {
+   "name": "RAID_MEMBER_CHANGE_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CACB"
+    },
+    {
+     "handler": "0x023CAEF0",
+     "reg": "0x023CC9A6"
+    }
+   ]
+  },
+  "0x02F5": {
+   "name": "RAID_MEMBERS_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CADE"
+    }
+   ]
+  },
+  "0x02F6": {
+   "name": "RAID_USER_MOVE_CHANNEL_FAIL",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CAF1"
+    },
+    {
+     "handler": "0x023D5FB0",
+     "reg": "0x023E346A"
+    }
+   ]
+  },
+  "0x02F7": {
+   "name": "CHARAC_DUNGEON_LICENSE_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CB04"
+    },
+    {
+     "handler": "0x023D11A0",
+     "reg": "0x023E347D"
+    }
+   ]
+  },
+  "0x02F8": {
+   "name": "LICENSE_DUNGEON_DAY_INDEX_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CB17"
+    }
+   ]
+  },
+  "0x02F9": {
+   "name": "LICENSE_DUNGEON_CLEAR_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02363410",
+     "reg": "0x0237CB76"
+    }
+   ]
+  },
+  "0x02FA": {
+   "name": "LICENSE_DUNGEON_SHOT_COUNT_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02368510",
+     "reg": "0x0237CB89"
+    },
+    {
+     "handler": "0x023DEA00",
+     "reg": "0x023E3490"
+    }
+   ]
+  },
+  "0x02FB": {
+   "name": "LICENSE_DUNGEON_INCOUNT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CB63"
+    }
+   ]
+  },
+  "0x02FC": {
+   "name": "ANCIENT_GATE_VALUE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CB2A"
+    },
+    {
+     "handler": "0x023B5840",
+     "reg": "0x023CC9CC"
+    }
+   ]
+  },
+  "0x02FD": {
+   "name": "PCROOM_FREE_VENDING_MACHINE_EVENT_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CB3D"
+    },
+    {
+     "handler": "0x023ADD80",
+     "reg": "0x023CC9DF"
+    }
+   ]
+  },
+  "0x02FE": {
+   "name": "LUKE_RAID_FIRST_PHASE_STATUS_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CB50"
+    },
+    {
+     "handler": "0x023A18C0",
+     "reg": "0x023CC9F2"
+    }
+   ]
+  },
+  "0x0304": {
+   "name": "COLLECT_USERINFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A5900",
+     "reg": "0x023CD8C1"
+    }
+   ]
+  },
+  "0x0305": {
+   "name": "AGITWAR_UPDATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02368450",
+     "reg": "0x0237CF7F"
+    }
+   ]
+  },
+  "0x0306": {
+   "name": "AGITWAR_UPDATE_BUILDING_UPGRADE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EBD0",
+     "reg": "0x023CD9CB"
+    }
+   ]
+  },
+  "0x0307": {
+   "name": "AGITWAR_MATCHING",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EC50",
+     "reg": "0x023CD9DE"
+    }
+   ]
+  },
+  "0x0308": {
+   "name": "AGITWAR_MATCHING_WAIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F970",
+     "reg": "0x02398B6C"
+    }
+   ]
+  },
+  "0x0309": {
+   "name": "AGITWAR_MATCHING_CANCEL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02333870",
+     "reg": "0x0233B848"
+    }
+   ]
+  },
+  "0x030A": {
+   "name": "DUNGEON_LIMIT_TIME",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02350560",
+     "reg": "0x0237CF92"
+    },
+    {
+     "handler": "0x0239ED80",
+     "reg": "0x023CDA04"
+    }
+   ]
+  },
+  "0x030B": {
+   "name": "DUNGEON_LIMIT_TIME_FAIL",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02368740",
+     "reg": "0x0237CFA5"
+    }
+   ]
+  },
+  "0x030C": {
+   "name": "AGITWAR_WINPOINT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350540",
+     "reg": "0x0237D004"
+    }
+   ]
+  },
+  "0x030D": {
+   "name": "ITEM_AVERAGE_PRICE_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023688D0",
+     "reg": "0x0237CFB8"
+    }
+   ]
+  },
+  "0x030E": {
+   "name": "HELL_PARTY_CLEAR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350660",
+     "reg": "0x0237CFCB"
+    }
+   ]
+  },
+  "0x030F": {
+   "name": "USE_BINGO_BOX_RESULT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023506E0",
+     "reg": "0x0237CFDE"
+    }
+   ]
+  },
+  "0x0310": {
+   "name": "PROPER_DUNGEON_EVENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350540",
+     "reg": "0x0237D017"
+    }
+   ]
+  },
+  "0x0311": {
+   "name": "ACCOUNT_ACHIEVEMENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F7D0",
+     "reg": "0x02398B92"
+    }
+   ]
+  },
+  "0x0312": {
+   "name": "CREATE_CHARAC_FIRST_LOGIN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F890",
+     "reg": "0x02398BA5"
+    }
+   ]
+  },
+  "0x0313": {
+   "name": "SEASON_CHARAC_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023504E0",
+     "reg": "0x0237CB9C"
+    }
+   ]
+  },
+  "0x0314": {
+   "name": "ALEADY_RAID_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023508E0",
+     "reg": "0x0237D09C"
+    }
+   ]
+  },
+  "0x0315": {
+   "name": "ADVENTURER_MAKER_USER_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F740",
+     "reg": "0x02398B7F"
+    }
+   ]
+  },
+  "0x0318": {
+   "name": "PERFECT_ACCOUNT_ACHIEVEMENT_CLEAR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CE2F"
+    }
+   ]
+  },
+  "0x031A": {
+   "name": "PVP_TOTAL_MATCH_CHARACTER_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02368C20",
+     "reg": "0x0237D02A"
+    }
+   ]
+  },
+  "0x031B": {
+   "name": "PVP_TOTAL_MATCH_TEAM_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02350970",
+     "reg": "0x0237D03D"
+    },
+    {
+     "handler": "0x023D0550",
+     "reg": "0x023E34C9"
+    }
+   ]
+  },
+  "0x031C": {
+   "name": "PVP_TOTAL_MATCH_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02368D20",
+     "reg": "0x0237D050"
+    },
+    {
+     "handler": "0x0239EA30",
+     "reg": "0x023CD97F"
+    }
+   ]
+  },
+  "0x031D": {
+   "name": "PVP_TOTAL_MATCH_FIGHT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02379DC0",
+     "reg": "0x0237D063"
+    },
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x023CD96C"
+    }
+   ]
+  },
+  "0x031E": {
+   "name": "START_SET_PVP_TOTAL_MATCH_CHARAC_ORDER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02368A70",
+     "reg": "0x0237CFF1"
+    }
+   ]
+  },
+  "0x0322": {
+   "name": "PVP_TOTAL_MATCH_CHARAC_SKILL_COMMAND",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023509D0",
+     "reg": "0x0237D076"
+    },
+    {
+     "handler": "0x02397C70",
+     "reg": "0x02398BDE"
+    }
+   ]
+  },
+  "0x0323": {
+   "name": "PVP_TOTAL_MATCH_CHARAC_COMBO_SKILL",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0236A090",
+     "reg": "0x0237D089"
+    },
+    {
+     "handler": "0x023B3A00",
+     "reg": "0x023CD8FA"
+    }
+   ]
+  },
+  "0x0324": {
+   "name": "PVP_FREE_CLONE_AVATAR_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0900",
+     "reg": "0x023CD90D"
+    }
+   ]
+  },
+  "0x0325": {
+   "name": "AUTO_AVATAR_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B4700",
+     "reg": "0x023CD920"
+    }
+   ]
+  },
+  "0x0326": {
+   "name": "DIMENSION_GATE_ENTRANCE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A59E0",
+     "reg": "0x023CD8E7"
+    }
+   ]
+  },
+  "0x0327": {
+   "name": "RAID_MEMBERS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E9C0",
+     "reg": "0x023CD8D4"
+    }
+   ]
+  },
+  "0x032A": {
+   "name": "EVENT_DNFTREND_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023809D0",
+     "reg": "0x02398757"
+    }
+   ]
+  },
+  "0x032B": {
+   "name": "EVENT_DNFTREND_REWARD_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023AB480",
+     "reg": "0x023CD933"
+    }
+   ]
+  },
+  "0x032C": {
+   "name": "EVENT_DNFTREND_ALL_REWARD_STATE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237D0AF"
+    },
+    {
+     "handler": "0x02391E20",
+     "reg": "0x02398790"
+    }
+   ]
+  },
+  "0x032D": {
+   "name": "AUTO_USE_SPECIAL_BUFF_ITEM_USE_ITEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02368E40",
+     "reg": "0x0237D0D5"
+    }
+   ]
+  },
+  "0x032E": {
+   "name": "EVENT_TEN_MINUTE_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02369010",
+     "reg": "0x0237D0E8"
+    }
+   ]
+  },
+  "0x0334": {
+   "name": "START_BOSS_TOWER_MAP",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239B8A0",
+     "reg": "0x023CD946"
+    }
+   ]
+  },
+  "0x0335": {
+   "name": "BOSS_TOWER_STATE_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239B8F0",
+     "reg": "0x023CD959"
+    }
+   ]
+  },
+  "0x0336": {
+   "name": "BOSS_TOWER_STATE_EPLP",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023537D0",
+     "reg": "0x0237D0FB"
+    },
+    {
+     "handler": "0x0239EB00",
+     "reg": "0x023CD9A5"
+    }
+   ]
+  },
+  "0x0337": {
+   "name": "VICTORCHARAC_LOGIN",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02350A50",
+     "reg": "0x0237D10E"
+    },
+    {
+     "handler": "0x0239EB50",
+     "reg": "0x023CD9B8"
+    }
+   ]
+  },
+  "0x033B": {
+   "name": "CON_VALENTINE_EVENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02378750",
+     "reg": "0x0237D0C2"
+    }
+   ]
+  },
+  "0x033C": {
+   "name": "CERASHOP_BONUS_ITEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0236A2D0",
+     "reg": "0x0237D121"
+    }
+   ]
+  },
+  "0x033F": {
+   "name": "DAILYSCHEDULE_CONTENTS_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234B1C0",
+     "reg": "0x0237C0C7"
+    }
+   ]
+  },
+  "0x0340": {
+   "name": "SAFE_MODE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02350BB0",
+     "reg": "0x0237D134"
+    },
+    {
+     "handler": "0x023D63C0",
+     "reg": "0x023E34DC"
+    }
+   ]
+  },
+  "0x0341": {
+   "name": "CHARAC_MIGRATION",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0570",
+     "reg": "0x023E34EF"
+    }
+   ]
+  },
+  "0x0343": {
+   "name": "SERVER_BROADCAST_TIME_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023AB820",
+     "reg": "0x023CDA17"
+    }
+   ]
+  },
+  "0x0344": {
+   "name": "BUY_RESTRICT_ITEM_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239FCF0",
+     "reg": "0x023CD3A2"
+    }
+   ]
+  },
+  "0x0345": {
+   "name": "ACTION_POINT_ACTION_CLEAR",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0236EBA0",
+     "reg": "0x0237C0DA"
+    },
+    {
+     "handler": "0x0239FE20",
+     "reg": "0x023CD3B5"
+    }
+   ]
+  },
+  "0x0346": {
+   "name": "ACTION_POINT_LIST_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023838E0",
+     "reg": "0x02398887"
+    }
+   ]
+  },
+  "0x0347": {
+   "name": "DECORATION_INVENTORY_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02380C90",
+     "reg": "0x0239889A"
+    }
+   ]
+  },
+  "0x0348": {
+   "name": "DECORATION_ROOM_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023DE620",
+     "reg": "0x023E3256"
+    }
+   ]
+  },
+  "0x034C": {
+   "name": "HOUSING_LEAVE_USER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CFBD0",
+     "reg": "0x023E3269"
+    }
+   ]
+  },
+  "0x034D": {
+   "name": "HOUSING_LEAVE_OWNER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D58B0",
+     "reg": "0x023E327C"
+    }
+   ]
+  },
+  "0x034E": {
+   "name": "HOUSING_SEND_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023856C0",
+     "reg": "0x023987A3"
+    }
+   ]
+  },
+  "0x034F": {
+   "name": "PACKET_SERVER_TIME",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023922C0",
+     "reg": "0x023987B6"
+    }
+   ]
+  },
+  "0x0350": {
+   "name": "PACKET_SWITCH_EQUIPSLOT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237ECC0",
+     "reg": "0x023987C9"
+    }
+   ]
+  },
+  "0x0351": {
+   "name": "HOUSING_TREE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237EFB0",
+     "reg": "0x023987DC"
+    }
+   ]
+  },
+  "0x0355": {
+   "name": "TOURNAMENT_JOIN_END",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233CB50",
+     "reg": "0x0234A1A3"
+    }
+   ]
+  },
+  "0x0356": {
+   "name": "TOURNAMENT_BEGIN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239FC90",
+     "reg": "0x023CD369"
+    }
+   ]
+  },
+  "0x0357": {
+   "name": "TOURNAMENT_END",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF6C0",
+     "reg": "0x023E3198"
+    }
+   ]
+  },
+  "0x0358": {
+   "name": "TOURNAMENT_REWARD_CHARACTER_RANKING",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233E890",
+     "reg": "0x0234A1B6"
+    },
+    {
+     "handler": "0x0239CED0",
+     "reg": "0x023CD18E"
+    }
+   ]
+  },
+  "0x0359": {
+   "name": "TOURNAMENT_WINNER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x01258DF0",
+     "reg": "0x0237D147"
+    }
+   ]
+  },
+  "0x035A": {
+   "name": "TOURNAMENT_RANKERS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D83F0",
+     "reg": "0x023E31AB"
+    }
+   ]
+  },
+  "0x035B": {
+   "name": "ADVANCE_ALTAR_STAGE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A4B60",
+     "reg": "0x023CCFD9"
+    }
+   ]
+  },
+  "0x035D": {
+   "name": "ADVANCE_ALTAR_SPAWN_UNIT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF1F0",
+     "reg": "0x023E3042"
+    }
+   ]
+  },
+  "0x035E": {
+   "name": "ADVANCE_ALTAR_UPDATE_STAGE_CLEAR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D080",
+     "reg": "0x023CD200"
+    }
+   ]
+  },
+  "0x035F": {
+   "name": "ADVANCE_ALTAR_TEST_CHECK_GAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239CF20",
+     "reg": "0x023CD1ED"
+    }
+   ]
+  },
+  "0x0361": {
+   "name": "ADVANCE_ALTAR_CLEAR_STAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023628E0",
+     "reg": "0x0237D15A"
+    }
+   ]
+  },
+  "0x0362": {
+   "name": "ADVANCE_ALTAR_UPDATE_RIDABLE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0236ED20",
+     "reg": "0x0237C0ED"
+    }
+   ]
+  },
+  "0x0364": {
+   "name": "OCCUPY_DUNGEON_INFO_AND_MYRECORD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233CBC0",
+     "reg": "0x0234A1C9"
+    }
+   ]
+  },
+  "0x0366": {
+   "name": "EVENT_LOGIN_AND_GIFT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233CC00",
+     "reg": "0x0234A215"
+    }
+   ]
+  },
+  "0x0368": {
+   "name": "READY_USER_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233CDB0",
+     "reg": "0x0234A228"
+    }
+   ]
+  },
+  "0x0369": {
+   "name": "CANCEL_USER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C870",
+     "reg": "0x0234A1EF"
+    }
+   ]
+  },
+  "0x036A": {
+   "name": "CONTRACT_OF_CUBE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233C680",
+     "reg": "0x0234A1DC"
+    }
+   ]
+  },
+  "0x036B": {
+   "name": "TIME_STEP_ATTENDANCE_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233CAC0",
+     "reg": "0x0234A202"
+    }
+   ]
+  },
+  "0x036E": {
+   "name": "SUCCESS_CHAMPION_BREAK_SYSTEM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0FC0",
+     "reg": "0x023E31D1"
+    }
+   ]
+  },
+  "0x0372": {
+   "name": "EVENT_RANKING_TABLE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235CD40",
+     "reg": "0x0237D16D"
+    }
+   ]
+  },
+  "0x0374": {
+   "name": "FREELY_GIVEITEM_EVENT_INCREASE_CNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0234A24E"
+    }
+   ]
+  },
+  "0x0376": {
+   "name": "CHRISTMAS_PACKAGES_PURCHASE_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02383460",
+     "reg": "0x02398815"
+    }
+   ]
+  },
+  "0x0377": {
+   "name": "PREMIUM_EXPIRE_NOTI",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02392A60",
+     "reg": "0x023987EF"
+    }
+   ]
+  },
+  "0x0378": {
+   "name": "ACCEPT_DEVIL_QUEST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023832E0",
+     "reg": "0x02398802"
+    }
+   ]
+  },
+  "0x0379": {
+   "name": "SERVER_STATE_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02398828"
+    }
+   ]
+  },
+  "0x037A": {
+   "name": "MINORITY_EVENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02380AD0",
+     "reg": "0x0239883B"
+    }
+   ]
+  },
+  "0x037B": {
+   "name": "_6THEVENT_SERVER_POINT",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233CEC0",
+     "reg": "0x0234A274"
+    },
+    {
+     "handler": "0x02380B20",
+     "reg": "0x0239884E"
+    }
+   ]
+  },
+  "0x037C": {
+   "name": "AVATAR_COIN_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02388BE0",
+     "reg": "0x02398861"
+    }
+   ]
+  },
+  "0x037D": {
+   "name": "ARAD_CONDITION_EVENT_CLEAR_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0238DC10",
+     "reg": "0x02398874"
+    }
+   ]
+  },
+  "0x037E": {
+   "name": "VISIT_ROOM_COUNT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233CE90",
+     "reg": "0x0234A261"
+    }
+   ]
+  },
+  "0x0381": {
+   "name": "USER_BUY_RESTRICT_UPDATE_ITEM_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D3F0",
+     "reg": "0x023CD37C"
+    }
+   ]
+  },
+  "0x0382": {
+   "name": "RENT_ITEM_USE_FATIGUE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239FCC0",
+     "reg": "0x023CD38F"
+    }
+   ]
+  },
+  "0x0387": {
+   "name": "QUEST_BEFORE_70_LEVEL_EXPAND",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233D7A0",
+     "reg": "0x02349F72"
+    }
+   ]
+  },
+  "0x0389": {
+   "name": "LEVELUP_SUPPORT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233D3B0",
+     "reg": "0x02349F39"
+    }
+   ]
+  },
+  "0x038B": {
+   "name": "DYE_BOOSTER_POINT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02349F4C"
+    }
+   ]
+  },
+  "0x038C": {
+   "name": "INSPECTION_NOTICE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0233D5F0",
+     "reg": "0x02349F5F"
+    },
+    {
+     "handler": "0x0239D800",
+     "reg": "0x023CD486"
+    }
+   ]
+  },
+  "0x0392": {
+   "name": "TOWER_OF_DESPAIR_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CF770",
+     "reg": "0x023E31BE"
+    }
+   ]
+  },
+  "0x0393": {
+   "name": "PUZZLE_STATE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02362660",
+     "reg": "0x0237CD3E"
+    }
+   ]
+  },
+  "0x0394": {
+   "name": "RESTRICT_REGISTER_POINTSERVER_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235C9B0",
+     "reg": "0x0237CD51"
+    }
+   ]
+  },
+  "0x039E": {
+   "name": "APC_TN_USER_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D460",
+     "reg": "0x023CD427"
+    }
+   ]
+  },
+  "0x03A0": {
+   "name": "SECRET_EVENT_SHOP_NPC",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C4CA0",
+     "reg": "0x023CCA25"
+    }
+   ]
+  },
+  "0x03A1": {
+   "name": "SECRET_EVENT_SHOP_ITEM_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A5610",
+     "reg": "0x023CD473"
+    }
+   ]
+  },
+  "0x03A7": {
+   "name": "PCROOM_DAYILY_REWARD_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C6C50",
+     "reg": "0x023CD557"
+    }
+   ]
+  },
+  "0x03A8": {
+   "name": "HERO_MISSION_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D930",
+     "reg": "0x023CD56A"
+    }
+   ]
+  },
+  "0x03AC": {
+   "name": "HAPPY_HOUR_EVENT_CHARAC_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02336F50",
+     "reg": "0x0233B6A6"
+    }
+   ]
+  },
+  "0x03AD": {
+   "name": "LEVELUP_SUPPORT_3RD_EVENT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02333F60",
+     "reg": "0x0233B6B9"
+    }
+   ]
+  },
+  "0x03AE": {
+   "name": "JULY7TH_SOULMATE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02334070",
+     "reg": "0x0233B6CC"
+    }
+   ]
+  },
+  "0x03AF": {
+   "name": "JULY7TH_RESPONSE_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023341A0",
+     "reg": "0x0233B6DF"
+    }
+   ]
+  },
+  "0x03B0": {
+   "name": "JULY7TH_MESSAGE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023352C0",
+     "reg": "0x0233B6F2"
+    }
+   ]
+  },
+  "0x03B1": {
+   "name": "NEW_EMOTION_INFO",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x023342A0",
+     "reg": "0x0233B705"
+    },
+    {
+     "handler": "0x023D1150",
+     "reg": "0x023E3327"
+    }
+   ]
+  },
+  "0x03B2": {
+   "name": "NEW_EMOTION_LEARN",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023344C0",
+     "reg": "0x0233B718"
+    }
+   ]
+  },
+  "0x03B3": {
+   "name": "CHALLENGE_ATTENDANCE_GIFT_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023343E0",
+     "reg": "0x0233B72B"
+    }
+   ]
+  },
+  "0x03B4": {
+   "name": "CHALLENGE_ATTENDANCE_STEP_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02334580",
+     "reg": "0x0233B73E"
+    }
+   ]
+  },
+  "0x03B6": {
+   "name": "TICTACTOE_GAME_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D5B80",
+     "reg": "0x023E3314"
+    }
+   ]
+  },
+  "0x03B7": {
+   "name": "GABRIEL_INTEREST_EVENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023497B0",
+     "reg": "0x02349F85"
+    }
+   ]
+  },
+  "0x03B8": {
+   "name": "ASKA_CARE_SERVICE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x02349E2B"
+    }
+   ]
+  },
+  "0x03B9": {
+   "name": "ROGER_LEVINE_AUCTION_BIDDING",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233E580",
+     "reg": "0x02349F98"
+    }
+   ]
+  },
+  "0x03BE": {
+   "name": "SEVENTH_MISSION_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0290",
+     "reg": "0x023CD5DC"
+    }
+   ]
+  },
+  "0x03C4": {
+   "name": "SUPPORT_ATSWORD_LEVEL_UP_FULL_LEVEL_REWARD",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0235CBE0",
+     "reg": "0x0237CDF9"
+    }
+   ]
+  },
+  "0x03C5": {
+   "name": "CHAIN_LETTERS_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237CE0C"
+    }
+   ]
+  },
+  "0x03CA": {
+   "name": "DNF_WITH_FRIENDS_FROM_MONITOR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02358F90",
+     "reg": "0x0237C2EA"
+    }
+   ]
+  },
+  "0x03D4": {
+   "name": "WEDDING_CEREMONY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02367B40",
+     "reg": "0x0237CEFA"
+    }
+   ]
+  },
+  "0x03D8": {
+   "name": "COUPLE_ROOM",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F1C0",
+     "reg": "0x02398991"
+    }
+   ]
+  },
+  "0x03E2": {
+   "name": "DNF_SPY_FAN_ACHIEVEMENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B25C0",
+     "reg": "0x023CD5EF"
+    }
+   ]
+  },
+  "0x03E6": {
+   "name": "SHOOTINGSTAR_WISH_LIST_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023345F0",
+     "reg": "0x0233B751"
+    }
+   ]
+  },
+  "0x03F6": {
+   "name": "SLOT_MACHINE_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023532F0",
+     "reg": "0x0237CF0D"
+    }
+   ]
+  },
+  "0x03F7": {
+   "name": "SLOT_MACHINE_ADD_CHANCE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233D9E0",
+     "reg": "0x02349FEE"
+    }
+   ]
+  },
+  "0x0404": {
+   "name": "BLUE_HORSE_CHARAC_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C7060",
+     "reg": "0x023CD661"
+    }
+   ]
+  },
+  "0x040E": {
+   "name": "PHOENIX_WEAPON_EVENT_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239DB80",
+     "reg": "0x023CD674"
+    }
+   ]
+  },
+  "0x0410": {
+   "name": "CELEBRATE_BIG_TRANSITION_EVENT_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B28C0",
+     "reg": "0x023CD687"
+    }
+   ]
+  },
+  "0x0411": {
+   "name": "GM_ITEM_SIMULATION",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F4D0",
+     "reg": "0x02398A9B"
+    }
+   ]
+  },
+  "0x0412": {
+   "name": "SKILL_USE_EVENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F560",
+     "reg": "0x02398AAE"
+    }
+   ]
+  },
+  "0x0416": {
+   "name": "EVENT_SUGARTIME_DAY",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023DD0A0",
+     "reg": "0x023E3373"
+    }
+   ]
+  },
+  "0x0419": {
+   "name": "DUAL_RAID_DUNGEON_BUFF_PACKET",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239DB50",
+     "reg": "0x023CD602"
+    }
+   ]
+  },
+  "0x041B": {
+   "name": "UPGRADE_TICKET_SLOT_MACHINE_COIN_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239DD40",
+     "reg": "0x023CD70C"
+    }
+   ]
+  },
+  "0x041C": {
+   "name": "GUILD_JOIN_TO_USER",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A05A0",
+     "reg": "0x023CD71F"
+    }
+   ]
+  },
+  "0x0421": {
+   "name": "ECO_EVENT_RESPONSE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02375810",
+     "reg": "0x0237CF20"
+    }
+   ]
+  },
+  "0x0425": {
+   "name": "AVATAR_CLOSET_INFO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0630",
+     "reg": "0x023CD732"
+    }
+   ]
+  },
+  "0x0426": {
+   "name": "CHANGE_AVATAR_CLOSET_SET",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A06D0",
+     "reg": "0x023CD745"
+    }
+   ]
+  },
+  "0x042C": {
+   "name": "MAGE_ATTENDANCE_EVENT",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0100",
+     "reg": "0x023E3399"
+    }
+   ]
+  },
+  "0x042D": {
+   "name": "EVENT_TOTAL_ATTENDANCE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02334700",
+     "reg": "0x0233B764"
+    }
+   ]
+  },
+  "0x0436": {
+   "name": "EVENT_ATTENDANCE_CALENDAR",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023536C0",
+     "reg": "0x0237CF33"
+    }
+   ]
+  },
+  "0x0438": {
+   "name": "XIGNCODE_SECURITY_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0760",
+     "reg": "0x023CD758"
+    }
+   ]
+  },
+  "0x044D": {
+   "name": "WELCOMBACK_DAILY_MISSION",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239D980",
+     "reg": "0x023CD76B"
+    }
+   ]
+  },
+  "0x044F": {
+   "name": "KUNOICHI_HOT_TRAINING",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239DE00",
+     "reg": "0x023CD791"
+    }
+   ]
+  },
+  "0x045B": {
+   "name": "PLAY_DNF_AT_LABORDAY_STATE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E150",
+     "reg": "0x023CD7A4"
+    }
+   ]
+  },
+  "0x046A": {
+   "name": "REMAIN_DICE_COUNT_UNIV",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02347B20",
+     "reg": "0x0234A11E"
+    }
+   ]
+  },
+  "0x046F": {
+   "name": "CLEAR_COMBO_WITH_PROLEAGUE",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02371FD0",
+     "reg": "0x0237CF46"
+    },
+    {
+     "handler": "0x012900D0",
+     "reg": "0x02633D8E"
+    }
+   ]
+  },
+  "0x0480": {
+   "name": "UPDATE_MISSION_EVENT_JPN",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x0239E760",
+     "reg": "0x023CD862"
+    },
+    {
+     "handler": "0x0262DF50",
+     "reg": "0x02633E68"
+    }
+   ]
+  },
+  "0x0484": {
+   "name": "CHECK_TERRITORY_COMBAT_DECIDED_LIST",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0262DF50",
+     "reg": "0x02633F0A"
+    }
+   ]
+  },
+  "0x0486": {
+   "name": "CERA_GET_OR_SAVING_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0262DF50",
+     "reg": "0x026342A7"
+    }
+   ]
+  },
+  "0x048D": {
+   "name": "ABOUT_HOPE",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0262DF50",
+     "reg": "0x02634370"
+    }
+   ]
+  },
+  "0x048E": {
+   "name": "BIG_TREESMAS_EVENT_UNIV",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0262DF50",
+     "reg": "0x0263430A"
+    }
+   ]
+  },
+  "0x0490": {
+   "name": "DESPAIR_TOWER_EVENT_UNIV",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0262DF50",
+     "reg": "0x0263442C"
+    }
+   ]
+  },
+  "0x049F": {
+   "name": "P1_DAILY_DATA",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0510",
+     "reg": "0x023E34A3"
+    }
+   ]
+  },
+  "0x04B7": {
+   "name": "STEAM_DLC_PACKAGE_ITEM_STATUS",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E910",
+     "reg": "0x023CD89B"
+    }
+   ]
+  },
+  "0x04C1": {
+   "name": "DPROTO",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0540",
+     "reg": "0x023E34B6"
+    }
+   ]
+  },
+  "0x04D5": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EA40",
+     "reg": "0x023CD992"
+    }
+   ]
+  },
+  "0x04D6": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02381130",
+     "reg": "0x02398BCB"
+    }
+   ]
+  },
+  "0x04D8": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0233B85B"
+    }
+   ]
+  },
+  "0x04E0": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233DC20",
+     "reg": "0x0234A190"
+    }
+   ]
+  },
+  "0x04E7": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D05C0",
+     "reg": "0x023E3502"
+    }
+   ]
+  },
+  "0x04E8": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EDB0",
+     "reg": "0x023CDA2A"
+    }
+   ]
+  },
+  "0x04E9": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EDF0",
+     "reg": "0x023CDA3D"
+    }
+   ]
+  },
+  "0x04F2": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239ECB0",
+     "reg": "0x023CD9F1"
+    }
+   ]
+  },
+  "0x04F7": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0A90",
+     "reg": "0x023CDA89"
+    }
+   ]
+  },
+  "0x04F8": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B4960",
+     "reg": "0x023CDA9C"
+    }
+   ]
+  },
+  "0x04FB": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233CE40",
+     "reg": "0x0234A23B"
+    }
+   ]
+  },
+  "0x0502": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B4A70",
+     "reg": "0x023CDAAF"
+    }
+   ]
+  },
+  "0x050B": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023CB120",
+     "reg": "0x023CDA50"
+    }
+   ]
+  },
+  "0x0512": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0AC0",
+     "reg": "0x023CDA63"
+    }
+   ]
+  },
+  "0x0515": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02334800",
+     "reg": "0x0233B86E"
+    }
+   ]
+  },
+  "0x0516": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F8D0",
+     "reg": "0x02398C17"
+    }
+   ]
+  },
+  "0x0517": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EE50",
+     "reg": "0x023CDA76"
+    }
+   ]
+  },
+  "0x051D": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350C00",
+     "reg": "0x0237D180"
+    }
+   ]
+  },
+  "0x0531": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F9B0",
+     "reg": "0x02398C04"
+    }
+   ]
+  },
+  "0x0537": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0B60",
+     "reg": "0x023CDAE8"
+    }
+   ]
+  },
+  "0x053E": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A8990",
+     "reg": "0x023CDAC2"
+    }
+   ]
+  },
+  "0x0544": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239E980",
+     "reg": "0x023CD8AE"
+    }
+   ]
+  },
+  "0x054A": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EEC0",
+     "reg": "0x023CDAD5"
+    }
+   ]
+  },
+  "0x054F": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D13C0",
+     "reg": "0x023E3561"
+    }
+   ]
+  },
+  "0x0550": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023DC740",
+     "reg": "0x023E3574"
+    }
+   ]
+  },
+  "0x0551": {
+   "name": "",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02349A20",
+     "reg": "0x0234A287"
+    },
+    {
+     "handler": "0x023D1420",
+     "reg": "0x023E3587"
+    }
+   ]
+  },
+  "0x0552": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F9E0",
+     "reg": "0x02398C2A"
+    }
+   ]
+  },
+  "0x0553": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EED0",
+     "reg": "0x023CDB21"
+    }
+   ]
+  },
+  "0x055E": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233D140",
+     "reg": "0x0234A2C0"
+    }
+   ]
+  },
+  "0x055F": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B4C30",
+     "reg": "0x023CDB34"
+    }
+   ]
+  },
+  "0x0560": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B4D40",
+     "reg": "0x023CDB47"
+    }
+   ]
+  },
+  "0x0561": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EF20",
+     "reg": "0x023CDB6D"
+    }
+   ]
+  },
+  "0x0562": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239F080",
+     "reg": "0x023CDB5A"
+    }
+   ]
+  },
+  "0x0563": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0680",
+     "reg": "0x023E35AD"
+    }
+   ]
+  },
+  "0x0565": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D76A0",
+     "reg": "0x023E35C0"
+    }
+   ]
+  },
+  "0x056B": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D14A0",
+     "reg": "0x023E359A"
+    }
+   ]
+  },
+  "0x056C": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0238DEF0",
+     "reg": "0x02398BF1"
+    }
+   ]
+  },
+  "0x056E": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D06C0",
+     "reg": "0x023E35D3"
+    }
+   ]
+  },
+  "0x057A": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023338C0",
+     "reg": "0x0233B881"
+    }
+   ]
+  },
+  "0x057C": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234A950",
+     "reg": "0x0237BE8D"
+    }
+   ]
+  },
+  "0x0583": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233D050",
+     "reg": "0x0234A2AD"
+    }
+   ]
+  },
+  "0x0588": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0C10",
+     "reg": "0x023CDAFB"
+    }
+   ]
+  },
+  "0x0592": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02362B40",
+     "reg": "0x0237D1B9"
+    }
+   ]
+  },
+  "0x0596": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350C60",
+     "reg": "0x0237D193"
+    }
+   ]
+  },
+  "0x0597": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350C60",
+     "reg": "0x0237D1A6"
+    }
+   ]
+  },
+  "0x059E": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02369420",
+     "reg": "0x0237D1CC"
+    }
+   ]
+  },
+  "0x059F": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350C80",
+     "reg": "0x0237D1DF"
+    }
+   ]
+  },
+  "0x05A0": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02350F50",
+     "reg": "0x0237D1F2"
+    }
+   ]
+  },
+  "0x05A1": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023511E0",
+     "reg": "0x0237D218"
+    }
+   ]
+  },
+  "0x05A2": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023513C0",
+     "reg": "0x0237D205"
+    }
+   ]
+  },
+  "0x05A3": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02351610",
+     "reg": "0x0237D22B"
+    }
+   ]
+  },
+  "0x05A4": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02351830",
+     "reg": "0x0237D23E"
+    }
+   ]
+  },
+  "0x05A5": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023519B0",
+     "reg": "0x0237D251"
+    }
+   ]
+  },
+  "0x05AA": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0720",
+     "reg": "0x023E35F9"
+    }
+   ]
+  },
+  "0x05AF": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0236A530",
+     "reg": "0x0237D264"
+    }
+   ]
+  },
+  "0x05B0": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02369660",
+     "reg": "0x0237D277"
+    }
+   ]
+  },
+  "0x05B3": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02348B00",
+     "reg": "0x0234A2D3"
+    }
+   ]
+  },
+  "0x05BC": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237FA20",
+     "reg": "0x02398C3D"
+    }
+   ]
+  },
+  "0x05C5": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0DD0",
+     "reg": "0x023CDB80"
+    }
+   ]
+  },
+  "0x05CE": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237F770",
+     "reg": "0x02398BB8"
+    }
+   ]
+  },
+  "0x05DC": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02351B00",
+     "reg": "0x0237D28A"
+    }
+   ]
+  },
+  "0x05E2": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02351B80",
+     "reg": "0x0237D29D"
+    }
+   ]
+  },
+  "0x05E3": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02345830",
+     "reg": "0x0234A2E6"
+    }
+   ]
+  },
+  "0x05E4": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239F100",
+     "reg": "0x023CDB93"
+    }
+   ]
+  },
+  "0x05E5": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023ABB10",
+     "reg": "0x023CDBA6"
+    }
+   ]
+  },
+  "0x05EA": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023AC660",
+     "reg": "0x023CDB0E"
+    }
+   ]
+  },
+  "0x05FC": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D1540",
+     "reg": "0x023E35E6"
+    }
+   ]
+  },
+  "0x05FF": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023ABDD0",
+     "reg": "0x023CDBB9"
+    }
+   ]
+  },
+  "0x0609": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D6BF0",
+     "reg": "0x023E360C"
+    }
+   ]
+  },
+  "0x060A": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0760",
+     "reg": "0x023E361F"
+    }
+   ]
+  },
+  "0x060F": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237FA80",
+     "reg": "0x02398C50"
+    }
+   ]
+  },
+  "0x0611": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239F170",
+     "reg": "0x023CDBCC"
+    }
+   ]
+  },
+  "0x061A": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023453D0",
+     "reg": "0x0234A2F9"
+    }
+   ]
+  },
+  "0x061C": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234C290",
+     "reg": "0x0237C333"
+    }
+   ]
+  },
+  "0x0624": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02351BF0",
+     "reg": "0x0237D2B0"
+    }
+   ]
+  },
+  "0x063C": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237FAF0",
+     "reg": "0x02398C76"
+    }
+   ]
+  },
+  "0x063E": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D07B0",
+     "reg": "0x023E3632"
+    }
+   ]
+  },
+  "0x0644": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02351D20",
+     "reg": "0x0237D2C3"
+    }
+   ]
+  },
+  "0x064A": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0238E160",
+     "reg": "0x02398C63"
+    }
+   ]
+  },
+  "0x064C": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02352100",
+     "reg": "0x0237D2D6"
+    }
+   ]
+  },
+  "0x066A": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D1060",
+     "reg": "0x023E3243"
+    }
+   ]
+  },
+  "0x066C": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0234C710",
+     "reg": "0x0237C346"
+    }
+   ]
+  },
+  "0x066D": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239F190",
+     "reg": "0x023CDBDF"
+    }
+   ]
+  },
+  "0x066E": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B9D80",
+     "reg": "0x023CDBF2"
+    }
+   ]
+  },
+  "0x0672": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239EB90",
+     "reg": "0x023CDC05"
+    }
+   ]
+  },
+  "0x0676": {
+   "name": "",
+   "count": 2,
+   "handlers": [
+    {
+     "handler": "0x02345550",
+     "reg": "0x0234A31F"
+    },
+    {
+     "handler": "0x0239F1B0",
+     "reg": "0x023CDC18"
+    }
+   ]
+  },
+  "0x0677": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239F260",
+     "reg": "0x023CDC2B"
+    }
+   ]
+  },
+  "0x067A": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023931B0",
+     "reg": "0x02398C89"
+    }
+   ]
+  },
+  "0x067B": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237FBE0",
+     "reg": "0x02398CAF"
+    }
+   ]
+  },
+  "0x067C": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0237FB40",
+     "reg": "0x02398C9C"
+    }
+   ]
+  },
+  "0x0688": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A7220",
+     "reg": "0x023CDC9D"
+    }
+   ]
+  },
+  "0x0689": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239F4E0",
+     "reg": "0x023CDCC3"
+    }
+   ]
+  },
+  "0x068A": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023AB1A0",
+     "reg": "0x023CDCB0"
+    }
+   ]
+  },
+  "0x0690": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D07D0",
+     "reg": "0x023E3645"
+    }
+   ]
+  },
+  "0x0691": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023C08D0",
+     "reg": "0x023CCA48"
+    }
+   ]
+  },
+  "0x0693": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0233D200",
+     "reg": "0x0234A30C"
+    }
+   ]
+  },
+  "0x0698": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02353B50",
+     "reg": "0x0237D2E9"
+    }
+   ]
+  },
+  "0x06A6": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0800",
+     "reg": "0x023E3658"
+    }
+   ]
+  },
+  "0x06AD": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B5080",
+     "reg": "0x023CDC64"
+    }
+   ]
+  },
+  "0x06AE": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x0239F420",
+     "reg": "0x023CDC77"
+    }
+   ]
+  },
+  "0x06B5": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x046D14A0",
+     "reg": "0x0237D2FC"
+    }
+   ]
+  },
+  "0x06B8": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023B5320",
+     "reg": "0x023CDC8A"
+    }
+   ]
+  },
+  "0x06BB": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x02344EA0",
+     "reg": "0x0234A332"
+    }
+   ]
+  },
+  "0x06D4": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D1640",
+     "reg": "0x023E366B"
+    }
+   ]
+  },
+  "0x06E0": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023D0A00",
+     "reg": "0x023E367E"
+    }
+   ]
+  },
+  "0x0704": {
+   "name": "",
+   "count": 1,
+   "handlers": [
+    {
+     "handler": "0x023A0E00",
+     "reg": "0x023CDCD6"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,140 @@
+### 定点字节 0x6CAF00..0x6CB120
+  006CAF00  4d 45 5b 25 73 25 73 5d 00 00 00 00 6f 12 83 ba  ME[%s%s]....o...
+  006CAF10  cd cc cc bd 00 00 00 00 1f 85 eb 51 b8 1e 09 40  ...........Q...@
+  006CAF20  00 00 c8 c2 5b 44 41 4d 41 47 45 20 42 4f 58 5d  ....[DAMAGE BOX]
+  006CAF30  00 00 00 00 5b 41 54 54 41 43 4b 20 42 4f 58 5d  ....[ATTACK BOX]
+  006CAF40  00 00 00 00 55 4e 42 52 45 41 4b 41 42 4c 45 00  ....UNBREAKABLE.
+  006CAF50  53 55 50 45 52 41 52 4d 4f 52 00 00 4e 4f 52 4d  SUPERARMOR..NORM
+  006CAF60  41 4c 00 00 5b 44 41 4d 41 47 45 20 54 59 50 45  AL..[DAMAGE TYPE
+  006CAF70  5d 00 00 00 5b 44 45 4c 41 59 5d 00 4d 4f 4e 4f  ]...[DELAY].MONO
+  006CAF80  43 48 52 4f 4d 45 00 00 58 4f 52 00 44 41 52 4b  CHROME..XOR.DARK
+  006CAF90  00 00 00 00 4c 49 4e 45 41 52 44 4f 44 47 45 00  ....LINEARDODGE.
+  006CAFA0  44 4f 44 47 45 00 00 00 4e 4f 4e 45 00 00 00 00  DODGE...NONE....
+  006CAFB0  5b 47 52 41 50 48 49 43 20 45 46 46 45 43 54 5d  [GRAPHIC EFFECT]
+  006CAFC0  00 00 00 00 5b 49 4e 54 45 52 50 4f 4c 41 54 49  ....[INTERPOLATI
+  006CAFD0  4f 4e 5d 00 5b 52 47 42 41 5d 00 00 5b 49 4d 41  ON].[RGBA]..[IMA
+  006CAFE0  47 45 20 52 4f 54 41 54 45 5d 00 00 5b 49 4d 41  GE ROTATE]..[IMA
+  006CAFF0  47 45 20 52 41 54 45 5d 00 00 00 00 5b 49 4d 41  GE RATE]....[IMA
+  006CB000  47 45 20 50 4f 53 5d 00 5b 49 4d 41 47 45 5d 00  GE POS].[IMAGE].
+  006CB010  5b 46 52 41 4d 45 30 30 30 5d 00 00 5b 46 52 41  [FRAME000]..[FRA
+  006CB020  4d 45 20 4d 41 58 5d 00 5b 53 48 41 44 4f 57 5d  ME MAX].[SHADOW]
+  006CB030  00 00 00 00 5b 4c 4f 4f 50 5d 00 00 41 4e 49 4d  ....[LOOP]..ANIM
+  006CB040  41 54 49 4f 4e 20 43 52 45 41 54 45 20 46 41 49  ATION CREATE FAI
+  006CB050  4c 32 21 20 46 49 4c 45 4e 41 4d 45 5b 25 73 5d  L2! FILENAME[%s]
+  006CB060  00 00 00 00 41 4e 49 4d 41 54 49 4f 4e 20 43 52  ....ANIMATION CR
+  006CB070  45 41 54 45 20 46 41 49 4c 31 21 20 46 49 4c 45  EATE FAIL1! FILE
+  006CB080  4e 41 4d 45 5b 25 73 5d 00 00 00 00 00 00 a0 41  NAME[%s].......A
+  006CB090  00 00 96 c3 00 40 03 45 14 3f 46 3c 53 43 4f 52  .....@.E.?F<SCOR
+  006CB0A0  45 5f 48 45 41 4c 00 00 53 43 4f 52 45 5f 44 45  E_HEAL..SCORE_DE
+  006CB0B0  42 55 46 46 00 00 00 00 53 43 4f 52 45 5f 42 55  BUFF....SCORE_BU
+  006CB0C0  46 46 00 00 53 43 4f 52 45 5f 44 41 4d 41 47 45  FF..SCORE_DAMAGE
+  006CB0D0  00 00 00 00 53 43 4f 52 45 5f 4b 4f 00 00 00 00  ....SCORE_KO....
+  006CB0E0  53 43 4f 52 45 5f 41 54 54 41 43 4b 45 44 00 00  SCORE_ATTACKED..
+  006CB0F0  53 43 4f 52 45 5f 42 41 43 4b 41 54 54 41 43 4b  SCORE_BACKATTACK
+  006CB100  00 00 00 00 53 43 4f 52 45 5f 43 4f 55 4e 54 45  ....SCORE_COUNTE
+  006CB110  52 00 00 00 53 43 4f 52 45 5f 4f 56 45 52 4b 49  R...SCORE_OVERKI
+
+### 关键字串搜索 (ASCII, len>=4)
+  0067A571 .text    b'hhit'
+  006C29AC .rdata   b'NeopleFontFile'
+  006C4804 .rdata   b'[damage fomula constant]'
+  006C5140 .rdata   b'Common/HitEffect/Particle/MagicHitParticle2.ptl'
+  006C5170 .rdata   b'Common/HitEffect/Particle/MagicHitParticle1.ptl'
+  006C51A0 .rdata   b'Common/HitEffect/Particle/LightHitParticleLight.ptl'
+  006C51D4 .rdata   b'Common/HitEffect/Particle/DarkHitParticleLight.ptl'
+  006C5208 .rdata   b'Common/HitEffect/Particle/WaterHitParticleLight.ptl'
+  006C523C .rdata   b'Common/HitEffect/Particle/WaterHitParticle.ptl'
+  006C526C .rdata   b'Common/HitEffect/Particle/FireHitParticleLight.ptl'
+  006C52A0 .rdata   b'Common/HitEffect/Particle/FireHitParticle.ptl'
+  006C52D0 .rdata   b'Common/HitEffect/Particle/SmallHitParticle.ptl'
+  006C5300 .rdata   b'Common/HitEffect/Particle/LargeHitParticle.ptl'
+  006C792C .rdata   b'Common/Etc/Animation/Shake2.ani'
+  006C794C .rdata   b'Common/Etc/Animation/Shake1.ani'
+  006C8D90 .rdata   b'[test user number]'
+  006C90E8 .rdata   b'EyeOfBeholder::open_eye - number of CRC blocks = %d'
+  006CAF24 .rdata   b'[DAMAGE BOX]'
+  006CAF64 .rdata   b'[DAMAGE TYPE]'
+  006CB0C4 .rdata   b'SCORE_DAMAGE'
+  006CB134 .rdata   b'SCORE_UNIONHIT'
+  006CB6B8 .rdata   b'Common/ActiveStatus/Animation/ActiveStatus_BurnDamage_Effect.ani'
+  006F70B4 .rdata   b'R_GN_DMG'
+  006F7E98 .rdata   b'MACHINEGUN_OVERHIT'
+  006F9AEB .rdata   b'?Common/HitEffect/Animation/KnockSmall.ani'
+  006F9B18 .rdata   b'Common/HitEffect/Animation/Age12/KnockSmall.ani'
+  006F9B48 .rdata   b'Common/HitEffect/Animation/CriticalHit.ani'
+  006F9B88 .rdata   b'Common/HitEffect/Animation/UnionHit.ani'
+  006F9BB0 .rdata   b'OptionalDamageRateFort.ani'
+  006F9BCC .rdata   b'OptionalDamageRateHuman.ani'
+  006F9CFC .rdata   b'Common/HitEffect/Animation/'
+  006F9D18 .rdata   b'Common/HitEffect/Animation/MagicHit3.ani'
+  006F9D44 .rdata   b'Common/HitEffect/Animation/LightHit.ani'
+  006F9D6C .rdata   b'Common/HitEffect/Animation/DarkHit1.ani'
+  006F9D94 .rdata   b'Common/HitEffect/Animation/DarkHit2.ani'
+  006F9DBC .rdata   b'Common/HitEffect/Animation/Stuck.ani'
+  006F9E10 .rdata   b'[HIT_RECOVERY]'
+  006FAAAC .rdata   b'[fort damage rate]'
+  006FAAC0 .rdata   b'[human damage rate]'
+  006FAAF0 .rdata   b'[magical critical hit]'
+  006FAB08 .rdata   b'[physical critical hit]'
+  006FAC1C .rdata   b'[hit recovery]'
+  006FAEB0 .rdata   b'[magical damage reduce]'
+  006FAEC8 .rdata   b'[magical absolute damage]'
+  006FAF00 .rdata   b'[physical damage reduce]'
+  006FAF1C .rdata   b'[physical absolute damage]'
+  006FB1A8 .rdata   b'[damage motion 2]'
+  006FB1BC .rdata   b'[damage motion 1]'
+  006FB768 .rdata   b'[party user number reward bonusrate]'
+  006FB7D0 .rdata   b'[result reward prob number]'
+  006FB810 .rdata   b'[party user number drop bonusrate]'
+  006FB864 .rdata   b'[drop prob number]'
+  006FB8B8 .rdata   b'[party user number exp bonusrate]'
+  006FBE80 .rdata   b'[maximum create number]'
+  006FC048 .rdata   b'[shake screen]'
+  006FC24C .rdata   b'[hit info]'
+  006FC258 .rdata   b'[hit down]'
+  006FC264 .rdata   b'[hit horizon]'
+  006FC274 .rdata   b'[hit lift up]'
+  006FC298 .rdata   b'[hit wav]'
+  006FC2CC .rdata   b'[critical hit]'
+  006FC2E4 .rdata   b'[damage reaction]'
+  006FC328 .rdata   b'[weapon damage apply]'
+  006FC364 .rdata   b'[damage bonus]'
+  006FC374 .rdata   b'[absolute damage]'
+  006FC388 .rdata   b'[damage]'
+  006FC5F4 .rdata   b'[player number]'
+  006FC808 .rdata   b'[on damage]'
+  006FC900 .rdata   b'[stuckbonus on damage]'
+  006FCA6C .rdata   b'[targeting on damage]'
+  006FCCB8 .rdata   b'[weapon hit info]'
+  00723FF8 .rdata   b'TRAP_GRASS_HIT'
+  007261A8 .rdata   b'importChannelScript - invalid channel number. %d already exists'
+  00728764 .rdata   b'FriendInfoNumber %d'
+  00728840 .rdata   b'WinNumber %d, LoseNumber %d curPVPExp %d minPVPExp %d maxPVPExp %d'
+  00728BBC .rdata   b'RoomIndex %d, SeatNumber %d'
+  00728CE4 .rdata   b'WAR RoomNumber %d'
+  00728D58 .rdata   b'PVP RoomNumber %d'
+  00729130 .rdata   b'MonsterUniqueId %d, ItemNumber %d'
+  007291A4 .rdata   b'ItemIndex %d, StackNumber %d'
+  007293AC .rdata   b'Rank %d, NewStyle %d, NewTechnic %d, NewHit %d, NewRank %d'
+  00729550 .rdata   b'MapIndex %d, MonsterNumber %d'
+  00729610 .rdata   b'TownIndex %d, TownAreaIndex %d, UserNumber %d'
+  007296C0 .rdata   b'QuestNumber %d'
+  007296F4 .rdata   b'BonusSpNumber %d'
+  007298F8 .rdata   b'SlotNumber %d'
+  007299E0 .rdata   b'ItemSpace %d, ItemNumber %d'
+  00729AF8 .rdata   b'UserNumber %d'
+  00729C44 .rdata   b'PartyInfoNumber %d'
+  00729CE4 .rdata   b'Number %d'
+  00729DC8 .rdata   b'SkillNumber %d'
+  00729E1C .rdata   b'EquipmentNumber %d'
+  0072AB14 .rdata   b'ItemSpace %d, SlotIndex %d, DropNumber %d'
+  0072AF7C .rdata   b'GrowType %d, SkillNumber %d'
+  0072AFAC .rdata   b'ItemTypeNumber %d'
+  0072B164 .rdata   b'QuestIndex %d, QuestTrigger %d, AcceptItemNumber %d'
+  0072B408 .rdata   b'OutputItemTypeNumber %d'
+  0072B420 .rdata   b'ItemSpace %d, SlotIndex %d, ItemNumber %d'
+  0072B44C .rdata   b'InputItemTypeNumber %d'
+  0072B634 .rdata   b'Money %d, ItemSpace %d, ItemSlotIndex %d, SellItemNumber %d'
+  0072B7CC .rdata   b'Money %d, Medal %d, Cash %d, ItemNumber %d'
+  0072B8D8 .rdata   b'ItemSpace1 %d, ItemSlotIndex1 %d, MoveNumber %d, ItemSpace2 %d, ItemSl'
+  0072B94C .rdata   b'SlotIndex

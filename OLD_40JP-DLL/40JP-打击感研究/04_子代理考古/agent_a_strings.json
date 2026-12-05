@@ -1,0 +1,3786 @@
+{
+ "T1_cutscene": [
+  {
+   "va": 7091244,
+   "off": 2896940,
+   "sec": ".rdata",
+   "text": "Sprite/Interface/SkillInventoryWindow.img",
+   "xrefs": [
+    4322269
+   ]
+  },
+  {
+   "va": 7091288,
+   "off": 2896984,
+   "sec": ".rdata",
+   "text": "Sprite/Interface/SkillBuyWindow.img",
+   "xrefs": [
+    4322253
+   ]
+  },
+  {
+   "va": 7096168,
+   "off": 2901864,
+   "sec": ".rdata",
+   "text": "[prohibited name]",
+   "xrefs": [
+    4417386
+   ]
+  },
+  {
+   "va": 7099392,
+   "off": 2905088,
+   "sec": ".rdata",
+   "text": "Skill/",
+   "xrefs": [
+    4431341
+   ]
+  },
+  {
+   "va": 7099400,
+   "off": 2905096,
+   "sec": ".rdata",
+   "text": "SkillList.lst",
+   "xrefs": [
+    4431336
+   ]
+  },
+  {
+   "va": 7101192,
+   "off": 2906888,
+   "sec": ".rdata",
+   "text": "skill",
+   "xrefs": [
+    4457055,
+    4457251
+   ]
+  },
+  {
+   "va": 7109265,
+   "off": 2914961,
+   "sec": ".rdata",
+   "text": " Character Name Error : 0x%x",
+   "xrefs": []
+  },
+  {
+   "va": 7109313,
+   "off": 2915009,
+   "sec": ".rdata",
+   "text": " Character Name send",
+   "xrefs": []
+  },
+  {
+   "va": 7111360,
+   "off": 2917056,
+   "sec": ".rdata",
+   "text": "CNEntranceChannel::retrieveServerInfo - the given string has abnormal server name %s",
+   "xrefs": [
+    4660391
+   ]
+  },
+  {
+   "va": 7111664,
+   "off": 2917360,
+   "sec": ".rdata",
+   "text": "server_type_name %d : %s",
+   "xrefs": [
+    4659754
+   ]
+  },
+  {
+   "va": 7112524,
+   "off": 2918220,
+   "sec": ".rdata",
+   "text": "DUNGEON create FAIL! FILENAME[%s]",
+   "xrefs": [
+    4679259
+   ]
+  },
+  {
+   "va": 7112960,
+   "off": 2918656,
+   "sec": ".rdata",
+   "text": "CRITICAL ERROR : CNRDSkill::flushSkillParameter - skill %d is NULL",
+   "xrefs": [
+    4712005
+   ]
+  },
+  {
+   "va": 7113136,
+   "off": 2918832,
+   "sec": ".rdata",
+   "text": "SKILL CREATE FAIL! FILENAME[%s]",
+   "xrefs": [
+    4729573
+   ]
+  },
+  {
+   "va": 7113188,
+   "off": 2918884,
+   "sec": ".rdata",
+   "text": "SKILL LIST ERROR! JOB : %d, INDEX : %d",
+   "xrefs": [
+    4733306
+   ]
+  },
+  {
+   "va": 7114164,
+   "off": 2919860,
+   "sec": ".rdata",
+   "text": "[skill]",
+   "xrefs": [
+    4758727,
+    5237692,
+    5294458
+   ]
+  },
+  {
+   "va": 7114600,
+   "off": 2920296,
+   "sec": ".rdata",
+   "text": "SKILL COMMAND SEAL",
+   "xrefs": []
+  },
+  {
+   "va": 7114904,
+   "off": 2920600,
+   "sec": ".rdata",
+   "text": "ZOOM EFFECT",
+   "xrefs": []
+  },
+  {
+   "va": 7115668,
+   "off": 2921364,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_COMPLETE_DISPLAY",
+   "xrefs": []
+  },
+  {
+   "va": 7117260,
+   "off": 2922956,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_USE_SKILL",
+   "xrefs": []
+  },
+  {
+   "va": 7117564,
+   "off": 2923260,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_BUY_SKILL",
+   "xrefs": []
+  },
+  {
+   "va": 7117592,
+   "off": 2923288,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_CHANGE_SKILLSLOT",
+   "xrefs": []
+  },
+  {
+   "va": 7119244,
+   "off": 2924940,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_COMPLETE_DISPLAY",
+   "xrefs": []
+  },
+  {
+   "va": 7119912,
+   "off": 2925608,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_CHAR_NAMES",
+   "xrefs": []
+  },
+  {
+   "va": 7121244,
+   "off": 2926940,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_SKILLINFO",
+   "xrefs": []
+  },
+  {
+   "va": 7122232,
+   "off": 2927928,
+   "sec": ".rdata",
+   "text": "TILE CREATE FAIL! FILENAME[%s]",
+   "xrefs": [
+    4776712
+   ]
+  },
+  {
+   "va": 7122264,
+   "off": 2927960,
+   "sec": ".rdata",
+   "text": "MAP CREATE FAIL! FILENAME[%s]",
+   "xrefs": [
+    4779783
+   ]
+  },
+  {
+   "va": 7122652,
+   "off": 2928348,
+   "sec": ".rdata",
+   "text": "PARTICLE CREATER CREATE FAIL! FILENAME[%s%s]",
+   "xrefs": [
+    4784922
+   ]
+  },
+  {
+   "va": 7123004,
+   "off": 2928700,
+   "sec": ".rdata",
+   "text": "ANIMATION CREATE FAIL2! FILENAME[%s]",
+   "xrefs": [
+    4804353
+   ]
+  },
+  {
+   "va": 7123044,
+   "off": 2928740,
+   "sec": ".rdata",
+   "text": "ANIMATION CREATE FAIL1! FILENAME[%s]",
+   "xrefs": [
+    4804275
+   ]
+  },
+  {
+   "va": 7125488,
+   "off": 2931184,
+   "sec": ".rdata",
+   "text": "[talk name]",
+   "xrefs": [
+    4831735
+   ]
+  },
+  {
+   "va": 7299332,
+   "off": 3105028,
+   "sec": ".rdata",
+   "text": "-> ENUM_CMDPACKET_USE_SKILL : SkillIndex %d",
+   "xrefs": [
+    4935332
+   ]
+  },
+  {
+   "va": 7299608,
+   "off": 3105304,
+   "sec": ".rdata",
+   "text": "CHARACTER CREATE FAIL! FILENAME[%s]",
+   "xrefs": [
+    4939789
+   ]
+  },
+  {
+   "va": 7301980,
+   "off": 3107676,
+   "sec": ".rdata",
+   "text": "CNRDGuildInfo::on_complete - filename is too short",
+   "xrefs": [
+    4975279
+   ]
+  },
+  {
+   "va": 7302088,
+   "off": 3107784,
+   "sec": ".rdata",
+   "text": "guild = %d, filename = %s",
+   "xrefs": []
+  },
+  {
+   "va": 7313540,
+   "off": 3119236,
+   "sec": ".rdata",
+   "text": "MONSTER CREATE FAIL! FILENAME[%s]",
+   "xrefs": [
+    5121363
+   ]
+  },
+  {
+   "va": 7314916,
+   "off": 3120612,
+   "sec": ".rdata",
+   "text": "[SKILL_LEVEL]",
+   "xrefs": []
+  },
+  {
+   "va": 7316132,
+   "off": 3121828,
+   "sec": ".rdata",
+   "text": "EQUIPMENT CREATE FAIL! FILENAME[%s]",
+   "xrefs": [
+    5170675
+   ]
+  },
+  {
+   "va": 7317348,
+   "off": 3123044,
+   "sec": ".rdata",
+   "text": "[cutscene image]",
+   "xrefs": [
+    5184360,
+    5230971
+   ]
+  },
+  {
+   "va": 7317400,
+   "off": 3123096,
+   "sec": ".rdata",
+   "text": "[name]",
+   "xrefs": [
+    5184228,
+    5200955,
+    5209447,
+    5230866,
+    5232028,
+    5236796,
+    5241119,
+    5255063,
+    5283139,
+    5287926,
+    5289165,
+    5290253
+   ]
+  },
+  {
+   "va": 7318000,
+   "off": 3123696,
+   "sec": ".rdata",
+   "text": "[name2]",
+   "xrefs": [
+    5200996,
+    5209491,
+    5255104
+   ]
+  },
+  {
+   "va": 7318148,
+   "off": 3123844,
+   "sec": ".rdata",
+   "text": "[skill levelup]",
+   "xrefs": [
+    5207366
+   ]
+  },
+  {
+   "va": 7320164,
+   "off": 3125860,
+   "sec": ".rdata",
+   "text": "[title name]",
+   "xrefs": [
+    5210832
+   ]
+  },
+  {
+   "va": 7320340,
+   "off": 3126036,
+   "sec": ".rdata",
+   "text": "[required skill]",
+   "xrefs": [
+    5210330
+   ]
+  },
+  {
+   "va": 7320380,
+   "off": 3126076,
+   "sec": ".rdata",
+   "text": "[set name]",
+   "xrefs": [
+    5209662
+   ]
+  },
+  {
+   "va": 7322316,
+   "off": 3128012,
+   "sec": ".rdata",
+   "text": "[field name]",
+   "xrefs": [
+    5236856
+   ]
+  },
+  {
+   "va": 7323068,
+   "off": 3128764,
+   "sec": ".rdata",
+   "text": "[display effect rate]",
+   "xrefs": [
+    5247295
+   ]
+  },
+  {
+   "va": 7323668,
+   "off": 3129364,
+   "sec": ".rdata",
+   "text": "SKILL ERROR : ",
+   "xrefs": [
+    5257888
+   ]
+  },
+  {
+   "va": 7323880,
+   "off": 3129576,
+   "sec": ".rdata",
+   "text": "[skill under cooltime effect]",
+   "xrefs": [
+    5256283
+   ]
+  },
+  {
+   "va": 7323944,
+   "off": 3129640,
+   "sec": ".rdata",
+   "text": "[skill fitness growtype]",
+   "xrefs": [
+    5255915
+   ]
+  },
+  {
+   "va": 7324036,
+   "off": 3129732,
+   "sec": ".rdata",
+   "text": "[skill class]",
+   "xrefs": [
+    5255707
+   ]
+  },
+  {
+   "va": 7324076,
+   "off": 3129772,
+   "sec": ".rdata",
+   "text": "[steel learning skill]",
+   "xrefs": [
+    5255527
+   ]
+  },
+  {
+   "va": 7324100,
+   "off": 3129796,
+   "sec": ".rdata",
+   "text": "[pre required skill]",
+   "xrefs": [
+    5255398
+   ]
+  },
+  {
+   "va": 7325188,
+   "off": 3130884,
+   "sec": ".rdata",
+   "text": "[map name]",
+   "xrefs": [
+    5274115
+   ]
+  },
+  {
+   "va": 7325576,
+   "off": 3131272,
+   "sec": ".rdata",
+   "text": "[growtype name]",
+   "xrefs": [
+    5292960
+   ]
+  },
+  {
+   "va": 7326436,
+   "off": 3132132,
+   "sec": ".rdata",
+   "text": "[summon skill status up rate]",
+   "xrefs": [
+    5283719
+   ]
+  },
+  {
+   "va": 7326708,
+   "off": 3132404,
+   "sec": ".rdata",
+   "text": "[over skill motion]",
+   "xrefs": [
+    5291027
+   ]
+  },
+  {
+   "va": 7326728,
+   "off": 3132424,
+   "sec": ".rdata",
+   "text": "[skill motion]",
+   "xrefs": [
+    5290986
+   ]
+  },
+  {
+   "va": 7326776,
+   "off": 3132472,
+   "sec": ".rdata",
+   "text": "[learn overskill level]",
+   "xrefs": [
+    5290827
+   ]
+  },
+  {
+   "va": 7326852,
+   "off": 3132548,
+   "sec": ".rdata",
+   "text": "[over skill recovery time]",
+   "xrefs": [
+    5290508
+   ]
+  },
+  {
+   "va": 7326880,
+   "off": 3132576,
+   "sec": ".rdata",
+   "text": "[skill recovery time]",
+   "xrefs": [
+    5290466
+   ]
+  },
+  {
+   "va": 7355336,
+   "off": 3161032,
+   "sec": ".rdata",
+   "text": "PARTICLE CREATE FAIL! FILENAME[%s%s]",
+   "xrefs": [
+    5414218
+   ]
+  },
+  {
+   "va": 7355400,
+   "off": 3161096,
+   "sec": ".rdata",
+   "text": "ERROR : PVP_MODE : CNRDPVPInterface::getCurrentPVPMapFileName, ",
+   "xrefs": [
+    5423178
+   ]
+  },
+  {
+   "va": 7495544,
+   "off": 3301240,
+   "sec": ".rdata",
+   "text": "ITEM SHOP LOAD FAIL! FILENAME[%d]",
+   "xrefs": [
+    5661125,
+    5666024
+   ]
+  },
+  {
+   "va": 7496040,
+   "off": 3301736,
+   "sec": ".rdata",
+   "text": "importChannelScript - invalid channel name (requires STR)",
+   "xrefs": [
+    5678467
+   ]
+  },
+  {
+   "va": 7496320,
+   "off": 3302016,
+   "sec": ".rdata",
+   "text": "NPC LOAD FAIL! FILENAME[%s]",
+   "xrefs": [
+    5689552
+   ]
+  },
+  {
+   "va": 7496970,
+   "off": 3302666,
+   "sec": ".rdata",
+   "text": "Content-Disposition: form-data; name=\"%s\"",
+   "xrefs": []
+  },
+  {
+   "va": 7497030,
+   "off": 3302726,
+   "sec": ".rdata",
+   "text": "Content-Disposition: form-data; name=\"%s\"; filename=\"%s\"",
+   "xrefs": []
+  },
+  {
+   "va": 7497351,
+   "off": 3303047,
+   "sec": ".rdata",
+   "text": "=STACKABLE CREATE FAIL! FILENAME[%s]",
+   "xrefs": []
+  },
+  {
+   "va": 7504472,
+   "off": 3310168,
+   "sec": ".rdata",
+   "text": "Mail    <> id : %d, limit : %d, name : %s, money : %d",
+   "xrefs": [
+    5781241
+   ]
+  },
+  {
+   "va": 7504944,
+   "off": 3310640,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_MEMBER_MEMBER_LOGIN_OUT - flag:%d channel:%d name:%s",
+   "xrefs": [
+    5777838
+   ]
+  },
+  {
+   "va": 7505184,
+   "off": 3310880,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_ENTER - Guild[%d] Guild_Name[%s] Name[%s]",
+   "xrefs": [
+    5777029
+   ]
+  },
+  {
+   "va": 7505248,
+   "off": 3310944,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_MEMBER_LOGIN_OUT - flag:%d channel:%d name:%s",
+   "xrefs": [
+    5776683
+   ]
+  },
+  {
+   "va": 7505708,
+   "off": 3311404,
+   "sec": ".rdata",
+   "text": "Name [%s], Level %d, Job %d, GrowType %d, Unique ID %d",
+   "xrefs": [
+    5775586,
+    5802593
+   ]
+  },
+  {
+   "va": 7508044,
+   "off": 3313740,
+   "sec": ".rdata",
+   "text": "lastAttackerServerId %d addKP %d displayExp %d",
+   "xrefs": [
+    5764766
+   ]
+  },
+  {
+   "va": 7509720,
+   "off": 3315416,
+   "sec": ".rdata",
+   "text": "SkillIndex %d, BonusSp %d",
+   "xrefs": [
+    5756732,
+    5756831
+   ]
+  },
+  {
+   "va": 7509768,
+   "off": 3315464,
+   "sec": ".rdata",
+   "text": "SlotIndex %d, SkillIndex %d, Level %d",
+   "xrefs": [
+    5756486,
+    5798768
+   ]
+  },
+  {
+   "va": 7510604,
+   "off": 3316300,
+   "sec": ".rdata",
+   "text": "MessageType %d, name %s, MessageLength %d",
+   "xrefs": [
+    5752804
+   ]
+  },
+  {
+   "va": 7511336,
+   "off": 3317032,
+   "sec": ".rdata",
+   "text": "[%5d] Name[%s], Job %d, GrowType %d, Level %d, UserState %d, PvpRank %d, Guild %d, Donkey %d, Creature %d, Creature Name [%s]",
+   "xrefs": [
+    5747502
+   ]
+  },
+  {
+   "va": 7511464,
+   "off": 3317160,
+   "sec": ".rdata",
+   "text": "SkillIndex %d, SkillLevel %d",
+   "xrefs": [
+    5746926
+   ]
+  },
+  {
+   "va": 7511496,
+   "off": 3317192,
+   "sec": ".rdata",
+   "text": "SkillNumber %d",
+   "xrefs": [
+    5746852,
+    5756347
+   ]
+  },
+  {
+   "va": 7511696,
+   "off": 3317392,
+   "sec": ".rdata",
+   "text": "ChannelName [%s], TodaySeed %u %u, ServerIndex %d channelIndex %d",
+   "xrefs": [
+    5745237
+   ]
+  },
+  {
+   "va": 7513145,
+   "off": 3318841,
+   "sec": ".rdata",
+   "text": "lower member - level:%d name:%s channel:%d",
+   "xrefs": []
+  },
+  {
+   "va": 7513217,
+   "off": 3318913,
+   "sec": ".rdata",
+   "text": "upper member- level:%d name:%s channel:%d",
+   "xrefs": []
+  },
+  {
+   "va": 7513872,
+   "off": 3319568,
+   "sec": ".rdata",
+   "text": "Name [%s]",
+   "xrefs": [
+    5802898
+   ]
+  },
+  {
+   "va": 7516028,
+   "off": 3321724,
+   "sec": ".rdata",
+   "text": "GrowType %d, SkillNumber %d",
+   "xrefs": [
+    5798671
+   ]
+  },
+  {
+   "va": 7516776,
+   "off": 3322472,
+   "sec": ".rdata",
+   "text": "Sp %d, SlotIndex %d, SkillIndex %d, Level %d",
+   "xrefs": [
+    5794747
+   ]
+  },
+  {
+   "va": 7580644,
+   "off": 3386340,
+   "sec": ".rdata",
+   "text": "PASSIVEOBJECT CREATE FAIL! FILENAME[%s]",
+   "xrefs": [
+    6294621
+   ]
+  },
+  {
+   "va": 7580796,
+   "off": 3386492,
+   "sec": ".rdata",
+   "text": "[skill prob]",
+   "xrefs": [
+    6297634
+   ]
+  },
+  {
+   "va": 7580812,
+   "off": 3386508,
+   "sec": ".rdata",
+   "text": "[skill info]",
+   "xrefs": [
+    6297402
+   ]
+  },
+  {
+   "va": 7592832,
+   "off": 3398528,
+   "sec": ".rdata",
+   "text": "ZOOM_UP",
+   "xrefs": [
+    6457218
+   ]
+  },
+  {
+   "va": 7593679,
+   "off": 3399375,
+   "sec": ".rdata",
+   "text": "=GET_SKILL",
+   "xrefs": []
+  },
+  {
+   "va": 7594732,
+   "off": 3400428,
+   "sec": ".rdata",
+   "text": "ProductName",
+   "xrefs": []
+  },
+  {
+   "va": 7594760,
+   "off": 3400456,
+   "sec": ".rdata",
+   "text": "OriginalFilename",
+   "xrefs": []
+  },
+  {
+   "va": 7594812,
+   "off": 3400508,
+   "sec": ".rdata",
+   "text": "InternalName",
+   "xrefs": []
+  },
+  {
+   "va": 7594856,
+   "off": 3400552,
+   "sec": ".rdata",
+   "text": "CompanyName",
+   "xrefs": []
+  },
+  {
+   "va": 7617760,
+   "off": 3423456,
+   "sec": ".rdata",
+   "text": "Failed to read Element name",
+   "xrefs": []
+  },
+  {
+   "va": 7621836,
+   "off": 3427532,
+   "sec": ".rdata",
+   "text": "<program name unknown>",
+   "xrefs": [
+    6754795,
+    6761602
+   ]
+  },
+  {
+   "va": 7624056,
+   "off": 3429752,
+   "sec": ".rdata",
+   "text": "Filename too long",
+   "xrefs": []
+  },
+  {
+   "va": 7853498,
+   "off": 3659194,
+   "sec": ".rdata",
+   "text": "GetModuleFileNameA",
+   "xrefs": []
+  },
+  {
+   "va": 7855392,
+   "off": 3661088,
+   "sec": ".rdata",
+   "text": "IsZoomed",
+   "xrefs": []
+  },
+  {
+   "va": 7862704,
+   "off": 3668400,
+   "sec": ".data",
+   "text": ".?AVCamera@@",
+   "xrefs": []
+  },
+  {
+   "va": 7930292,
+   "off": 3735988,
+   "sec": ".data",
+   "text": ".?AVCNRDSkillInventoryWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7930400,
+   "off": 3736096,
+   "sec": ".data",
+   "text": ".?AVCNRDPrivateStoreWindow_Display@@",
+   "xrefs": []
+  },
+  {
+   "va": 7930800,
+   "off": 3736496,
+   "sec": ".data",
+   "text": ".?AVCNRDSkillBuyWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7931568,
+   "off": 3737264,
+   "sec": ".data",
+   "text": ".?AVCNRDSkill@@",
+   "xrefs": []
+  },
+  {
+   "va": 7948336,
+   "off": 3754032,
+   "sec": ".data",
+   "text": ".?AVCNRDSkillBuyConfirmWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7950724,
+   "off": 3756420,
+   "sec": ".data",
+   "text": ".?AVCNRDSkillInfoWindow@@",
+   "xrefs": []
+  }
+ ],
+ "T2_dmgnum": [
+  {
+   "va": 7088556,
+   "off": 2894252,
+   "sec": ".rdata",
+   "text": "NeopleFontFile",
+   "xrefs": [
+    4288426,
+    4288668
+   ]
+  },
+  {
+   "va": 7114128,
+   "off": 2919824,
+   "sec": ".rdata",
+   "text": "[test user number]",
+   "xrefs": [
+    4758953
+   ]
+  },
+  {
+   "va": 7114984,
+   "off": 2920680,
+   "sec": ".rdata",
+   "text": "EyeOfBeholder::open_eye - number of CRC blocks = %d",
+   "xrefs": [
+    4766691
+   ]
+  },
+  {
+   "va": 7123252,
+   "off": 2928948,
+   "sec": ".rdata",
+   "text": "SCORE_UNIONHIT",
+   "xrefs": []
+  },
+  {
+   "va": 7303348,
+   "off": 3109044,
+   "sec": ".rdata",
+   "text": "R_GN_DMG",
+   "xrefs": [
+    4995289
+   ]
+  },
+  {
+   "va": 7314312,
+   "off": 3120008,
+   "sec": ".rdata",
+   "text": "Common/HitEffect/Animation/UnionHit.ani",
+   "xrefs": [
+    5146612
+   ]
+  },
+  {
+   "va": 7321448,
+   "off": 3127144,
+   "sec": ".rdata",
+   "text": "[party user number reward bonusrate]",
+   "xrefs": [
+    5228050
+   ]
+  },
+  {
+   "va": 7321552,
+   "off": 3127248,
+   "sec": ".rdata",
+   "text": "[result reward prob number]",
+   "xrefs": [
+    5227807
+   ]
+  },
+  {
+   "va": 7321616,
+   "off": 3127312,
+   "sec": ".rdata",
+   "text": "[party user number drop bonusrate]",
+   "xrefs": [
+    5227698
+   ]
+  },
+  {
+   "va": 7321700,
+   "off": 3127396,
+   "sec": ".rdata",
+   "text": "[drop prob number]",
+   "xrefs": [
+    5227475
+   ]
+  },
+  {
+   "va": 7321784,
+   "off": 3127480,
+   "sec": ".rdata",
+   "text": "[party user number exp bonusrate]",
+   "xrefs": [
+    5227315
+   ]
+  },
+  {
+   "va": 7323264,
+   "off": 3128960,
+   "sec": ".rdata",
+   "text": "[maximum create number]",
+   "xrefs": [
+    5246896
+   ]
+  },
+  {
+   "va": 7325172,
+   "off": 3130868,
+   "sec": ".rdata",
+   "text": "[player number]",
+   "xrefs": [
+    5274159
+   ]
+  },
+  {
+   "va": 7496104,
+   "off": 3301800,
+   "sec": ".rdata",
+   "text": "importChannelScript - invalid channel number. %d already exists",
+   "xrefs": [
+    5678353
+   ]
+  },
+  {
+   "va": 7505764,
+   "off": 3311460,
+   "sec": ".rdata",
+   "text": "FriendInfoNumber %d",
+   "xrefs": [
+    5775425
+   ]
+  },
+  {
+   "va": 7505984,
+   "off": 3311680,
+   "sec": ".rdata",
+   "text": "WinNumber %d, LoseNumber %d curPVPExp %d minPVPExp %d maxPVPExp %d",
+   "xrefs": [
+    5773975
+   ]
+  },
+  {
+   "va": 7506876,
+   "off": 3312572,
+   "sec": ".rdata",
+   "text": "RoomIndex %d, SeatNumber %d",
+   "xrefs": [
+    5769328
+   ]
+  },
+  {
+   "va": 7507172,
+   "off": 3312868,
+   "sec": ".rdata",
+   "text": "WAR RoomNumber %d",
+   "xrefs": [
+    5768406
+   ]
+  },
+  {
+   "va": 7507288,
+   "off": 3312984,
+   "sec": ".rdata",
+   "text": "PVP RoomNumber %d",
+   "xrefs": [
+    5767842
+   ]
+  },
+  {
+   "va": 7508272,
+   "off": 3313968,
+   "sec": ".rdata",
+   "text": "MonsterUniqueId %d, ItemNumber %d",
+   "xrefs": [
+    5764190
+   ]
+  },
+  {
+   "va": 7508388,
+   "off": 3314084,
+   "sec": ".rdata",
+   "text": "ItemIndex %d, StackNumber %d",
+   "xrefs": [
+    5763128
+   ]
+  },
+  {
+   "va": 7509328,
+   "off": 3315024,
+   "sec": ".rdata",
+   "text": "MapIndex %d, MonsterNumber %d",
+   "xrefs": [
+    5759130
+   ]
+  },
+  {
+   "va": 7509520,
+   "off": 3315216,
+   "sec": ".rdata",
+   "text": "TownIndex %d, TownAreaIndex %d, UserNumber %d",
+   "xrefs": [
+    5757870
+   ]
+  },
+  {
+   "va": 7509696,
+   "off": 3315392,
+   "sec": ".rdata",
+   "text": "QuestNumber %d",
+   "xrefs": [
+    5757010
+   ]
+  },
+  {
+   "va": 7509748,
+   "off": 3315444,
+   "sec": ".rdata",
+   "text": "BonusSpNumber %d",
+   "xrefs": [
+    5756657
+   ]
+  },
+  {
+   "va": 7510264,
+   "off": 3315960,
+   "sec": ".rdata",
+   "text": "SlotNumber %d",
+   "xrefs": [
+    5754820,
+    5755703
+   ]
+  },
+  {
+   "va": 7510496,
+   "off": 3316192,
+   "sec": ".rdata",
+   "text": "ItemSpace %d, ItemNumber %d",
+   "xrefs": [
+    5752963,
+    5753443
+   ]
+  },
+  {
+   "va": 7510776,
+   "off": 3316472,
+   "sec": ".rdata",
+   "text": "UserNumber %d",
+   "xrefs": [
+    5752158
+   ]
+  },
+  {
+   "va": 7511108,
+   "off": 3316804,
+   "sec": ".rdata",
+   "text": "PartyInfoNumber %d",
+   "xrefs": [
+    5749561
+   ]
+  },
+  {
+   "va": 7511268,
+   "off": 3316964,
+   "sec": ".rdata",
+   "text": "Number %d",
+   "xrefs": [
+    5748522
+   ]
+  },
+  {
+   "va": 7511496,
+   "off": 3317192,
+   "sec": ".rdata",
+   "text": "SkillNumber %d",
+   "xrefs": [
+    5746852,
+    5756347
+   ]
+  },
+  {
+   "va": 7511580,
+   "off": 3317276,
+   "sec": ".rdata",
+   "text": "EquipmentNumber %d",
+   "xrefs": [
+    5746337
+   ]
+  },
+  {
+   "va": 7514900,
+   "off": 3320596,
+   "sec": ".rdata",
+   "text": "ItemSpace %d, SlotIndex %d, DropNumber %d",
+   "xrefs": [
+    5800785
+   ]
+  },
+  {
+   "va": 7516028,
+   "off": 3321724,
+   "sec": ".rdata",
+   "text": "GrowType %d, SkillNumber %d",
+   "xrefs": [
+    5798671
+   ]
+  },
+  {
+   "va": 7516076,
+   "off": 3321772,
+   "sec": ".rdata",
+   "text": "ItemTypeNumber %d",
+   "xrefs": [
+    5797864,
+    5798273
+   ]
+  },
+  {
+   "va": 7516516,
+   "off": 3322212,
+   "sec": ".rdata",
+   "text": "QuestIndex %d, QuestTrigger %d, AcceptItemNumber %d",
+   "xrefs": [
+    5796599
+   ]
+  },
+  {
+   "va": 7517192,
+   "off": 3322888,
+   "sec": ".rdata",
+   "text": "OutputItemTypeNumber %d",
+   "xrefs": [
+    5792592,
+    5793373
+   ]
+  },
+  {
+   "va": 7517216,
+   "off": 3322912,
+   "sec": ".rdata",
+   "text": "ItemSpace %d, SlotIndex %d, ItemNumber %d",
+   "xrefs": [
+    5792335,
+    5797964
+   ]
+  },
+  {
+   "va": 7517260,
+   "off": 3322956,
+   "sec": ".rdata",
+   "text": "InputItemTypeNumber %d",
+   "xrefs": [
+    5792229
+   ]
+  },
+  {
+   "va": 7517748,
+   "off": 3323444,
+   "sec": ".rdata",
+   "text": "Money %d, ItemSpace %d, ItemSlotIndex %d, SellItemNumber %d",
+   "xrefs": [
+    5791060
+   ]
+  },
+  {
+   "va": 7518156,
+   "off": 3323852,
+   "sec": ".rdata",
+   "text": "Money %d, Medal %d, Cash %d, ItemNumber %d",
+   "xrefs": [
+    5790010
+   ]
+  },
+  {
+   "va": 7518424,
+   "off": 3324120,
+   "sec": ".rdata",
+   "text": "ItemSpace1 %d, ItemSlotIndex1 %d, MoveNumber %d, ItemSpace2 %d, ItemSlotIndex2 %d",
+   "xrefs": [
+    5788070
+   ]
+  },
+  {
+   "va": 7518540,
+   "off": 3324236,
+   "sec": ".rdata",
+   "text": "SlotIndex %d, StackNumber %d",
+   "xrefs": [
+    5787588
+   ]
+  },
+  {
+   "va": 7518572,
+   "off": 3324268,
+   "sec": ".rdata",
+   "text": "ItemSpace %d, SlotNumber %d",
+   "xrefs": [
+    5787496
+   ]
+  },
+  {
+   "va": 7519108,
+   "off": 3324804,
+   "sec": ".rdata",
+   "text": "ClearQuestNumber %d",
+   "xrefs": [
+    5784557
+   ]
+  },
+  {
+   "va": 7519864,
+   "off": 3325560,
+   "sec": ".rdata",
+   "text": "R_GHOUL_DMG",
+   "xrefs": [
+    5824637
+   ]
+  },
+  {
+   "va": 7525664,
+   "off": 3331360,
+   "sec": ".rdata",
+   "text": "SHU_DMG",
+   "xrefs": [
+    5836512
+   ]
+  },
+  {
+   "va": 7526316,
+   "off": 3332012,
+   "sec": ".rdata",
+   "text": "R_KERA_DMG",
+   "xrefs": [
+    5842608
+   ]
+  },
+  {
+   "va": 7526384,
+   "off": 3332080,
+   "sec": ".rdata",
+   "text": "R_LUIS_DMG",
+   "xrefs": [
+    5846723
+   ]
+  },
+  {
+   "va": 7526580,
+   "off": 3332276,
+   "sec": ".rdata",
+   "text": "R_VINO_DMG",
+   "xrefs": [
+    5849168
+   ]
+  },
+  {
+   "va": 7526824,
+   "off": 3332520,
+   "sec": ".rdata",
+   "text": "R_FOX_DMG",
+   "xrefs": [
+    5851987,
+    5854394,
+    5859802,
+    5866080,
+    5870672
+   ]
+  },
+  {
+   "va": 7527088,
+   "off": 3332784,
+   "sec": ".rdata",
+   "text": "R_GOBLIN_DMG",
+   "xrefs": [
+    5871933,
+    5876206,
+    5880035,
+    5885725,
+    5887279,
+    5888335,
+    5890704,
+    5897411,
+    5905791,
+    5909166
+   ]
+  },
+  {
+   "va": 7530228,
+   "off": 3335924,
+   "sec": ".rdata",
+   "text": "R_TAU_DMG",
+   "xrefs": [
+    5910414,
+    5911918,
+    5913824,
+    5918196,
+    5918416,
+    5921261
+   ]
+  },
+  {
+   "va": 7531032,
+   "off": 3336728,
+   "sec": ".rdata",
+   "text": "GOLEM_DMG",
+   "xrefs": [
+    5926653
+   ]
+  },
+  {
+   "va": 7532264,
+   "off": 3337960,
+   "sec": ".rdata",
+   "text": "STONE_DMG",
+   "xrefs": [
+    5938496
+   ]
+  },
+  {
+   "va": 7532360,
+   "off": 3338056,
+   "sec": ".rdata",
+   "text": "DOLL_DMG",
+   "xrefs": [
+    5938632
+   ]
+  },
+  {
+   "va": 7532492,
+   "off": 3338188,
+   "sec": ".rdata",
+   "text": "FLYDRAGON_DMG",
+   "xrefs": [
+    5948745,
+    5951075
+   ]
+  },
+  {
+   "va": 7532676,
+   "off": 3338372,
+   "sec": ".rdata",
+   "text": "HUNTER_DMG",
+   "xrefs": [
+    5954414
+   ]
+  },
+  {
+   "va": 7533164,
+   "off": 3338860,
+   "sec": ".rdata",
+   "text": "ZOMBIE_DMG",
+   "xrefs": [
+    5960298
+   ]
+  },
+  {
+   "va": 7533288,
+   "off": 3338984,
+   "sec": ".rdata",
+   "text": "DRAGONMAN_DMG",
+   "xrefs": [
+    5965423,
+    5970015
+   ]
+  },
+  {
+   "va": 7533820,
+   "off": 3339516,
+   "sec": ".rdata",
+   "text": "R_ZIEG_DMG",
+   "xrefs": [
+    5973798
+   ]
+  },
+  {
+   "va": 7534252,
+   "off": 3339948,
+   "sec": ".rdata",
+   "text": "SFISH_DMG",
+   "xrefs": [
+    5979994
+   ]
+  },
+  {
+   "va": 7534724,
+   "off": 3340420,
+   "sec": ".rdata",
+   "text": "BELIEVER_DMG",
+   "xrefs": [
+    5999708
+   ]
+  },
+  {
+   "va": 7535724,
+   "off": 3341420,
+   "sec": ".rdata",
+   "text": "R_WRAITH_DMG",
+   "xrefs": [
+    6017560
+   ]
+  },
+  {
+   "va": 7536360,
+   "off": 3342056,
+   "sec": ".rdata",
+   "text": "R_SPIDER_DMG",
+   "xrefs": [
+    6030274,
+    6030419
+   ]
+  },
+  {
+   "va": 7536440,
+   "off": 3342136,
+   "sec": ".rdata",
+   "text": "R_KSPIDER_DMG",
+   "xrefs": [
+    6030560
+   ]
+  },
+  {
+   "va": 7538628,
+   "off": 3344324,
+   "sec": ".rdata",
+   "text": "R_DENDROID_DMG",
+   "xrefs": [
+    6051834
+   ]
+  },
+  {
+   "va": 7538964,
+   "off": 3344660,
+   "sec": ".rdata",
+   "text": "WATERSOUL_DMG",
+   "xrefs": [
+    6062789
+   ]
+  },
+  {
+   "va": 7539128,
+   "off": 3344824,
+   "sec": ".rdata",
+   "text": "FIRESOUL_DMG",
+   "xrefs": [
+    6063269
+   ]
+  },
+  {
+   "va": 7539292,
+   "off": 3344988,
+   "sec": ".rdata",
+   "text": "DARKSOUL_DMG",
+   "xrefs": [
+    6063749
+   ]
+  },
+  {
+   "va": 7539712,
+   "off": 3345408,
+   "sec": ".rdata",
+   "text": "LIGHTSOUL_DMG",
+   "xrefs": [
+    6066179,
+    6906615
+   ]
+  },
+  {
+   "va": 7540040,
+   "off": 3345736,
+   "sec": ".rdata",
+   "text": "LOTUS_DMG",
+   "xrefs": [
+    6075892
+   ]
+  },
+  {
+   "va": 7540220,
+   "off": 3345916,
+   "sec": ".rdata",
+   "text": "R_ECHEVERRA_DMG",
+   "xrefs": [
+    6079646
+   ]
+  },
+  {
+   "va": 7540804,
+   "off": 3346500,
+   "sec": ".rdata",
+   "text": "R_GIANT_DMG",
+   "xrefs": [
+    6084909
+   ]
+  },
+  {
+   "va": 7542920,
+   "off": 3348616,
+   "sec": ".rdata",
+   "text": "R_DEFEN_GUARD_DMG",
+   "xrefs": [
+    6122092
+   ]
+  },
+  {
+   "va": 7567980,
+   "off": 3373676,
+   "sec": ".rdata",
+   "text": "EVIL_DMG",
+   "xrefs": [
+    6135943
+   ]
+  },
+  {
+   "va": 7570736,
+   "off": 3376432,
+   "sec": ".rdata",
+   "text": "R_WZ_DMG",
+   "xrefs": [
+    6149528
+   ]
+  },
+  {
+   "va": 7573960,
+   "off": 3379656,
+   "sec": ".rdata",
+   "text": "R_FT_DMG",
+   "xrefs": [
+    6185237
+   ]
+  },
+  {
+   "va": 7575884,
+   "off": 3381580,
+   "sec": ".rdata",
+   "text": "R_SM_DMG",
+   "xrefs": [
+    6221807
+   ]
+  },
+  {
+   "va": 7594960,
+   "off": 3400656,
+   "sec": ".rdata",
+   "text": "AURA_ICE_DMG",
+   "xrefs": [
+    6590644
+   ]
+  },
+  {
+   "va": 7633304,
+   "off": 3439000,
+   "sec": ".rdata",
+   "text": "Warning: unknown JFIF revision number %d.%02d",
+   "xrefs": []
+  },
+  {
+   "va": 7634312,
+   "off": 3440008,
+   "sec": ".rdata",
+   "text": "Unknown JFIF minor revision number %d.%02d",
+   "xrefs": []
+  },
+  {
+   "va": 7854584,
+   "off": 3660280,
+   "sec": ".rdata",
+   "text": "CreateFontA",
+   "xrefs": []
+  },
+  {
+   "va": 7862024,
+   "off": 3667720,
+   "sec": ".data",
+   "text": ".?AVCNNumberSet@nengine@@",
+   "xrefs": []
+  },
+  {
+   "va": 7929924,
+   "off": 3735620,
+   "sec": ".data",
+   "text": ".?AVCNRDStackNumberSet@@",
+   "xrefs": []
+  }
+ ],
+ "T3_shadow": [
+  {
+   "va": 7113907,
+   "off": 2919603,
+   "sec": ".rdata",
+   "text": "=WindShadow",
+   "xrefs": []
+  },
+  {
+   "va": 7114916,
+   "off": 2920612,
+   "sec": ".rdata",
+   "text": "VISIBLE SHADOW",
+   "xrefs": []
+  },
+  {
+   "va": 7122984,
+   "off": 2928680,
+   "sec": ".rdata",
+   "text": "[SHADOW]",
+   "xrefs": [
+    4802370
+   ]
+  },
+  {
+   "va": 7325136,
+   "off": 3130832,
+   "sec": ".rdata",
+   "text": "[shadow type]",
+   "xrefs": [
+    5274303
+   ]
+  },
+  {
+   "va": 7941008,
+   "off": 3746704,
+   "sec": ".data",
+   "text": ".?AVCNEquipmentShadowVeilCoat@@",
+   "xrefs": []
+  }
+ ],
+ "T4_screenfx": [
+  {
+   "va": 7091824,
+   "off": 2897520,
+   "sec": ".rdata",
+   "text": "ScreenShot",
+   "xrefs": [
+    4326108,
+    4326121
+   ]
+  },
+  {
+   "va": 7097652,
+   "off": 2903348,
+   "sec": ".rdata",
+   "text": "Monster/Common/Particle/MonsterDieFlashYoung.ptl",
+   "xrefs": [
+    4435468
+   ]
+  },
+  {
+   "va": 7112759,
+   "off": 2918455,
+   "sec": ".rdata",
+   "text": "CRESULT_FLASH",
+   "xrefs": []
+  },
+  {
+   "va": 7299652,
+   "off": 3105348,
+   "sec": ".rdata",
+   "text": "LEVELING_FLASH",
+   "xrefs": [
+    4945515
+   ]
+  },
+  {
+   "va": 7323720,
+   "off": 3129416,
+   "sec": ".rdata",
+   "text": "[shake screen]",
+   "xrefs": [
+    5257742
+   ]
+  },
+  {
+   "va": 7490136,
+   "off": 3295832,
+   "sec": ".rdata",
+   "text": "LETTER_FADE_IN_02",
+   "xrefs": [
+    5577262
+   ]
+  },
+  {
+   "va": 7490172,
+   "off": 3295868,
+   "sec": ".rdata",
+   "text": "LETTER_FADE_IN_01",
+   "xrefs": [
+    5581151
+   ]
+  },
+  {
+   "va": 7533748,
+   "off": 3339444,
+   "sec": ".rdata",
+   "text": "SHIELD_FLASH",
+   "xrefs": [
+    5972512,
+    5993906
+   ]
+  },
+  {
+   "va": 7572432,
+   "off": 3378128,
+   "sec": ".rdata",
+   "text": "Effect/Animation/LaunchBlackCatCast2.ani",
+   "xrefs": [
+    6172390,
+    6172413
+   ]
+  },
+  {
+   "va": 7572476,
+   "off": 3378172,
+   "sec": ".rdata",
+   "text": "Effect/Animation/LaunchBlackCatCast1.ani",
+   "xrefs": [
+    6172297,
+    6172320
+   ]
+  },
+  {
+   "va": 7573024,
+   "off": 3378720,
+   "sec": ".rdata",
+   "text": "R_WZ_PALMFLASH",
+   "xrefs": [
+    6168610
+   ]
+  },
+  {
+   "va": 7573040,
+   "off": 3378736,
+   "sec": ".rdata",
+   "text": "PALM_FLASH",
+   "xrefs": [
+    6168589
+   ]
+  },
+  {
+   "va": 7578652,
+   "off": 3384348,
+   "sec": ".rdata",
+   "text": "Character/Swordman/Effect/Animation/MindFlashHead.ani",
+   "xrefs": [
+    6262305
+   ]
+  },
+  {
+   "va": 7578708,
+   "off": 3384404,
+   "sec": ".rdata",
+   "text": "Character/Swordman/Effect/Animation/MindFlashOverLoop.ani",
+   "xrefs": [
+    6262222
+   ]
+  },
+  {
+   "va": 7578768,
+   "off": 3384464,
+   "sec": ".rdata",
+   "text": "Character/Swordman/Effect/Animation/MindFlashUnderLoop.ani",
+   "xrefs": [
+    6262160
+   ]
+  },
+  {
+   "va": 7578828,
+   "off": 3384524,
+   "sec": ".rdata",
+   "text": "Character/Swordman/Effect/Animation/MindFlashOverStart.ani",
+   "xrefs": [
+    6262098
+   ]
+  },
+  {
+   "va": 7578888,
+   "off": 3384584,
+   "sec": ".rdata",
+   "text": "Character/Swordman/Effect/Animation/MindFlashUnderStart.ani",
+   "xrefs": [
+    6262033
+   ]
+  },
+  {
+   "va": 7580272,
+   "off": 3385968,
+   "sec": ".rdata",
+   "text": "Monster/Common/Animation/MonsterDieFlash.ani",
+   "xrefs": [
+    6284728
+   ]
+  },
+  {
+   "va": 7615888,
+   "off": 3421584,
+   "sec": ".rdata",
+   "text": "CROSSFADE_TO_OUT_TIME",
+   "xrefs": [
+    6693358
+   ]
+  },
+  {
+   "va": 7642928,
+   "off": 3448624,
+   "sec": ".rdata",
+   "text": "ScreenShot Capture FAIL!!",
+   "xrefs": [
+    6920646
+   ]
+  },
+  {
+   "va": 7642956,
+   "off": 3448652,
+   "sec": ".rdata",
+   "text": "ScreenShot File [",
+   "xrefs": [
+    6920268
+   ]
+  },
+  {
+   "va": 7855136,
+   "off": 3660832,
+   "sec": ".rdata",
+   "text": "ClientToScreen",
+   "xrefs": []
+  },
+  {
+   "va": 7933396,
+   "off": 3739092,
+   "sec": ".data",
+   "text": ".?AVCNBlackLugaru@@",
+   "xrefs": []
+  },
+  {
+   "va": 7933424,
+   "off": 3739120,
+   "sec": ".data",
+   "text": ".?AVCNWhiteLugaru@@",
+   "xrefs": []
+  },
+  {
+   "va": 7939324,
+   "off": 3745020,
+   "sec": ".data",
+   "text": ".?AVCNEquipmentJetBlackBertesCoat@@",
+   "xrefs": []
+  },
+  {
+   "va": 7941384,
+   "off": 3747080,
+   "sec": ".data",
+   "text": ".?AVCNEquipmentBlackLunaTunic@@",
+   "xrefs": []
+  },
+  {
+   "va": 7944752,
+   "off": 3750448,
+   "sec": ".data",
+   "text": ".?AVCNLaunchBlackCat@@",
+   "xrefs": []
+  }
+ ],
+ "T5_status": [
+  {
+   "va": 7097276,
+   "off": 2902972,
+   "sec": ".rdata",
+   "text": "Common/CommonEffect/Particle/PoisonSpoutMove.ptl",
+   "xrefs": [
+    4435849
+   ]
+  },
+  {
+   "va": 7097328,
+   "off": 2903024,
+   "sec": ".rdata",
+   "text": "Common/CommonEffect/Particle/PoisonSpoutDownSmall.ptl",
+   "xrefs": [
+    4435796
+   ]
+  },
+  {
+   "va": 7097384,
+   "off": 2903080,
+   "sec": ".rdata",
+   "text": "Common/CommonEffect/Particle/PoisonSpoutDownLarge.ptl",
+   "xrefs": [
+    4435738
+   ]
+  },
+  {
+   "va": 7098136,
+   "off": 2903832,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Particle/FreezeParticle.ptl",
+   "xrefs": [
+    4434991
+   ]
+  },
+  {
+   "va": 7106308,
+   "off": 2912004,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Blind1.img",
+   "xrefs": [
+    4565238,
+    4812298
+   ]
+  },
+  {
+   "va": 7107469,
+   "off": 2913165,
+   "sec": ".rdata",
+   "text": "STUN Server",
+   "xrefs": []
+  },
+  {
+   "va": 7123884,
+   "off": 2929580,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Particle/StoneCurseDestroy.ptl",
+   "xrefs": [
+    4814510
+   ]
+  },
+  {
+   "va": 7123987,
+   "off": 2929683,
+   "sec": ".rdata",
+   "text": "<Common/ActiveStatus/Animation/StoneCurse.ani",
+   "xrefs": []
+  },
+  {
+   "va": 7124043,
+   "off": 2929739,
+   "sec": ".rdata",
+   "text": ";Common/ActiveStatus/Animation/Freeze3.ani",
+   "xrefs": []
+  },
+  {
+   "va": 7124088,
+   "off": 2929784,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/Freeze2.ani",
+   "xrefs": [
+    4814676
+   ]
+  },
+  {
+   "va": 7124132,
+   "off": 2929828,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/Freeze1.ani",
+   "xrefs": [
+    4814620
+   ]
+  },
+  {
+   "va": 7124176,
+   "off": 2929872,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/Bleeding12Age.ani",
+   "xrefs": [
+    4816325
+   ]
+  },
+  {
+   "va": 7124224,
+   "off": 2929920,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/Bleeding.ani",
+   "xrefs": [
+    4816287
+   ]
+  },
+  {
+   "va": 7124448,
+   "off": 2930144,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/Blind2.ani",
+   "xrefs": [
+    4815936
+   ]
+  },
+  {
+   "va": 7124492,
+   "off": 2930188,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/Blind1.ani",
+   "xrefs": [
+    4815881
+   ]
+  },
+  {
+   "va": 7124536,
+   "off": 2930232,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Particle/CurseParticle.ptl",
+   "xrefs": [
+    4815797
+   ]
+  },
+  {
+   "va": 7124584,
+   "off": 2930280,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/Stun2.ani",
+   "xrefs": [
+    4815733
+   ]
+  },
+  {
+   "va": 7124624,
+   "off": 2930320,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/Stun1.ani",
+   "xrefs": [
+    4815674
+   ]
+  },
+  {
+   "va": 7124664,
+   "off": 2930360,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/ActiveStatus_BurnDamage_Effect.ani",
+   "xrefs": [
+    4815611
+   ]
+  },
+  {
+   "va": 7124732,
+   "off": 2930428,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Particle/PoisonParticle.ptl",
+   "xrefs": [
+    4815526
+   ]
+  },
+  {
+   "va": 7315272,
+   "off": 3120968,
+   "sec": ".rdata",
+   "text": "[ACTIVESTATUS_TOLERANCE_BLEEDING]",
+   "xrefs": []
+  },
+  {
+   "va": 7315348,
+   "off": 3121044,
+   "sec": ".rdata",
+   "text": "[ACTIVESTATUS_TOLERANCE_BURN]",
+   "xrefs": []
+  },
+  {
+   "va": 7315480,
+   "off": 3121176,
+   "sec": ".rdata",
+   "text": "[ACTIVESTATUS_TOLERANCE_BLIND]",
+   "xrefs": []
+  },
+  {
+   "va": 7315512,
+   "off": 3121208,
+   "sec": ".rdata",
+   "text": "[ACTIVESTATUS_TOLERANCE_CURSE]",
+   "xrefs": []
+  },
+  {
+   "va": 7315544,
+   "off": 3121240,
+   "sec": ".rdata",
+   "text": "[ACTIVESTATUS_TOLERANCE_STUN]",
+   "xrefs": []
+  },
+  {
+   "va": 7315576,
+   "off": 3121272,
+   "sec": ".rdata",
+   "text": "[ACTIVESTATUS_TOLERANCE_POISON]",
+   "xrefs": []
+  },
+  {
+   "va": 7315608,
+   "off": 3121304,
+   "sec": ".rdata",
+   "text": "[ACTIVESTATUS_TOLERANCE_FREEZE]",
+   "xrefs": []
+  },
+  {
+   "va": 7318380,
+   "off": 3124076,
+   "sec": ".rdata",
+   "text": "[bleeding]",
+   "xrefs": [
+    5206654
+   ]
+  },
+  {
+   "va": 7318408,
+   "off": 3124104,
+   "sec": ".rdata",
+   "text": "[burn]",
+   "xrefs": [
+    5206582,
+    5259724,
+    5296361
+   ]
+  },
+  {
+   "va": 7318444,
+   "off": 3124140,
+   "sec": ".rdata",
+   "text": "[blind]",
+   "xrefs": [
+    5206438
+   ]
+  },
+  {
+   "va": 7318452,
+   "off": 3124148,
+   "sec": ".rdata",
+   "text": "[curse]",
+   "xrefs": [
+    5206402
+   ]
+  },
+  {
+   "va": 7318460,
+   "off": 3124156,
+   "sec": ".rdata",
+   "text": "[stun]",
+   "xrefs": [
+    5206366
+   ]
+  },
+  {
+   "va": 7318468,
+   "off": 3124164,
+   "sec": ".rdata",
+   "text": "[poison]",
+   "xrefs": [
+    5206330
+   ]
+  },
+  {
+   "va": 7318480,
+   "off": 3124176,
+   "sec": ".rdata",
+   "text": "[freeze]",
+   "xrefs": [
+    5206294
+   ]
+  },
+  {
+   "va": 7318824,
+   "off": 3124520,
+   "sec": ".rdata",
+   "text": "[bleeding resistance]",
+   "xrefs": [
+    5205416
+   ]
+  },
+  {
+   "va": 7318876,
+   "off": 3124572,
+   "sec": ".rdata",
+   "text": "[burn resistance]",
+   "xrefs": [
+    5205322
+   ]
+  },
+  {
+   "va": 7318960,
+   "off": 3124656,
+   "sec": ".rdata",
+   "text": "[blind resistance]",
+   "xrefs": [
+    5205134
+   ]
+  },
+  {
+   "va": 7318980,
+   "off": 3124676,
+   "sec": ".rdata",
+   "text": "[curse resistance]",
+   "xrefs": [
+    5205087
+   ]
+  },
+  {
+   "va": 7319000,
+   "off": 3124696,
+   "sec": ".rdata",
+   "text": "[stun resistance]",
+   "xrefs": [
+    5205040
+   ]
+  },
+  {
+   "va": 7319020,
+   "off": 3124716,
+   "sec": ".rdata",
+   "text": "[poison resistance]",
+   "xrefs": [
+    5204993
+   ]
+  },
+  {
+   "va": 7319040,
+   "off": 3124736,
+   "sec": ".rdata",
+   "text": "[freeze resistance]",
+   "xrefs": [
+    5204946
+   ]
+  },
+  {
+   "va": 7508693,
+   "off": 3314389,
+   "sec": ".rdata",
+   "text": "   gainedBurningTimeExp %d gainedPremiumExp %d gainedMatchedChannelExp %d gainedMemberExp %d",
+   "xrefs": []
+  },
+  {
+   "va": 7519384,
+   "off": 3325080,
+   "sec": ".rdata",
+   "text": "isSkipCharacterSelect %d, lastPlayedServer %d lastPlayedCharacterSlotIndex %d curServer %d",
+   "xrefs": [
+    5782862
+   ]
+  },
+  {
+   "va": 7525382,
+   "off": 3331078,
+   "sec": ".rdata",
+   "text": "pACONDITION_STUN",
+   "xrefs": []
+  },
+  {
+   "va": 7532956,
+   "off": 3338652,
+   "sec": ".rdata",
+   "text": "Monster/Hunter/HA/blindfold.equ",
+   "xrefs": [
+    5956450
+   ]
+  },
+  {
+   "va": 7536148,
+   "off": 3341844,
+   "sec": ".rdata",
+   "text": "Particle/PoisonWeb.ptl",
+   "xrefs": [
+    6024823
+   ]
+  },
+  {
+   "va": 7540176,
+   "off": 3345872,
+   "sec": ".rdata",
+   "text": "Particle/PoisonBug.ptl",
+   "xrefs": [
+    6077249
+   ]
+  },
+  {
+   "va": 7571304,
+   "off": 3377000,
+   "sec": ".rdata",
+   "text": "WZ_ELEMENTAL_BURN",
+   "xrefs": [
+    6177726
+   ]
+  },
+  {
+   "va": 7573220,
+   "off": 3378916,
+   "sec": ".rdata",
+   "text": "Effect/Animation/ThrustUnder.ani",
+   "xrefs": [
+    6166424,
+    6166447
+   ]
+  },
+  {
+   "va": 7574044,
+   "off": 3379740,
+   "sec": ".rdata",
+   "text": "BURN_ATK",
+   "xrefs": [
+    6197124
+   ]
+  },
+  {
+   "va": 7574300,
+   "off": 3379996,
+   "sec": ".rdata",
+   "text": "R_FT_POISON_SPREAD",
+   "xrefs": [
+    6214583
+   ]
+  },
+  {
+   "va": 7575108,
+   "off": 3380804,
+   "sec": ".rdata",
+   "text": "Effect/Animation/RoarStun2.ani",
+   "xrefs": [
+    6206963,
+    6206986
+   ]
+  },
+  {
+   "va": 7575140,
+   "off": 3380836,
+   "sec": ".rdata",
+   "text": "Effect/Animation/RoarStun1.ani",
+   "xrefs": [
+    6206867,
+    6206890
+   ]
+  },
+  {
+   "va": 7575240,
+   "off": 3380936,
+   "sec": ".rdata",
+   "text": "BUFF_POISON_SPREAD",
+   "xrefs": [
+    6216716
+   ]
+  },
+  {
+   "va": 7579516,
+   "off": 3385212,
+   "sec": ".rdata",
+   "text": "CONDITION_BLIND",
+   "xrefs": [
+    6274229
+   ]
+  },
+  {
+   "va": 7579532,
+   "off": 3385228,
+   "sec": ".rdata",
+   "text": "CONDITION_CURSE",
+   "xrefs": [
+    6274210
+   ]
+  },
+  {
+   "va": 7579551,
+   "off": 3385247,
+   "sec": ".rdata",
+   "text": ";G_POISON_LOOP",
+   "xrefs": []
+  },
+  {
+   "va": 7579672,
+   "off": 3385368,
+   "sec": ".rdata",
+   "text": "PoisonFloor2.ani",
+   "xrefs": [
+    6278397
+   ]
+  },
+  {
+   "va": 7579692,
+   "off": 3385388,
+   "sec": ".rdata",
+   "text": "PoisonFloor1.ani",
+   "xrefs": [
+    6278390
+   ]
+  },
+  {
+   "va": 7579756,
+   "off": 3385452,
+   "sec": ".rdata",
+   "text": "Common/ActiveStatus/Animation/FreezeDie.ani",
+   "xrefs": [
+    6278759
+   ]
+  },
+  {
+   "va": 7580868,
+   "off": 3386564,
+   "sec": ".rdata",
+   "text": "[onAttack-blind]",
+   "xrefs": []
+  },
+  {
+   "va": 7580888,
+   "off": 3386584,
+   "sec": ".rdata",
+   "text": "[onAttack-poison]",
+   "xrefs": []
+  },
+  {
+   "va": 7580968,
+   "off": 3386664,
+   "sec": ".rdata",
+   "text": "[onAttack-bleeding]",
+   "xrefs": []
+  },
+  {
+   "va": 7580988,
+   "off": 3386684,
+   "sec": ".rdata",
+   "text": "[onAttack-stun]",
+   "xrefs": []
+  },
+  {
+   "va": 7582120,
+   "off": 3387816,
+   "sec": ".rdata",
+   "text": "Freeze",
+   "xrefs": [
+    6324756,
+    6325088
+   ]
+  },
+  {
+   "va": 7587544,
+   "off": 3393240,
+   "sec": ".rdata",
+   "text": "PassiveObject/Monster/Spider/Ani/PoisonWebLand.ani",
+   "xrefs": [
+    6406463
+   ]
+  },
+  {
+   "va": 7592572,
+   "off": 3398268,
+   "sec": ".rdata",
+   "text": "BURN_VINE",
+   "xrefs": [
+    6451039
+   ]
+  },
+  {
+   "va": 7593428,
+   "off": 3399124,
+   "sec": ".rdata",
+   "text": "PassiveObject/Monster/MonsterFlower/Particle/PoisonBug.ptl",
+   "xrefs": [
+    6478833
+   ]
+  },
+  {
+   "va": 7595784,
+   "off": 3401480,
+   "sec": ".rdata",
+   "text": "Common/Etc/Particle/Aura/CurseAura.ptl",
+   "xrefs": [
+    6594475
+   ]
+  },
+  {
+   "va": 7595824,
+   "off": 3401520,
+   "sec": ".rdata",
+   "text": "Monster/Ghoul/Particle/GhoulCurse.ptl",
+   "xrefs": [
+    6594615
+   ]
+  },
+  {
+   "va": 7935184,
+   "off": 3740880,
+   "sec": ".data",
+   "text": ".?AVCNBurningHela@@",
+   "xrefs": []
+  },
+  {
+   "va": 7936288,
+   "off": 3741984,
+   "sec": ".data",
+   "text": ".?AVCNPoisonSpider@@",
+   "xrefs": []
+  },
+  {
+   "va": 7938956,
+   "off": 3744652,
+   "sec": ".data",
+   "text": ".?AVCNAntiFreezePotion@@",
+   "xrefs": []
+  },
+  {
+   "va": 7941668,
+   "off": 3747364,
+   "sec": ".data",
+   "text": ".?AVCNEquipmentCurseArmorTodpursResist@@",
+   "xrefs": []
+  },
+  {
+   "va": 7941928,
+   "off": 3747624,
+   "sec": ".data",
+   "text": ".?AVCNEquipmentCurseOfKhazan@@",
+   "xrefs": []
+  },
+  {
+   "va": 7943536,
+   "off": 3749232,
+   "sec": ".data",
+   "text": ".?AVCNCurseBombSub@@",
+   "xrefs": []
+  },
+  {
+   "va": 7943896,
+   "off": 3749592,
+   "sec": ".data",
+   "text": ".?AVCNRoarStun@@",
+   "xrefs": []
+  },
+  {
+   "va": 7948056,
+   "off": 3753752,
+   "sec": ".data",
+   "text": ".?AVCNPoisonBug@@",
+   "xrefs": []
+  },
+  {
+   "va": 7953356,
+   "off": 3759052,
+   "sec": ".data",
+   "text": ".?AVCNCurseBomb@@",
+   "xrefs": []
+  },
+  {
+   "va": 7954036,
+   "off": 3759732,
+   "sec": ".data",
+   "text": ".?AVCNDarkDamageFromCurseAura@@",
+   "xrefs": []
+  },
+  {
+   "va": 7954108,
+   "off": 3759804,
+   "sec": ".data",
+   "text": ".?AVCNAuraMasterCurse@@",
+   "xrefs": []
+  }
+ ],
+ "T6_pvp": [
+  {
+   "va": 7089332,
+   "off": 2895028,
+   "sec": ".rdata",
+   "text": "@@UDP STOP - onChangeModule(), MODULE_TYPE_PVP 1",
+   "xrefs": [
+    4312416
+   ]
+  },
+  {
+   "va": 7089752,
+   "off": 2895448,
+   "sec": ".rdata",
+   "text": "Sprite/interface/battledungeon/battledungeon_result.img",
+   "xrefs": [
+    4322909
+   ]
+  },
+  {
+   "va": 7089888,
+   "off": 2895584,
+   "sec": ".rdata",
+   "text": "Sprite/interface/battledungeon/battledungeon.img",
+   "xrefs": [
+    4322861
+   ]
+  },
+  {
+   "va": 7090124,
+   "off": 2895820,
+   "sec": ".rdata",
+   "text": "Sprite/Interface/PVP_OnGameNet.img",
+   "xrefs": [
+    4322765
+   ]
+  },
+  {
+   "va": 7090412,
+   "off": 2896108,
+   "sec": ".rdata",
+   "text": "Sprite/Interface/PVP_RankSmallGlow.img",
+   "xrefs": [
+    4322653
+   ]
+  },
+  {
+   "va": 7090452,
+   "off": 2896148,
+   "sec": ".rdata",
+   "text": "Sprite/Interface/PVP_RankSmall.img",
+   "xrefs": [
+    4322637
+   ]
+  },
+  {
+   "va": 7090488,
+   "off": 2896184,
+   "sec": ".rdata",
+   "text": "Sprite/Interface/PVP_NormalizeEffect.img",
+   "xrefs": [
+    4322621
+   ]
+  },
+  {
+   "va": 7090532,
+   "off": 2896228,
+   "sec": ".rdata",
+   "text": "Sprite/Interface/PVP_Result.img",
+   "xrefs": [
+    4322605
+   ]
+  },
+  {
+   "va": 7090768,
+   "off": 2896464,
+   "sec": ".rdata",
+   "text": "Sprite/Interface/PVPTimeCount.img",
+   "xrefs": [
+    4322493
+   ]
+  },
+  {
+   "va": 7090804,
+   "off": 2896500,
+   "sec": ".rdata",
+   "text": "Sprite/Interface/PVP.img",
+   "xrefs": [
+    4322477
+   ]
+  },
+  {
+   "va": 7093900,
+   "off": 2899596,
+   "sec": ".rdata",
+   "text": "first battle end",
+   "xrefs": [
+    4372068
+   ]
+  },
+  {
+   "va": 7094556,
+   "off": 2900252,
+   "sec": ".rdata",
+   "text": "battle start",
+   "xrefs": [
+    4384263
+   ]
+  },
+  {
+   "va": 7094572,
+   "off": 2900268,
+   "sec": ".rdata",
+   "text": "last battle start",
+   "xrefs": [
+    4384227
+   ]
+  },
+  {
+   "va": 7094592,
+   "off": 2900288,
+   "sec": ".rdata",
+   "text": "R_GRENSELOS_BATTLE",
+   "xrefs": [
+    4384135
+   ]
+  },
+  {
+   "va": 7094672,
+   "off": 2900368,
+   "sec": ".rdata",
+   "text": "dungeon/warroom/warroomBattleTalk.tlk",
+   "xrefs": [
+    4386853
+   ]
+  },
+  {
+   "va": 7096208,
+   "off": 2901904,
+   "sec": ".rdata",
+   "text": "[PVP slave hp equalization]",
+   "xrefs": [
+    4417193
+   ]
+  },
+  {
+   "va": 7096236,
+   "off": 2901932,
+   "sec": ".rdata",
+   "text": "[PVP equalization]",
+   "xrefs": [
+    4417051
+   ]
+  },
+  {
+   "va": 7099648,
+   "off": 2905344,
+   "sec": ".rdata",
+   "text": "PVPPriceTable.tbl",
+   "xrefs": [
+    4431183
+   ]
+  },
+  {
+   "va": 7101261,
+   "off": 2906957,
+   "sec": ".rdata",
+   "text": " : PVP",
+   "xrefs": []
+  },
+  {
+   "va": 7101276,
+   "off": 2906972,
+   "sec": ".rdata",
+   "text": "//pvprank",
+   "xrefs": [
+    4456565
+   ]
+  },
+  {
+   "va": 7105644,
+   "off": 2911340,
+   "sec": ".rdata",
+   "text": "HendonMyre/Hendon_Pub_PVP.map",
+   "xrefs": [
+    4533558
+   ]
+  },
+  {
+   "va": 7105676,
+   "off": 2911372,
+   "sec": ".rdata",
+   "text": "PVP ",
+   "xrefs": [
+    4535789
+   ]
+  },
+  {
+   "va": 7105744,
+   "off": 2911440,
+   "sec": ".rdata",
+   "text": "PVP ",
+   "xrefs": [
+    4535747,
+    4535763
+   ]
+  },
+  {
+   "va": 7105820,
+   "off": 2911516,
+   "sec": ".rdata",
+   "text": "PVP ",
+   "xrefs": [
+    4535642
+   ]
+  },
+  {
+   "va": 7108867,
+   "off": 2914563,
+   "sec": ".rdata",
+   "text": "CCommon/Etc/Animation/PVPStartCount.ani",
+   "xrefs": []
+  },
+  {
+   "va": 7111448,
+   "off": 2917144,
+   "sec": ".rdata",
+   "text": "Etc/pvpChannelList.etc",
+   "xrefs": [
+    4660326
+   ]
+  },
+  {
+   "va": 7114868,
+   "off": 2920564,
+   "sec": ".rdata",
+   "text": "DENY PVP INVITE",
+   "xrefs": []
+  },
+  {
+   "va": 7116080,
+   "off": 2921776,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_REQUEST_GUILD_ENTER",
+   "xrefs": []
+  },
+  {
+   "va": 7116116,
+   "off": 2921812,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_GUILD_INFO",
+   "xrefs": []
+  },
+  {
+   "va": 7116144,
+   "off": 2921840,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_CALL_GUILD_LEVEL_UP",
+   "xrefs": []
+  },
+  {
+   "va": 7116312,
+   "off": 2922008,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_CALL_GUILD_CREATE_RIGHT",
+   "xrefs": []
+  },
+  {
+   "va": 7116352,
+   "off": 2922048,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_GUILD_MEMER_LIST",
+   "xrefs": []
+  },
+  {
+   "va": 7116384,
+   "off": 2922080,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_REQUEST_PVPEXP_OF_WEEK",
+   "xrefs": []
+  },
+  {
+   "va": 7116604,
+   "off": 2922300,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_SET_PVP_MAP_INDEX",
+   "xrefs": []
+  },
+  {
+   "va": 7116640,
+   "off": 2922336,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_RES_PVP_RANK",
+   "xrefs": []
+  },
+  {
+   "va": 7116668,
+   "off": 2922364,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_END_PVP_RESULT",
+   "xrefs": []
+  },
+  {
+   "va": 7116700,
+   "off": 2922396,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_PVP_TIME_OUT",
+   "xrefs": []
+  },
+  {
+   "va": 7116728,
+   "off": 2922424,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_DIE_PVP_CHARACTER",
+   "xrefs": []
+  },
+  {
+   "va": 7116764,
+   "off": 2922460,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_SET_PVP_TEAM_MODE",
+   "xrefs": []
+  },
+  {
+   "va": 7116800,
+   "off": 2922496,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_SET_PVP_READY_STATE",
+   "xrefs": []
+  },
+  {
+   "va": 7116836,
+   "off": 2922532,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_SET_PVP_SEAT_STATE",
+   "xrefs": []
+  },
+  {
+   "va": 7116872,
+   "off": 2922568,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_ENTER_PVP_ROOM",
+   "xrefs": []
+  },
+  {
+   "va": 7116904,
+   "off": 2922600,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_MAKE_PVP_ROOM",
+   "xrefs": []
+  },
+  {
+   "va": 7119632,
+   "off": 2925328,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_CREATE",
+   "xrefs": []
+  },
+  {
+   "va": 7119664,
+   "off": 2925360,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_INFO",
+   "xrefs": []
+  },
+  {
+   "va": 7119876,
+   "off": 2925572,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_MEMBER_LOGIN",
+   "xrefs": []
+  },
+  {
+   "va": 7119912,
+   "off": 2925608,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_CHAR_NAMES",
+   "xrefs": []
+  },
+  {
+   "va": 7119948,
+   "off": 2925644,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_CHAT_MSG",
+   "xrefs": []
+  },
+  {
+   "va": 7119980,
+   "off": 2925676,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_DISMISS",
+   "xrefs": []
+  },
+  {
+   "va": 7120012,
+   "off": 2925708,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_MARK_CHANGE",
+   "xrefs": []
+  },
+  {
+   "va": 7120048,
+   "off": 2925744,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_SECEDE",
+   "xrefs": []
+  },
+  {
+   "va": 7120080,
+   "off": 2925776,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_ENTER",
+   "xrefs": []
+  },
+  {
+   "va": 7120108,
+   "off": 2925804,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_PVPEXP_OF_WEEK",
+   "xrefs": []
+  },
+  {
+   "va": 7120336,
+   "off": 2926032,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_REQ_PVP_RANK",
+   "xrefs": []
+  },
+  {
+   "va": 7120368,
+   "off": 2926064,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_PVP_RECORD",
+   "xrefs": []
+  },
+  {
+   "va": 7120396,
+   "off": 2926092,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_END_PVP",
+   "xrefs": []
+  },
+  {
+   "va": 7120420,
+   "off": 2926116,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_DIE_PVP_CHARACTER",
+   "xrefs": []
+  },
+  {
+   "va": 7120456,
+   "off": 2926152,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_START_PVP",
+   "xrefs": []
+  },
+  {
+   "va": 7120484,
+   "off": 2926180,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_PVP_READY_STATE",
+   "xrefs": []
+  },
+  {
+   "va": 7120516,
+   "off": 2926212,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_PVP_SEAT_STATE",
+   "xrefs": []
+  },
+  {
+   "va": 7120548,
+   "off": 2926244,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_PVP_ROOM_STATE",
+   "xrefs": []
+  },
+  {
+   "va": 7120580,
+   "off": 2926276,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_PVP_ROOM_INFO",
+   "xrefs": []
+  },
+  {
+   "va": 7122140,
+   "off": 2927836,
+   "sec": ".rdata",
+   "text": "PVP :::::::::: ",
+   "xrefs": [
+    4768806
+   ]
+  },
+  {
+   "va": 7122296,
+   "off": 2927992,
+   "sec": ".rdata",
+   "text": "@@UDP START - CNPvpRoom::setMyRoom() seatIndex %d /// 1",
+   "xrefs": [
+    4782369
+   ]
+  },
+  {
+   "va": 7122368,
+   "off": 2928064,
+   "sec": ".rdata",
+   "text": "@@UDP STOP - CNPvpRoom::setMyRoom 1",
+   "xrefs": [
+    4782262
+   ]
+  },
+  {
+   "va": 7123368,
+   "off": 2929064,
+   "sec": ".rdata",
+   "text": "PVP ",
+   "xrefs": [
+    4807430
+   ]
+  },
+  {
+   "va": 7298316,
+   "off": 3104012,
+   "sec": ".rdata",
+   "text": "character/mage/growtype/battlemage.equ",
+   "xrefs": [
+    4915661
+   ]
+  },
+  {
+   "va": 7299644,
+   "off": 3105340,
+   "sec": ".rdata",
+   "text": "PVP_KO",
+   "xrefs": [
+    4946997
+   ]
+  },
+  {
+   "va": 7300456,
+   "off": 3106152,
+   "sec": ".rdata",
+   "text": "Interface/BattleDungeon/battledungeon_result.img",
+   "xrefs": [
+    4956573
+   ]
+  },
+  {
+   "va": 7301632,
+   "off": 3107328,
+   "sec": ".rdata",
+   "text": "CNRDGuildInfo::on_stop - emblem download failed. guild = %d",
+   "xrefs": [
+    4973054
+   ]
+  },
+  {
+   "va": 7301692,
+   "off": 3107388,
+   "sec": ".rdata",
+   "text": "CNRDGuildInfo::download_emblem - %s",
+   "xrefs": [
+    4973163
+   ]
+  },
+  {
+   "va": 7301728,
+   "off": 3107424,
+   "sec": ".rdata",
+   "text": "http://guildem.d-fighter.com:8080/guild/%d/%d/%d/%d.img",
+   "xrefs": [
+    4973145
+   ]
+  },
+  {
+   "va": 7301784,
+   "off": 3107480,
+   "sec": ".rdata",
+   "text": "CNRDGuildInfo::on_receive_guild_info - guild level is too big. %d",
+   "xrefs": [
+    4973252
+   ]
+  },
+  {
+   "va": 7301852,
+   "off": 3107548,
+   "sec": ".rdata",
+   "text": "CNRDGuildInfo::get_emblem() - emblem load failed",
+   "xrefs": [
+    4973446
+   ]
+  },
+  {
+   "va": 7301924,
+   "off": 3107620,
+   "sec": ".rdata",
+   "text": "CNRDGuildInfo::on_complete - invalid file extension",
+   "xrefs": [
+    4975328
+   ]
+  },
+  {
+   "va": 7301980,
+   "off": 3107676,
+   "sec": ".rdata",
+   "text": "CNRDGuildInfo::on_complete - filename is too short",
+   "xrefs": [
+    4975279
+   ]
+  },
+  {
+   "va": 7302032,
+   "off": 3107728,
+   "sec": ".rdata",
+   "text": "CNRDGuildInfo::on_complete - emblem download complete.",
+   "xrefs": [
+    4975242
+   ]
+  },
+  {
+   "va": 7302088,
+   "off": 3107784,
+   "sec": ".rdata",
+   "text": "guild = %d, filename = %s",
+   "xrefs": []
+  },
+  {
+   "va": 7308851,
+   "off": 3114547,
+   "sec": ".rdata",
+   "text": "=PVP ",
+   "xrefs": []
+  },
+  {
+   "va": 7320584,
+   "off": 3126280,
+   "sec": ".rdata",
+   "text": "[PVP CHANNEL INFO]",
+   "xrefs": [
+    5214328
+   ]
+  },
+  {
+   "va": 7321240,
+   "off": 3126936,
+   "sec": ".rdata",
+   "text": "[guild point acquirement ratio]",
+   "xrefs": [
+    5228443
+   ]
+  },
+  {
+   "va": 7321272,
+   "off": 3126968,
+   "sec": ".rdata",
+   "text": "[guild levelup cost]",
+   "xrefs": [
+    5228404
+   ]
+  },
+  {
+   "va": 7321296,
+   "off": 3126992,
+   "sec": ".rdata",
+   "text": "[guild create cost]",
+   "xrefs": [
+    5228362
+   ]
+  },
+  {
+   "va": 7322152,
+   "off": 3127848,
+   "sec": ".rdata",
+   "text": "[guild]",
+   "xrefs": [
+    5237399
+   ]
+  },
+  {
+   "va": 7322388,
+   "off": 3128084,
+   "sec": ".rdata",
+   "text": "[pvp rank]",
+   "xrefs": [
+    5242915
+   ]
+  },
+  {
+   "va": 7322604,
+   "off": 3128300,
+   "sec": ".rdata",
+   "text": "[PVP RANK]",
+   "xrefs": [
+    5242080
+   ]
+  },
+  {
+   "va": 7325152,
+   "off": 3130848,
+   "sec": ".rdata",
+   "text": "[pvp start area]",
+   "xrefs": [
+    5274215
+   ]
+  },
+  {
+   "va": 7355400,
+   "off": 3161096,
+   "sec": ".rdata",
+   "text": "ERROR : PVP_MODE : CNRDPVPInterface::getCurrentPVPMapFileName, ",
+   "xrefs": [
+    5423178
+   ]
+  },
+  {
+   "va": 7490027,
+   "off": 3295723,
+   "sec": ".rdata",
+   "text": "CPVP ",
+   "xrefs": []
+  },
+  {
+   "va": 7505016,
+   "off": 3310712,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_CREATE - %s(%d)",
+   "xrefs": [
+    5777711
+   ]
+  },
+  {
+   "va": 7505056,
+   "off": 3310752,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_INFO - %s, master:%d level:%d mark:%d members:%d establish:%d",
+   "xrefs": [
+    5777559
+   ]
+  },
+  {
+   "va": 7505184,
+   "off": 3310880,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_ENTER - Guild[%d] Guild_Name[%s] Name[%s]",
+   "xrefs": [
+    5777029
+   ]
+  },
+  {
+   "va": 7505248,
+   "off": 3310944,
+   "sec": ".rdata",
+   "text": "ENUM_NOTIPACKET_GUILD_MEMBER_LOGIN_OUT - flag:%d channel:%d name:%s",
+   "xrefs": [
+    5776683
+   ]
+  },
+  {
+   "va": 7505636,
+   "off": 3311332,
+   "sec": ".rdata",
+   "text": "pvpExpOfWeek %d",
+   "xrefs": [
+    5776006
+   ]
+  },
+  {
+   "va": 7505880,
+   "off": 3311576,
+   "sec": ".rdata",
+   "text": "----> ENUM_CMDPACKET_RES_PVP_RANK : ",
+   "xrefs": [
+    5774592
+   ]
+  },
+  {
+   "va": 7505984,
+   "off": 3311680,
+   "sec": ".rdata",
+   "text": "WinNumber %d, LoseNumber %d curPVPExp %d minPVPExp %d maxPVPExp %d",
+   "xrefs": [
+    5773975
+   ]
+  },
+  {
+   "va": 7506216,
+   "off": 3311912,
+   "sec": ".rdata",
+   "text": "winnerSeatIndex %d, medal %d, myPVPRank %d playerCount %d",
+   "xrefs": [
+    5773040
+   ]
+  },
+  {
+   "va": 7506640,
+   "off": 3312336,
+   "sec": ".rdata",
+   "text": "start PVPMap Num %d",
+   "xrefs": [
+    5770384
+   ]
+  },
+  {
+   "va": 7506944,
+   "off": 3312640,
+   "sec": ".rdata",
+   "text": "roomState %d getPVPModule()->isWaitingRoomReadyPacket() %d",
+   "xrefs": [
+    5769209
+   ]
+  },
+  {
+   "va": 7507004,
+   "off": 3312700,
+   "sec": ".rdata",
+   "text": "RoomIndex %d, RoomState %d, MasterSeatIndex %d pvpMapIndex %d",
+   "xrefs": [
+    5769086
+   ]
+  },
+  {
+   "va": 7507192,
+   "off": 3312888,
+   "sec": ".rdata",
+   "text": "PVP RoomIndex %d, TitleIndex %d, Title [%s], RoomState %d, MasterSeatIndex %d pvpMapIndex %d",
+   "xrefs": [
+    5768059
+   ]
+  },
+  {
+   "va": 7507288,
+   "off": 3312984,
+   "sec": ".rdata",
+   "text": "PVP RoomNumber %d",
+   "xrefs": [
+    5767842
+   ]
+  },
+  {
+   "va": 7511336,
+   "off": 3317032,
+   "sec": ".rdata",
+   "text": "[%5d] Name[%s], Job %d, GrowType %d, Level %d, UserState %d, PvpRank %d, Guild %d, Donkey %d, Creature %d, Creature Name [%s]",
+   "xrefs": [
+    5747502
+   ]
+  },
+  {
+   "va": 7511853,
+   "off": 3317549,
+   "sec": ".rdata",
+   "text": " (PVP",
+   "xrefs": []
+  },
+  {
+   "va": 7513380,
+   "off": 3319076,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_GUILD_INFO - generic error",
+   "xrefs": [
+    5804413
+   ]
+  },
+  {
+   "va": 7513424,
+   "off": 3319120,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_GUILD_INFO - guild information received. guild = %d, level = %d",
+   "xrefs": [
+    5804374
+   ]
+  },
+  {
+   "va": 7513504,
+   "off": 3319200,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_GUILD_INFO - Unexpected guild information. guild = %d",
+   "xrefs": [
+    5804351
+   ]
+  },
+  {
+   "va": 7513604,
+   "off": 3319300,
+   "sec": ".rdata",
+   "text": "ENUM_CMDPACKET_GUILD_MEMER_LIST - [%s] : %d guild members",
+   "xrefs": [
+    5804036
+   ]
+  },
+  {
+   "va": 7513917,
+   "off": 3319613,
+   "sec": ".rdata",
+   "text": " PVP",
+   "xrefs": []
+  },
+  {
+   "va": 7513954,
+   "off": 3319650,
+   "sec": ".rdata",
+   "text": " PVP",
+   "xrefs": []
+  },
+  {
+   "va": 7514004,
+   "off": 3319700,
+   "sec": ".rdata",
+   "text": " PVP",
+   "xrefs": []
+  },
+  {
+   "va": 7514038,
+   "off": 3319734,
+   "sec": ".rdata",
+   "text": " PVP",
+   "xrefs": []
+  },
+  {
+   "va": 7596584,
+   "off": 3402280,
+   "sec": ".rdata",
+   "text": "Common/Etc/Animation/Aura/BattleAuraMaster.ani",
+   "xrefs": [
+    6603083
+   ]
+  },
+  {
+   "va": 7596632,
+   "off": 3402328,
+   "sec": ".rdata",
+   "text": "Common/Etc/Animation/Aura/BattleAuraMinionE.ani",
+   "xrefs": [
+    6603704,
+    6604858
+   ]
+  },
+  {
+   "va": 7596680,
+   "off": 3402376,
+   "sec": ".rdata",
+   "text": "Common/Etc/Animation/Aura/BattleAuraMinionS.ani",
+   "xrefs": [
+    6603655,
+    6604809
+   ]
+  },
+  {
+   "va": 7596728,
+   "off": 3402424,
+   "sec": ".rdata",
+   "text": "Common/Etc/Animation/Aura/BattleAuraMinion.ani",
+   "xrefs": [
+    6603606,
+    6604760
+   ]
+  },
+  {
+   "va": 7861660,
+   "off": 3667356,
+   "sec": ".data",
+   "text": ".?AVCNPVPModule@@",
+   "xrefs": []
+  },
+  {
+   "va": 7863016,
+   "off": 3668712,
+   "sec": ".data",
+   "text": ".?AVCNPvpRoom@@",
+   "xrefs": []
+  },
+  {
+   "va": 7863436,
+   "off": 3669132,
+   "sec": ".data",
+   "text": ".?AVCNPvpRoomManager@@",
+   "xrefs": []
+  },
+  {
+   "va": 7930696,
+   "off": 3736392,
+   "sec": ".data",
+   "text": ".?AVCNRDWarRoomBattleTalkBox@@",
+   "xrefs": []
+  },
+  {
+   "va": 7930772,
+   "off": 3736468,
+   "sec": ".data",
+   "text": ".?AVCNRDPVPResult@@",
+   "xrefs": []
+  },
+  {
+   "va": 7931052,
+   "off": 3736748,
+   "sec": ".data",
+   "text": ".?AVCNRDPVPInterface@@",
+   "xrefs": []
+  },
+  {
+   "va": 7931504,
+   "off": 3737200,
+   "sec": ".data",
+   "text": ".?AVCNRDGuildManager@@",
+   "xrefs": []
+  },
+  {
+   "va": 7937072,
+   "off": 3742768,
+   "sec": ".data",
+   "text": ".?AVCNRDGuildInfo@@",
+   "xrefs": []
+  },
+  {
+   "va": 7948840,
+   "off": 3754536,
+   "sec": ".data",
+   "text": ".?AVCNRDPVPRoomCreateWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7948880,
+   "off": 3754576,
+   "sec": ".data",
+   "text": ".?AVCNRDPVPRoomInfoWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7948916,
+   "off": 3754612,
+   "sec": ".data",
+   "text": ".?AVCNRDPVPChannelListWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7949640,
+   "off": 3755336,
+   "sec": ".data",
+   "text": ".?AVCNRDGuildWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7949672,
+   "off": 3755368,
+   "sec": ".data",
+   "text": ".?AVCNRDGuildConfirmWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7950572,
+   "off": 3756268,
+   "sec": ".data",
+   "text": ".?AVCNRDPVPWarRoomInviteWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7950836,
+   "off": 3756532,
+   "sec": ".data",
+   "text": ".?AVCNRDPVPRoomListWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7951476,
+   "off": 3757172,
+   "sec": ".data",
+   "text": ".?AVCNAuraMasterBattle@@",
+   "xrefs": []
+  },
+  {
+   "va": 7951512,
+   "off": 3757208,
+   "sec": ".data",
+   "text": ".?AVCNAuraMasterBattleGoblinKinol@@",
+   "xrefs": []
+  },
+  {
+   "va": 7953812,
+   "off": 3759508,
+   "sec": ".data",
+   "text": ".?AVCNRDGuildListWindow@@",
+   "xrefs": []
+  },
+  {
+   "va": 7954252,
+   "off": 3759948,
+   "sec": ".data",
+   "text": ".?AVCNAttackUpFromBattleAura@@",
+   "xrefs": []
+  }
+ ],
+ "_meta": {
+  "image_base": 4194304,
+  "total_strings": 6045,
+  "sections": {
+   ".text": {
+    "rva": 4096,
+    "raw": 4096,
+    "rawsz": 2883584
+   },
+   ".rdata": {
+    "rva": 2887680,
+    "raw": 2887680,
+    "rawsz": 778240
+   },
+   ".data": {
+    "rva": 3665920,
+    "raw": 3665920,
+    "rawsz": 122880
+   },
+   ".data1": {
+    "rva": 6115328,
+    "raw": 3788800,
+    "rawsz": 4096
+   },
+   ".rsrc": {
+    "rva": 6119424,
+    "raw": 3792896,
+    "rawsz": 155648
+   }
+  }
+ }
+}

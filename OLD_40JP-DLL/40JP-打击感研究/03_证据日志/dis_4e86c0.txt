@@ -1,0 +1,44 @@
+--- 0x4E86C0..0x4E8745 (含 fld [esi+0x14]/[esi+0x10]) ---
+  004E86C0  call     dword ptr [edx + 0x48]
+  004E86C3  push     0
+  004E86C5  push     ebx
+  004E86C6  mov      ebx, dword ptr [ebp - 0x10]
+  004E86C9  mov      ecx, dword ptr [ebx + 0x74]
+  004E86CC  push     edi
+  004E86CD  push     0
+  004E86CF  push     2
+  004E86D1  call     0x45fe80
+  004E86D6  mov      ecx, dword ptr [ebp + 8]
+  004E86D9  mov      edx, dword ptr [ebp - 0x14]
+  004E86DC  mov      eax, dword ptr [edi]
+  004E86DE  push     ecx
+  004E86DF  mov      ecx, dword ptr [ebp - 0x18]
+  004E86E2  push     edx
+  004E86E3  push     ecx
+  004E86E4  mov      ecx, edi
+  004E86E6  call     dword ptr [eax + 0x70]
+  004E86E9  cmp      dword ptr [0x8f7c04], ebx
+  004E86EF  jne      0x4e875c
+  004E86F1  mov      eax, dword ptr [0x8f8528]
+  004E86F6  mov      byte ptr [eax + 0x9a4], 1
+  004E86FD  mov      byte ptr [eax + 0x9a5], 0
+  004E8704  mov      byte ptr [eax + 0x9a6], 0
+  004E870B  fld      dword ptr [esi + 0x14]
+  004E870E  fmul     dword ptr [0x6c18f8]
+  004E8714  push     1
+  004E8716  fadd     dword ptr [esi + 8]
+  004E8719  call     0x66c544
+  004E871E  fld      dword ptr [esi + 0x10]
+  004E8721  fmul     dword ptr [0x6c18f8]
+  004E8727  push     eax
+  004E8728  fadd     dword ptr [esi + 4]
+  004E872B  call     0x66c544
+  004E8730  fld      dword ptr [esi + 0xc]
+  004E8733  fmul     dword ptr [0x6c18f8]
+  004E8739  push     eax
+  004E873A  fadd     dword ptr [esi]
+  004E873C  call     0x66c544
+  004E8741  mov      edx, dword ptr [ebx + 0x74]
+  004E8744  mov      ecx, dword ptr [edx + 0x84]
+  004E874A  push     eax
+  004E874B  push     0x96

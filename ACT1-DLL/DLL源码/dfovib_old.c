@@ -60,6 +60,13 @@ static int ring_push(const VibEvent *ev)
 #define VIB_DEDUP_MS          40   /* 默认去抖(受击/击杀/连击等) */
 #define VIB_DEDUP_MS_BATTLE  120   /* 战斗高频: 命中飘字/评分加分 */
 #define VIB_DEDUP_MS_SCORE   200   /* 评分轮询上升(最密集源) */
+#define VIB_HIT_MERGE_MS      35   /* ★v13.42 命中(0x01)合并窗: 30ms -> 35ms(对标 ACT5 v1.0
+                                    * 稳定版定案, 用户 2026-09-23 指令"ACT1 手感对标 ACT5"。
+                                    * ACT5 侧 20->25->35 试感定案, 用户确认手感 OK。
+                                    * 风险: ACT1 格斗家极速连段实测 10-39ms, 35ms 比 30ms
+                                    * 多吞 [30,35)ms 段; ACT5 定案也承认 35ms 贴近其连段
+                                    * 最小 31ms 的边缘。若"命中只有个别几击"复发,
+                                    * 回退 = 改回 30/20 重编译(每版留档见 release_backup)。 */
 static DWORD s_lastTick[64] = {0};
 static DWORD s_lastStr[64]  = {0};
 
@@ -175,9 +182,12 @@ void vib_collect_raw(int type, DWORD strength, DWORD tick, DWORD count)
          * ★v13.35 再降 10ms —— 格斗家实测(v13.33 ret 探针): 极速连段间隔
          * 10-39ms 的对多达 786 对, 40ms 窗吞掉 1092/2411 条命中(用户实测
          * "命中只有个别几击"); 10ms 仅合并同帧多目标(0ms 簇), 极速连段
-         * 每段放行。宿主侧注入窗(P_FONT_IVL)同步 40→20 兜底。 */
+         * 每段放行。宿主侧注入窗(P_FONT_IVL)同步 40→20 兜底。
+         * ★v13.40 改回 20ms、★v13.41 再放宽到 30ms(VIB_HIT_MERGE_MS) —— 用户实测后
+         * 逐级放宽, 压群怪同帧多目标。若格斗家"只有个别几击"复发, 回退: 把
+         * VIB_HIT_MERGE_MS 改小(10/20)重编译。 */
         if (type == VEV_FONT && slot == 48)
-            ms = 10;
+            ms = VIB_HIT_MERGE_MS;  /* ★v13.41: 20 -> 30ms(见宏定义处注释) */
         if ((DWORD)(now - s_lastTick[slot]) < ms) {
             if (strength > s_lastStr[slot]) s_lastStr[slot] = strength; /* 取峰值 */
             return; /* 去抖合并 */
@@ -243,14 +253,21 @@ static void dll_log(const char *fmt, ...)
 #define OLD_PLAYER_HPOFF 0x1178UL
 #define OLD_PLAYER_HPMAX 0xE48UL
 #define MOVE_STOP_MS     200UL
+/* ★v13.43 移动强度: 40 -> 100(对标 ACT5 v1.0, 用户 2026-09-23 指令 + 已全面
+ * 转 V3 宿主)。V3 宿主里 move_level = rank_gain[11]% × strength%, 之后还要
+ * × pulse(≤40%) × gain(≤45%), 且输出低于"低强度抑制阈值 4%"会被归零 ——
+ * 40 在滑块 100% 时只到 0.4, 乘完 ≈3.7% < 4% 被吞 → 城镇/副本都不震!
+ * 100 时 move_level=1.0, 峰值得 ~15% 稳过阈值(ACT5 侧实测定案, 见
+ * DfoVibration_OLD_ACT5 参考研究文档 16 §9#3)。回退 = 改回 40 重编译。 */
+#define VIB_MOVE_STR     100
 static volatile DWORD g_moving = 0;
 static volatile DWORD g_lastMoveTick = 0;
 static DWORD s_lastHp = 0; /* v13.9: 保留(等 IDA 真 HP 偏移后恢复轮询) */
 static void poll_dot_old(void);
 
 /* 移动震动: 读玩家坐标, 位移>=1(像素)发 VEV_MOVE(强度), 停止超时发 0。
- * 复用 1.5 版 hooks.c 标准模式; 强度固定 40(第三方偏移解码不可靠, 不冒险
- * 读速度字段), 宿主 move 走路质感参数(MOVE_PACE/PULSE/GAIN)会进一步成形。 */
+ * 复用 1.5 版 hooks.c 标准模式; 强度 = VIB_MOVE_STR(不读速度字段, 第三方偏移
+ * 解码不可靠不冒险), 宿主 move 走路质感参数(MOVE_PACE/PULSE/GAIN)会进一步成形。 */
 static void poll_move_old(void)
 {
     DWORD now = GetTickCount();
@@ -283,7 +300,7 @@ static void poll_move_old(void)
     mdy = ny - s_ly; if (mdy < 0) mdy = -mdy;
     s_lx = nx; s_ly = ny;
     if ((float)(mdx + mdy) >= 1.0f) {   /* 像素级位移 = 移动中 */
-        vib_collect(VEV_MOVE, 40, now, 0);
+        vib_collect(VEV_MOVE, VIB_MOVE_STR, now, 0);
         g_moving = 1;
         g_lastMoveTick = now;
     } else if (g_moving && now - g_lastMoveTick > MOVE_STOP_MS) {
@@ -313,7 +330,7 @@ static void poll_move_old(void)
             s_blx = bx; s_bly = by;
             if (bdist > 2000.0f) return;          /* 切图跳变: 重置基准不发 */
             if (bdist >= 1.0f) {
-                vib_collect(VEV_MOVE, 40, now, 0);
+                vib_collect(VEV_MOVE, VIB_MOVE_STR, now, 0);
                 g_moving = 1;
                 g_lastMoveTick = now;
             }
@@ -414,6 +431,9 @@ static DWORD WINAPI worker_thread(LPVOID param)
     {
         int n = hooks_install_old();
         dll_log("hooks installed: %d/10", n);
+        /* ★v13.43 字节级验证串: 构建后 grep "hit_merge_ms="/"move_str=" 在产物内, 运行日志看实际值 */
+        dll_log("[cfg] hit_merge_ms=%u move_str=%u (ACT1 v13.43 对齐ACT5)",
+                (unsigned)VIB_HIT_MERGE_MS, (unsigned)VIB_MOVE_STR);
     }
 
     /* 周期: hook 完整性检查 + 状态日志(★v13.18: 移除误导性 enabled 字段——

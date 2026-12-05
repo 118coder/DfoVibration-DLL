@@ -1,0 +1,37 @@
+[90CNX 适配 DLL 测试指引]  v0.3  2026-12-04 15:31
+
+【装】
+1) 把 DfoVibration.dll 和 DfoVibration_90CNX_Loader.exe 放进客户端根目录（与 DNF.exe 同级）
+2) 宿主软件先开着
+3) 双击 DfoVibration_90CNX_Loader.exe 启动游戏（Loader 自动找同目录 DfoVibration.dll 注入）
+4) 进游戏后等 20 秒再进图（DLL 启动 20 秒后才装 hook）
+
+【看日志】同目录 DfoVibration_dll.log
+  "90 系新版 90CNX v0.3 pid=..."         DLL 起来了
+  "门控通过 (uptime=...ms) hooks=4/4"   四条 hook 全装上
+  "alive ... font= shake= die= walk= rank= skill= kp= armor= aerial="   每 30 秒一行
+  装不上会打 "SELFCHK ... 签名不符" / "hookLen 异常"
+
+【验】打一轮图，看这几个计数
+  font    打怪增长        伤害飘字（a6 位: 01命中 02受击 04特效 08状态 10特殊 20DOT）
+  shake   放震屏技能增长  相机震动汇聚 -> VEV_CRIT_SHAKE
+  die     杀怪增长        通知 0x26 怪物死亡 -> VEV_TARGET_DIE
+  walk    走路增长        玩家坐标轮询（player+0xD0/+0xD4）
+  rank    评级变化        评分等级轮询 -> VEV_RANKING
+  skill   放技能增长      玩家 +0x5DA0 上升沿 -> VEV_KILL【释放技能】
+  kp      打怪累积        评分对象 +0xC0C -> VEV_KILLPOINT
+  armor   破甲增长        虚表 0xC54 槽号 + 槽权重 -> VEV_ARMOR_BREAK
+  aerial  浮空追击增长    同上（权重位 10/14）-> VEV_AERIAL
+
+【v0.3 新增】
+  - 移植 90CN 生产版的三条字段通道：释放技能(pl+0x5DA0)、评分点(score+0xC0C)、
+    破甲/凌空(vt[0xC54] 槽号 + SLOT_SCORE 权重和)。全是只读轮询，不加 hook，不增风险。
+  - 心跳行同时打出 skill/kp/armor/aerial，哪条没通一眼能看出。
+
+【已知未做 / 待定】
+  - 震屏去哪个滑块：90CN/90JP 的既定决策是走 VEV_KILL(21)【释放技能】，
+    本版暂发 VEV_CRIT_SHAKE(25)【暴击/击杀特写震屏】。若你觉得应该合并到
+    【释放技能】，说一声我改一行即可。
+  - 95CN 的「技能震屏」词条执行器未定位（dstr 加密，字符串搜不到）。
+    影响小：技能震屏主源是汇聚点 CONVERGE，已 hook。
+  - 连击(COMBO)/破招(BREAK)/背击(BACK)：90JP 发布版也没发，本轮不接。

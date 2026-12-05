@@ -1,0 +1,329 @@
+### RTTI/类名字符串搜索
+  CNRDNumberObject     : -
+  IRDMonster           : n=1  006F98E9
+  IRDAICharacter       : -
+  CNFrenzy             : -
+  CNUser               : n=1  009E1A4B
+  Camera               : n=0  
+  CNRDActiveStatus     : n=0  
+  CNWindShaker         : n=0  
+  CNRDDamage           : -
+  Damage               : n=0  
+  ActiveStatus         : n=30  006C4F1F 006C6F0B 006CB3B3 006CB3E7 006CB41B 006CB453 006CB47F 006CB4AB
+  NumberObject         : -
+  Monster              : n=302  006C4D34 006C4D4C 006C4D68 006C4D80 006C4DA0 006C4DB8 006C4DD4 006C4DEC
+  Character            : n=104  006C35CD 006C4AEC 006C4EA6 006C4EE6 006C4FF6 006C503A 006C507E 006C54D4
+
+### HK_STYLE 区域字节 (0x6C3960..0x6C39A0)
+  006C3960  d0 52 42 00 40 53 42 00 cd cc cc 3d 25 64 00 00  .RB.@SB....=%d..
+  006C3970  00 00 7f 43 48 4b 5f 53 54 59 4c 45 00 00 00 00  ...CHK_STYLE....
+  006C3980  48 4b 5f 54 45 43 48 4e 49 43 00 00 48 4b 5f 41  HK_TECHNIC..HK_A
+  006C3990  54 54 41 43 4b 45 44 00 0c e5 74 00 60 6c 42 00  TTACKED...t.`lB.
+
+### 候选函数入口反汇编
+  --- 00432EA0 SENDER (15 strings funnel here) ---
+    00432EA0  push     ebp
+    00432EA1  mov      ebp, esp
+    00432EA3  mov      eax, dword ptr [ebp + 8]
+    00432EA6  push     esi
+    00432EA7  push     edi
+    00432EA8  mov      edi, 0x6c1741
+    00432EAD  mov      esi, eax
+    00432EAF  mov      ecx, 1
+    00432EB4  xor      edx, edx
+    00432EB6  repe cmpsb byte ptr [esi], byte ptr es:[edi]
+    00432EB8  pop      edi
+    00432EB9  pop      esi
+    00432EBA  je       0x432edc
+    00432EBC  mov      ecx, dword ptr [ebp + 0xc]
+    00432EBF  push     ecx
+    00432EC0  mov      ecx, dword ptr [ebp + 0x10]
+    00432EC3  push     0xffff
+    00432EC8  push     edx
+    00432EC9  mov      edx, dword ptr [ebp + 0x14]
+    00432ECC  push     edx
+    00432ECD  push     ecx
+
+  --- 00422670 CAMSHAKE? ---
+    00422670  push     ebp
+    00422671  mov      ebp, esp
+    00422673  mov      eax, dword ptr [ebp + 0xc]
+    00422676  push     ebx
+    00422677  mov      ebx, dword ptr [ebp + 8]
+    0042267A  cmp      ebx, eax
+    0042267C  je       0x4226fa
+    0042267E  push     esi
+    0042267F  lea      esi, [ebx + 0x20]
+    00422682  cmp      esi, eax
+    00422684  je       0x4226f9
+    00422686  push     edi
+    00422687  push     ebx
+
+  --- 0042F160 CAMSHAKE? ---
+    0042F160  push     ebp
+    0042F161  mov      ebp, esp
+    0042F163  mov      eax, dword ptr [ebp + 0xc]
+    0042F166  push     ebx
+    0042F167  mov      ebx, dword ptr [ebp + 8]
+    0042F16A  push     esi
+    0042F16B  push     edi
+    0042F16C  mov      esi, ecx
+    0042F16E  mov      edi, dword ptr [esi + 0x20]
+    0042F171  lea      ecx, [esi + 0x24]
+    0042F174  push     eax
+    0042F175  mov      dword ptr [esi + 0x20], ebx
+
+  --- 004372E0 CAMSHAKE? ---
+    004372E0  push     ebp
+    004372E1  mov      ebp, esp
+    004372E3  mov      eax, dword ptr [ebp + 0xc]
+    004372E6  push     ebx
+    004372E7  mov      ebx, dword ptr [ebp + 8]
+    004372EA  push     esi
+    004372EB  push     edi
+    004372EC  mov      edi, ecx
+    004372EE  mov      ecx, dword ptr [ebx + 4]
+    004372F1  push     eax
+    004372F2  push     ecx
+    004372F3  push     ebx
+    004372F4  mov      ecx, edi
+
+  --- 0048F700 CAMSHAKE? ---
+    0048F700  push     ebp
+    0048F701  mov      ebp, esp
+    0048F703  mov      eax, dword ptr [ebp + 0xc]
+    0048F706  push     ebx
+    0048F707  mov      ebx, dword ptr [ebp + 0x10]
+    0048F70A  push     esi
+    0048F70B  push     edi
+    0048F70C  mov      edi, dword ptr [ebp + 8]
+    0048F70F  mov      esi, ecx
+    0048F711  mov      ecx, dword ptr [esi + edi*4 + 0x28]
+    0048F715  cmp      ecx, eax
+
+  --- 00492030 CAMSHAKE? ---
+    00492030  push     ebp
+    00492031  mov      ebp, esp
+    00492033  mov      eax, dword ptr [ebp + 0xc]
+    00492036  push     ebx
+    00492037  mov      ebx, dword ptr [ebp + 8]
+    0049203A  push     edi
+    0049203B  mov      edi, ecx
+    0049203D  mov      dword ptr [edi + 0x68], eax
+    00492040  mov      al, byte ptr [ebp + 0x10]
+    00492043  test     al, al
+    00492045  mov      dword ptr [edi + 0x64], ebx
+
+  --- 0049A320 CAMSHAKE? ---
+    0049A320  push     ebp
+    0049A321  mov      ebp, esp
+    0049A323  mov      eax, dword ptr [ebp + 0xc]
+    0049A326  push     ebx
+    0049A327  mov      ebx, dword ptr [ebp + 8]
+    0049A32A  test     ebx, ebx
+    0049A32C  push     esi
+    0049A32D  push     edi
+    0049A32E  mov      esi, ecx
+    0049A330  je       0x49a338
+    0049A332  test     eax, eax
+    0049A334  jne      0x49a338
+    0049A336  xor      ebx, ebx
+
+  --- 004ECFE0 CAMSHAKE? ---
+    004ECFE0  push     ebp
+    004ECFE1  mov      ebp, esp
+    004ECFE3  mov      eax, dword ptr [ebp + 0xc]
+    004ECFE6  push     ebx
+    004ECFE7  mov      ebx, dword ptr [ebp + 8]
+    004ECFEA  cmp      ebx, eax
+    004ECFEC  je       0x4ed06f
+    004ECFF2  push     esi
+    004ECFF3  mov      esi, dword ptr [ebp + 0x10]
+    004ECFF6  push     edi
+
+  --- 004F50F0 CAMSHAKE? ---
+    004F50F0  push     ebp
+    004F50F1  mov      ebp, esp
+    004F50F3  mov      eax, dword ptr [ebp + 0xc]
+    004F50F6  push     ebx
+    004F50F7  mov      ebx, dword ptr [ebp + 8]
+    004F50FA  cmp      ebx, eax
+    004F50FC  je       0x4f5167
+    004F50FE  push     esi
+    004F50FF  push     edi
+    004F5100  mov      edi, dword ptr [ebp + 0x10]
+    004F5103  lea      esi, [ebx + 0x26]
+    004F5106  mov      eax, dword ptr [edi]
+
+  --- 00528140 CAMSHAKE? ---
+    00528140  push     ebp
+    00528141  mov      ebp, esp
+    00528143  mov      eax, dword ptr [ebp + 0xc]
+    00528146  push     ebx
+    00528147  mov      ebx, dword ptr [ebp + 8]
+    0052814A  cmp      ebx, eax
+    0052814C  je       0x5281a2
+    0052814E  push     esi
+    0052814F  mov      esi, dword ptr [ebp + 0x10]
+    00528152  push     edi
+    00528153  add      esi, 0x24
+
+  --- 00528390 CAMSHAKE? ---
+    00528390  push     ebp
+    00528391  mov      ebp, esp
+    00528393  mov      eax, dword ptr [ebp + 0xc]
+    00528396  push     ebx
+    00528397  mov      ebx, dword ptr [ebp + 8]
+    0052839A  cmp      ebx, eax
+    0052839C  je       0x5283e4
+    0052839E  push     esi
+    0052839F  push     edi
+    005283A0  mov      edi, dword ptr [ebp + 0x10]
+    005283A3  add      edi, 4
+
+  --- 00591450 CAMSHAKE? ---
+    00591450  push     ebp
+    00591451  mov      ebp, esp
+    00591453  mov      eax, dword ptr [ebp + 0xc]
+    00591456  push     ebx
+    00591457  mov      ebx, dword ptr [ebp + 0x10]
+    0059145A  push     esi
+    0059145B  push     edi
+    0059145C  push     ebx
+    0059145D  mov      esi, ecx
+    0059145F  mov      ecx, dword ptr [ebp + 8]
+    00591462  push     eax
+    00591463  push     ecx
+    00591464  mov      ecx, esi
+
+  --- 00592920 CAMSHAKE? ---
+    00592920  push     ebp
+    00592921  mov      ebp, esp
+    00592923  mov      eax, dword ptr [ebp + 0xc]
+    00592926  push     ebx
+    00592927  mov      ebx, dword ptr [ebp + 0x10]
+    0059292A  push     esi
+    0059292B  push     edi
+    0059292C  push     ebx
+    0059292D  mov      esi, ecx
+    0059292F  mov      ecx, dword ptr [ebp + 8]
+    00592932  push     eax
+    00592933  push     ecx
+    00592934  mov      ecx, esi
+
+
+  --- 0044C410 BROADCAST? ---
+    0044C410  push     ebp
+    0044C411  mov      ebp, esp
+    0044C413  sub      esp, 0xc
+    0044C416  mov      eax, dword ptr [ebp + 8]
+    0044C419  mov      edx, dword ptr [ecx + eax*4 + 0x78]
+    0044C41D  mov      eax, dword ptr [edx + 0x60]
+    0044C420  add      edx, 0x5c
+    0044C423  push     ebx
+    0044C424  push     esi
+    0044C425  cmp      eax, dword ptr [eax]
+    0044C427  push     edi
+
+  --- 004581C0 BROADCAST? ---
+    004581C0  push     ebp
+    004581C1  mov      ebp, esp
+    004581C3  sub      esp, 0xc
+    004581C6  mov      eax, dword ptr [ebp + 8]
+    004581C9  push     ebx
+    004581CA  push     esi
+    004581CB  push     edi
+    004581CC  mov      edi, ecx
+    004581CE  cmp      eax, dword ptr [edi + 0x2c]
+    004581D1  mov      dword ptr [ebp - 0xc], 0x28
+
+  --- 004971B0 BROADCAST? ---
+    004971B0  push     ebp
+    004971B1  mov      ebp, esp
+    004971B3  sub      esp, 0xc
+    004971B6  mov      eax, dword ptr [ebp + 8]
+    004971B9  push     edi
+    004971BA  xor      edi, edi
+    004971BC  cmp      eax, 0x10
+    004971BF  mov      dword ptr [ebp - 4], edi
+    004971C2  ja       0x497214
+
+  --- 004E4950 BROADCAST? ---
+    004E4950  push     ebp
+    004E4951  mov      ebp, esp
+    004E4953  sub      esp, 0xc
+    004E4956  mov      eax, dword ptr [ebp + 0x10]
+    004E4959  test     eax, eax
+    004E495B  push     esi
+    004E495C  mov      esi, ecx
+    004E495E  je       0x4e4966
+    004E4960  mov      dword ptr [eax], 0
+
+  --- 00554510 BROADCAST? ---
+    00554510  push     ebp
+    00554511  mov      ebp, esp
+    00554513  sub      esp, 0xc
+    00554516  mov      eax, dword ptr [ebp + 0x18]
+    00554519  push     ebx
+    0055451A  mov      ebx, dword ptr [ebp + 8]
+    0055451D  push     esi
+    0055451E  push     edi
+    0055451F  xor      edi, edi
+    00554521  xor      esi, esi
+    00554523  cmp      eax, edi
+    00554525  mov      dword ptr [ebp - 8], ebx
+
+  --- 0058C840 BROADCAST? ---
+    0058C840  push     ebp
+    0058C841  mov      ebp, esp
+    0058C843  sub      esp, 0xc
+    0058C846  mov      eax, dword ptr [ebp + 0xc]
+    0058C849  mov      eax, dword ptr [eax + 4]
+    0058C84C  mov      edx, dword ptr [eax]
+    0058C84E  push     ebx
+    0058C84F  push     esi
+    0058C850  mov      esi, ecx
+    0058C852  mov      ecx, dword ptr [eax + 4]
+    0058C855  push     edi
+    0058C856  push     ecx
+
+  --- 005BDCD0 BROADCAST? ---
+    005BDCD0  push     ebp
+    005BDCD1  mov      ebp, esp
+    005BDCD3  sub      esp, 0xc
+    005BDCD6  mov      eax, dword ptr [ebp + 0xc]
+    005BDCD9  mov      eax, dword ptr [eax + 4]
+    005BDCDC  mov      edx, dword ptr [eax]
+    005BDCDE  push     ebx
+    005BDCDF  push     esi
+    005BDCE0  mov      esi, ecx
+    005BDCE2  mov      ecx, dword ptr [eax + 4]
+    005BDCE5  push     edi
+    005BDCE6  push     ecx
+
+  --- 00602C40 BROADCAST? ---
+    00602C40  push     ebp
+    00602C41  mov      ebp, esp
+    00602C43  sub      esp, 0xc
+    00602C46  mov      eax, dword ptr [ebp + 0xc]
+    00602C49  mov      edx, dword ptr [ebp + 0x10]
+    00602C4C  push     esi
+    00602C4D  mov      esi, ecx
+    00602C4F  mov      ecx, dword ptr [ebp + 8]
+    00602C52  mov      dword ptr [esi + 0xa4], ecx
+
+  --- 00678F95 BROADCAST? ---
+    00678F95  push     ebp
+    00678F96  mov      ebp, esp
+    00678F98  sub      esp, 0xc
+    00678F9B  mov      eax, dword ptr [ebp + 0xc]
+    00678F9E  push     ebx
+    00678F9F  push     esi
+    00678FA0  push     edi
+    00678FA1  push     0x20
+    00678FA3  pop      esi
+    00678FA4  cdq      
+    00678FA5  mov      ecx, esi
+    00678FA7  idiv     ecx
+    00678FA9  mov      ebx, dword ptr [ebp + 8]
+

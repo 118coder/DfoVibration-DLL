@@ -1,0 +1,8 @@
+{
+ "failing": 26449,
+ "main_ok": 93653,
+ "recovered": {
+  "A img16: i2 x4 y4 n2 + link|+10": 3,
+  "A img16: i2 x4 y4 n2 + link|+4": 49
+ }
+}

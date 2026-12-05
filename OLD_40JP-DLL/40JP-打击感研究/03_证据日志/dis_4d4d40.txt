@@ -1,0 +1,72 @@
+=== sub_4D4D40 entry @004D4D40 ===
+  004D4D40  push       ebp
+  004D4D41  mov        ebp, esp
+  004D4D43  sub        esp, 8
+  004D4D46  push       esi
+  004D4D47  mov        esi, ecx
+  004D4D49  mov        eax, dword ptr [esi]
+  004D4D4B  call       dword ptr [eax + 0x134]
+  004D4D51  test       al, al
+  004D4D53  je         0x4d4f86
+  004D4D59  mov        edx, dword ptr [esi]
+  004D4D5B  mov        ecx, esi
+  004D4D5D  call       dword ptr [edx + 0x2d4]
+  004D4D63  test       al, al
+
+=== sub_4D8DF0 (caller) entry @004D8DF0 ===
+  004D8DF0  push       ebp
+  004D8DF1  mov        ebp, esp
+  004D8DF3  push       edi
+  004D8DF4  mov        edi, ecx
+  004D8DF6  mov        eax, dword ptr [edi]
+  004D8DF8  call       dword ptr [eax + 0x134]
+  004D8DFE  test       al, al
+  004D8E00  je         0x4d8eee
+  004D8E06  mov        edx, dword ptr [edi]
+  004D8E08  mov        ecx, edi
+  004D8E0A  call       dword ptr [edx + 0x2d4]
+  004D8E10  test       al, al
+  004D8E12  jne        0x4d8eee
+  004D8E18  mov        eax, dword ptr [ebp + 0xc]
+  004D8E1B  mov        ecx, dword ptr [ebp + 8]
+  004D8E1E  push       ebx
+  004D8E1F  mov        ebx, dword ptr [ebp + 0x10]
+  004D8E22  push       ebx
+  004D8E23  push       eax
+  004D8E24  push       ecx
+  004D8E25  mov        ecx, edi
+  004D8E27  call       0x4d4d40
+  004D8E2C  mov        edx, dword ptr [0x8f7a24]
+  004D8E32  cmp        dword ptr [edx + 0xc], 3
+  004D8E36  jne        0x4d8eed
+  004D8E3C  mov        eax, dword ptr [edi]
+  004D8E3E  mov        ecx, edi
+  004D8E40  call       dword ptr [eax + 0x2d4]
+  004D8E46  test       al, al
+  004D8E48  je         0x4d8eed
+  004D8E4E  test       ebx, ebx
+
+=== call site to 4D4D40 @004D8E10 ===
+  004D8E10  test       al, al
+  004D8E12  jne        0x4d8eee
+  004D8E18  mov        eax, dword ptr [ebp + 0xc]
+  004D8E1B  mov        ecx, dword ptr [ebp + 8]
+  004D8E1E  push       ebx
+  004D8E1F  mov        ebx, dword ptr [ebp + 0x10]
+  004D8E22  push       ebx
+  004D8E23  push       eax
+  004D8E24  push       ecx
+  004D8E25  mov        ecx, edi
+  004D8E27  call       0x4d4d40
+  004D8E2C  mov        edx, dword ptr [0x8f7a24]
+  004D8E32  cmp        dword ptr [edx + 0xc], 3
+  004D8E36  jne        0x4d8eed
+  004D8E3C  mov        eax, dword ptr [edi]
+  004D8E3E  mov        ecx, edi
+
+=== 4D4D40 中含 [ebp+..] 的指令 ===
+  004D4D77  mov        edi, dword ptr [ebp + 8]
+  004D4D7A  mov        ebx, dword ptr [ebp + 0x10]
+  004D4EB2  mov        edi, dword ptr [ebp + 8]
+  004D4ED9  mov        al, byte ptr [ebp + 0xc]
+  004D4F69  mov        ebx, dword ptr [ebp + 0x10]
