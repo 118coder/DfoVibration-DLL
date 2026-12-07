@@ -79,8 +79,10 @@ static HANDLE  g_hMap = NULL;
 static VibShm *g_shm = NULL;
 static volatile LONG g_running = 0;
 static volatile LONG g_started = 0;
+static volatile LONG g_init_done = 0;   /* ★2026-12-07 初始化收尾标志(双路径共享) */
 static BOOL          g_init_result = FALSE;
 static HANDLE  g_thread = NULL;
+static HANDLE  g_boot_thread = NULL;    /* ★2026-12-07 DllMain 自启线程(DETACH 时等待) */
 
 void vib_collect(int type, DWORD strength, DWORD tick, DWORD count)
 {
@@ -242,13 +244,20 @@ static void init_paths(HMODULE mod)
     g_iniPathA[MAX_PATH - 1] = 0;
 }
 
-/* ---------------- 插件入口(GameGaurd/ClientPatch ABI) ----------------
- * 加载器(PluginLoader.cpp): LoadLibraryW 后 GetProcAddress("ClientPatchPluginInit")
- * 并【无参调用】。返回 TRUE=成功。DllMain 只做最小登记(教程硬约束)。 */
-__declspec(dllexport) BOOL __cdecl ClientPatchPluginInit(void)
+/* ---------------- 唯一初始化入口(幂等) ----------------
+ * ★2026-12-07 双路径自启: 本 DLL 既可能被 GameGaurd 插件加载器 LoadLibrary 后
+ * 主动调用 ClientPatchPluginInit(), 也可能被宿主(V3/SorahkDFO)直接 LoadLibrary
+ * 注入(只触发 DllMain、不调任何导出)。两条路都落到这里:
+ *   - g_started CAS 0->1 保证「只有一条路径真正执行初始化」;
+ *   - 后到者自旋等 g_init_done, 拿到与首个执行者完全相同的结果 —— 互不冲突;
+ *   - 初始化失败(签名不符/shm失败/线程失败)也置 g_init_done, 后到者立即返回 FALSE。 */
+static BOOL do_init_once(void)
 {
+    int i;
     if (InterlockedCompareExchange(&g_started, 1, 0) != 0) {
-        vib_log("[INIT] 重复调用, 返回首次结果 %d", g_init_result);
+        /* 另一条路径正在/已经初始化: 等它收尾(最多 10s), 返回同一结果 */
+        for (i = 0; i < 2000 && g_init_done == 0; i++) Sleep(5);
+        vib_log("[INIT] 重复入口(另一路径已初始化), 返回首次结果 %d", g_init_result);
         return g_init_result;
     }
     InitializeCriticalSection(&g_logCs);
@@ -264,20 +273,31 @@ __declspec(dllexport) BOOL __cdecl ClientPatchPluginInit(void)
         vib_log("[INIT] ★客户端字节签名不匹配 —— 拒绝安装探针(防客户端更新后崩溃)");
         vib_log("[INIT] 请把 EXE备份\\dnf.unpacked.crtfix.exe 重新标定, 更新 s4a21_addrs.h");
         g_init_result = FALSE;
-        return g_init_result;
+        goto done;
     }
     vib_log("[INIT] 客户端签名校验通过");
-    if (!shm_open()) { g_init_result = FALSE; return g_init_result; }
+    if (!shm_open()) { g_init_result = FALSE; goto done; }
     InterlockedExchange(&g_running, 1);
     g_thread = CreateThread(NULL, 0, collector_thread, NULL, 0, NULL);
     if (!g_thread) {
         vib_log("[INIT] 线程创建失败 %lu", GetLastError());
         g_init_result = FALSE;
-        return g_init_result;
+        goto done;
     }
     vib_log("[INIT] 初始化完成");
     g_init_result = TRUE;
+
+done:
+    g_init_done = 1;   /* 放行后到者(含失败分支) */
     return g_init_result;
+}
+
+/* ---------------- 插件入口(GameGaurd/ClientPatch ABI) ----------------
+ * 加载器(PluginLoader.cpp): LoadLibraryW 后 GetProcAddress("ClientPatchPluginInit")
+ * 并【无参调用】。返回 TRUE=成功。初始化主体在 do_init_once(), 与 DllMain 自启共享。 */
+__declspec(dllexport) BOOL __cdecl ClientPatchPluginInit(void)
+{
+    return do_init_once();
 }
 
 /* 诊断用导出(非必需): 让外部能确认 DLL 已加载 */
@@ -286,13 +306,39 @@ __declspec(dllexport) DWORD __cdecl DfoVibrationS4A21Loaded(void)
     return (DWORD)(DWORD_PTR)g_module;
 }
 
-/* ---------------- DllMain(最小登记) ---------------- */
+/* ---------------- DllMain ----------------
+ * 宿主直接 LoadLibrary 注入时没人调 ClientPatchPluginInit → 这里起延迟线程自启。
+ * 延迟原因: DllMain 处于 loader lock 内, 不能在此做 InitializeCriticalSection /
+ * CreateFile / CreateThread(collector) 等重活; 交给独立线程, 且在 DllMain 返回后运行。
+ * 插件路径(GameGaurd)同时存在时, 两条路都进 do_init_once, g_started 保证只初始化一次。 */
+static DWORD WINAPI bootstrap_thread(LPVOID p)
+{
+    (void)p;
+    /* 双重保险: 等 DllMain / loader lock 释放、进程启动窗口过去; 计时器在宿主
+     * 注入场景下进程已稳定, 150ms 只是避免与加载器/首个 tick 抢资源。 */
+    Sleep(150);
+    do_init_once();
+    return 0;
+}
+
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)
 {
     (void)reserved;
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(inst);
         init_paths(inst);
+        /* 必须 create thread 而非直接初始化: DllMain 里做重活会死锁 loader lock。
+         * 句柄留到 DETACH 再等/关 —— 不能立刻 CloseHandle 后就不管:
+         * 否则 DLL 被 FreeLibrary 卸载时线程若还没跑完, 会跳到已释放的代码页。 */
+        g_boot_thread = CreateThread(NULL, 0, bootstrap_thread, NULL, 0, NULL);
+    } else if (reason == DLL_PROCESS_DETACH) {
+        /* 卸载前等自启线程收尾(它内部最多等 10s, 这里给足但避免永久挂);
+         * 采集线程随 g_running 归零自然退出, 不在此 join 以免 loader lock 期死等。 */
+        if (g_boot_thread) {
+            WaitForSingleObject(g_boot_thread, 12000);
+            CloseHandle(g_boot_thread);
+            g_boot_thread = NULL;
+        }
     }
     return TRUE;
 }
