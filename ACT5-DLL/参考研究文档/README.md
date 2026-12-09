@@ -20,7 +20,7 @@
 | `15_ACT5适配技术路径与实现.md` | 设计与实现：版本锚点深模块、事件→宿主通道映射、ACT5 特化差异 7 条 |
 | `14_ACT5适配交接_静态阶段.md` | 逆向证据链：每个地址/偏移的来源、IDA 探针输出、已排除的负结果 |
 
-> 一句话：ACT5 采集 DLL（**`DfoVibration_ACT5.dll` v1.0 稳定版**，源码 `..\DLL源码\`）已实机通过全部功能（命中/受击/暴击/DOT/回复/怪物死亡/镜头震动/评分点/城镇+副本移动），以 `DfoVibration_OLD.dll` 之名部署到 `<GAME_DIR> `DLL源码\vib_target_old.h` 一个剖面。
+> 一句话：ACT5 采集 DLL（**`DfoVibration_ACT5.dll` v1.0 稳定版**，源码 `..\DLL源码\`）已实机通过全部功能（命中/受击/暴击/DOT/回复/怪物死亡/镜头震动/评分点/城镇+副本移动），以 `DfoVibration_OLD.dll` 之名部署到 `<GAME_DIR>`，**宿主软件零改动**。换其他老客户端时只改 `DLL源码\vib_target_old.h` 一个剖面。
 
 ## ⚠ 先澄清一个最容易混淆的命名
 
