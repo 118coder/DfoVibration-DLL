@@ -1,8 +1,8 @@
 /* ============================================================
- * 90 系新版 (90CNX / 95CN) 采集 DLL
- * 链路: FONT/震屏/死亡/位置 hook -> Local\DfoVibrationShm 环形缓冲 -> 宿主震动
- * 与 90CN 生产版同一协议 (vib_protocol.h VIB_SHM_VERSION 2)，宿主直接识别
- * 门控: 进程启动 >= 20s 且共享内存可用 -> 校验签名 -> 装 hook
+ * 90 系新版 (90CNX / 95CN) 采集 DLL —— 90JP 对标修补版
+ * 链路: hook -> Local\DfoVibrationShm 环形缓冲 -> 宿主震动
+ * 协议: vib_protocol.h VIB_SHM_VERSION=2 (未改)
+ * 门控: 进程启动 >= 20s 且共享内存可用 -> 逐条字节签名 -> 装钩
  * ============================================================ */
 #include <windows.h>
 #include <stdio.h>
@@ -27,8 +27,8 @@ static HANDLE g_hWorker = NULL;
 static HANDLE g_hCollector = NULL;
 static HMODULE g_hDllMod = NULL;
 static char g_logPath[MAX_PATH] = "";
-
-void vib_get_counts(LONG *font, LONG *shake, LONG *die, LONG *walk);
+static char g_iniPath[MAX_PATH] = "";   /* ini 文件全路径 */
+static char g_iniDir[MAX_PATH] = "";    /* DLL 所在目录 */
 
 void dll_log2(const char *fmt, ...)
 {
@@ -61,6 +61,32 @@ static void log_rotate_check(void)
     }
 }
 
+/* ---------------- 90JP 对标配置（ini 可关，默认全关 = 90JP 发布版）----------------
+ * DfoVibration.ini 同目录:
+ *   [Vib90JP]
+ *   Diag=1           诊断日志（= 90JP 哨兵 DfoVibrationJP.diag）
+ *   LegacyShake=1    恢复 shakeCore -> VEV_CRIT_SHAKE(25)
+ *   FinalKill=1      BOSS 信号 -> VEV_FINAL_KILL(17)（用户决策：默认不接）
+ *   Aerial=1         槽10+14 -> VEV_AERIAL(18)（90JP 停发）
+ *   SelfStateFilter=1 + SelfStateRet=<hex>  自身状态流整条丢弃（retaddr 未定位）
+ * 另: 同目录放空文件 DfoVibrationVX.diag 亦可开 Diag（等价 90JP 哨兵）。 */
+static void load_config(void)
+{
+    char diagFile[MAX_PATH];
+    g_vxDiag = GetPrivateProfileIntA("Vib90JP", "Diag", 0, g_iniPath);
+    g_vxLegacyShake = GetPrivateProfileIntA("Vib90JP", "LegacyShake", 0, g_iniPath);
+    g_vxFinalKill = GetPrivateProfileIntA("Vib90JP", "FinalKill", 0, g_iniPath);
+    g_vxAerial = GetPrivateProfileIntA("Vib90JP", "Aerial", 0, g_iniPath);
+    g_vxSelfStateFilt = GetPrivateProfileIntA("Vib90JP", "SelfStateFilter", 0, g_iniPath);
+    g_vxSelfStateRet = GetPrivateProfileIntA("Vib90JP", "SelfStateRet", 0, g_iniPath);
+    _snprintf(diagFile, sizeof(diagFile), "%s\\DfoVibrationVX.diag", g_iniDir);
+    {
+        HANDLE h = CreateFileA(diagFile, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                               NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+        if (h != INVALID_HANDLE_VALUE) { g_vxDiag = 1; CloseHandle(h); }
+    }
+}
+
 /* ---------------- 共享内存环形缓冲 (与 90CN 同款 CAS 环) ---------------- */
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wsync-alignment"
@@ -68,7 +94,6 @@ static void ring_push(VibEvent *ev)
 {
     VibRing *r;
     DWORD head, tail, pos, sz = sizeof(VibEvent), first;
-
     if (!g_shm) return;
     r = &g_shm->ring;
     for (;;) {
@@ -84,9 +109,7 @@ static void ring_push(VibEvent *ev)
             memcpy(r->data, (BYTE *)ev + first, sz - first);
         }
         if (InterlockedCompareExchange((volatile LONG *)&r->head,
-                                       (LONG)(head + sz), (LONG)head) == (LONG)head) {
-            break;
-        }
+                                       (LONG)(head + sz), (LONG)head) == (LONG)head) break;
     }
     InterlockedIncrement((volatile LONG *)&g_shm->seq);
     g_shm->lastTick = ev->tick;
@@ -114,11 +137,7 @@ static int shm_open(void)
         if (!g_hMap) return 0;
     }
     g_shm = (VibShm *)MapViewOfFile(g_hMap, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(VibShm));
-    if (!g_shm) {
-        CloseHandle(g_hMap);
-        g_hMap = NULL;
-        return 0;
-    }
+    if (!g_shm) { CloseHandle(g_hMap); g_hMap = NULL; return 0; }
     if (g_shm->magic != VIB_SHM_MAGIC) {
         memset(g_shm, 0, sizeof(VibShm));
         g_shm->magic = VIB_SHM_MAGIC;
@@ -158,7 +177,7 @@ static int sig_match(DWORD ea, const BYTE *expect, int n)
     return memcmp((const void *)ea, expect, n) == 0;
 }
 
-/* ---------------- collector: 10ms 行走停止判定 + 心跳 ---------------- */
+/* ---------------- collector: 6ms 轮询(90JP 节奏) + FONT 冲刷 + 心跳 ---------------- */
 static DWORD WINAPI collector_thread(LPVOID p)
 {
     (void)p;
@@ -167,8 +186,9 @@ static DWORD WINAPI collector_thread(LPVOID p)
             vib_poll_walk_stop();
             vib_poll_rank();
             vib_poll_fields();
+            vib_flush_font();           /* 90JP: 6ms 冲刷 FONT 分类桶 */
         }
-        Sleep(10);
+        Sleep(6);
     }
     return 0;
 }
@@ -177,14 +197,20 @@ static void build_paths(void)
 {
     char dllPath[MAX_PATH];
     char *slash, *dot;
-
     GetModuleFileNameA(g_hDllMod, dllPath, MAX_PATH);
     slash = strrchr(dllPath, '\\');
-    if (!slash) { strcpy(g_logPath, "DfoVibration_dll.log"); return; }
+    if (!slash) {
+        strcpy(g_logPath, "DfoVibration_dll.log");
+        strcpy(g_iniPath, "DfoVibration.ini");
+        strcpy(g_iniDir, ".");
+        return;
+    }
     *slash = 0;
     dot = strrchr(slash + 1, '.');
     if (dot) *dot = 0;
     _snprintf(g_logPath, MAX_PATH, "%s\\%s_dll.log", dllPath, slash + 1);
+    _snprintf(g_iniDir, MAX_PATH, "%s", dllPath);
+    _snprintf(g_iniPath, MAX_PATH, "%s\\DfoVibration.ini", dllPath);
 }
 
 static DWORD WINAPI worker_thread(LPVOID param)
@@ -193,9 +219,15 @@ static DWORD WINAPI worker_thread(LPVOID param)
     (void)param;
     Sleep(1000);
     build_paths();
+    load_config();
     log_rotate_check();
-    dll_log2("========== 90 系新版 %s v0.3 pid=%lu log=%s ==========",
-             VIB_PROFILE_NAME, (unsigned long)GetCurrentProcessId(), g_logPath);
+    dll_log2("========== 90 系新版 %s v1.0-jpalign pid=%lu ==========",
+             VIB_PROFILE_NAME, (unsigned long)GetCurrentProcessId());
+    dll_log2("CFG diag=%d legacyShake=%d finalKill=%d aerial=%d selfState=%d ret=%08X",
+             g_vxDiag, g_vxLegacyShake, g_vxFinalKill, g_vxAerial,
+             g_vxSelfStateFilt, g_vxSelfStateRet);
+    if (g_vxFinalKill)
+        dll_log2("CFG NOTE: FinalKill=1 需用户明确授权；当前未安装 BOSS hook(只登记通道)");
     workerStart = GetTickCount();
 
     for (;;) {
@@ -208,44 +240,71 @@ static DWORD WINAPI worker_thread(LPVOID param)
             if (now - s_beat >= 30000) {
                 LONG f = 0, s = 0, d = 0, w = 0, rk = 0;
                 LONG sk = 0, kp = 0, ar = 0, ae = 0;
+                LONG se = 0, cm = 0, sc = 0;
                 s_beat = now;
                 vib_get_counts(&f, &s, &d, &w);
                 vib_get_counts_ex(&rk);
                 vib_get_counts_fields(&sk, &kp, &ar, &ae);
-                dll_log2("alive collect=%d hooks=%d shm=%d | font=%ld shake=%ld die=%ld walk=%ld rank=%ld skill=%ld kp=%ld armor=%ld aerial=%ld",
-                         g_collectEnabled, hooks_active(), g_shm ? 1 : 0, f, s, d, w, rk, sk, kp, ar, ae);
+                vib_get_counts_new(&se, &cm, &sc);
+                dll_log2("[PERF] alive collect=%d hooks=%d shm=%d | font=%ld shake=%ld die=%ld walk=%ld rank=%ld skill=%ld kp=%ld armor=%ld aerial=%ld season=%ld cam=%ld screen=%ld",
+                         g_collectEnabled, hooks_active(), g_shm ? 1 : 0,
+                         f, s, d, w, rk, sk, kp, ar, ae, se, cm, sc);
             }
         }
 
         if (!g_shm && now - workerStart > 2000) {
-            if (!shm_open()) {
-                Sleep(1000);
-                continue;
-            }
+            if (!shm_open()) { Sleep(1000); continue; }
         }
 
         if (!g_collectEnabled && g_shm && now - workerStart >= 20000) {
-            static const BYTE sigFont[8]  = VX_DAMAGE_FONT_SIG;
-            static const BYTE sigShake[8] = VX_SHAKE_CONV_SIG;
-            static const BYTE sigDie[8]   = VX_DIE_MONSTER_SIG;
-            static const BYTE sigPos[8]   = VX_USER_POS_SIG;
-            DWORD targets[4];
+            static const BYTE sigFont[10]  = VX_DAMAGE_FONT_SIG10;
+            static const BYTE sigShake[11] = VX_SHAKE_CONV_SIG11;
+            static const BYTE sigDie[10]   = VX_DIE_MONSTER_SIG10;
+            static const BYTE sigPos[9]    = VX_USER_POS_SIG9;
+            static const BYTE sigSeason[10]= VX_SEASON_SIG10;
+            static const BYTE sigScreen[6] = { 0x55,0x8B,0xEC,0x8B,0x45,0x2C };
+            static const BYTE sigCam[10]   = VX_CAM_SETTER_SIG10;
+            /* ★固定槽位: targets[i] <-> stub i; 0=不装, 绝不压缩数组 */
+            DWORD targets[VIB_MAX_HOOKS] = { 0, 0, 0, 0, 0, 0, 0 };
             int n = 0, ok = 0;
 
-            if (sig_match(VX_DAMAGE_FONT, sigFont, 8)) targets[n++] = VX_DAMAGE_FONT;
-            else dll_log2("SELFCHK damage_font @0x%08X 签名不符, 跳过", VX_DAMAGE_FONT);
+            /* 90JP 发布版必装: FONT(0) / DIE(2) / SEASON(4)。
+             * SHAKE(1)/SHAKE_SCREEN(5) 在 90JP 发布版零发射且热, 仅 diag 装;
+             * USER_POS(3) 只计数保留。CAM(6) 仅诊断时装。 */
+            if (sig_match(VX_DAMAGE_FONT, sigFont, 10)) targets[0] = VX_DAMAGE_FONT, n++;
+            else dll_log2("SELFCHK font @0x%08X 签名不符, 跳过", VX_DAMAGE_FONT);
 
-            if (sig_match(VX_SHAKE_CONVERGE, sigShake, 8)) targets[n++] = VX_SHAKE_CONVERGE;
-            else dll_log2("SELFCHK shake_converge @0x%08X 签名不符, 跳过", VX_SHAKE_CONVERGE);
+            if (g_vxDiag && sig_match(VX_SHAKE_CONVERGE, sigShake, 11))
+                targets[1] = VX_SHAKE_CONVERGE, n++;
+            else if (g_vxDiag)
+                dll_log2("SELFCHK shake_core @0x%08X 签名不符, 跳过", VX_SHAKE_CONVERGE);
 
-            if (sig_match(VX_DIE_MONSTER, sigDie, 8)) targets[n++] = VX_DIE_MONSTER;
+            if (sig_match(VX_DIE_MONSTER, sigDie, 10)) targets[2] = VX_DIE_MONSTER, n++;
             else dll_log2("SELFCHK die_monster @0x%08X 签名不符, 跳过", VX_DIE_MONSTER);
 
-            if (sig_match(VX_USER_POSITION, sigPos, 8)) targets[n++] = VX_USER_POSITION;
+            if (sig_match(VX_USER_POSITION, sigPos, 9)) targets[3] = VX_USER_POSITION, n++;
             else dll_log2("SELFCHK user_position @0x%08X 签名不符, 跳过", VX_USER_POSITION);
 
-            if (n > 0) ok = hooks_install(targets, n);
-            dll_log2("门控通过 (uptime=%lums) hooks=%d/%d", (unsigned long)(now - workerStart), ok, n);
+            if (sig_match(VX_SEASON_SHAKE, sigSeason, 10)) targets[4] = VX_SEASON_SHAKE, n++;
+            else dll_log2("SELFCHK season_shake @0x%08X 签名不符, 跳过", VX_SEASON_SHAKE);
+
+#if VX_SHAKE_SCREEN != 0
+            if (g_vxDiag && sig_match(VX_SHAKE_SCREEN, sigScreen, 6))
+                targets[5] = VX_SHAKE_SCREEN, n++;
+            else if (g_vxDiag)
+                dll_log2("SELFCHK shake_screen @0x%08X 签名不符, 跳过", VX_SHAKE_SCREEN);
+#endif
+
+#if VX_CAM_SETTER != 0
+            if (g_vxDiag && sig_match(VX_CAM_SETTER, sigCam, 10))
+                targets[6] = VX_CAM_SETTER, n++;
+            else if (g_vxDiag)
+                dll_log2("SELFCHK cam_setter @0x%08X 签名不符, 跳过", VX_CAM_SETTER);
+#endif
+
+            if (n > 0) ok = hooks_install(targets, VIB_MAX_HOOKS);
+            dll_log2("门控通过 (uptime=%lums) hooks=%d/%d",
+                     (unsigned long)(now - workerStart), ok, n);
             g_collectEnabled = 1;
             g_ringReady = 1;
             g_shm->flags |= 2;
@@ -270,7 +329,6 @@ __declspec(dllexport) void __cdecl DfoVibrationLoaded(void)
 }
 
 __declspec(dllexport) void __cdecl VibPluginLoaded(void) { DfoVibrationLoaded(); }
-
 __declspec(dllexport) void __cdecl VibPluginDeinit(void) { g_running = 0; }
 
 BOOL WINAPI DllMain(HINSTANCE hDll, DWORD reason, LPVOID reserved)
