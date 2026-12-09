@@ -268,8 +268,8 @@ DLL 之前发的 `VEV_ATTACK(0)`(stub6 命中) / `VEV_DAMAGE(1)`(stub1 受击) /
 
 **【方案沿革】**
 1. 提案 v1: dinput8.dll 代理 —— 被用户否决(视为顶替游戏原始输入库), 已删除
-2. 提案 v2: 纯新增 version.dll 代理(子代理) —— 部署到 E:\LX 推测路径
-3. **定案 v3(最终): 合并进 SimSunFontHook 代理** —— 发现 G:\game 客户端目录
+2. 提案 v2: 纯新增 version.dll 代理(子代理) —— 部署到 <GAME_DIR> 推测路径
+3. **定案 v3(最终): 合并进 SimSunFontHook 代理** —— 发现 <GAME_DIR> 客户端目录
    **原本已有 version.dll**(92160B, SimSunFontHook 旧代理: 转发 version API +
    SimSun 字体注册 + CreateFont hook, 用户字体依赖它)。纯新增第二份 version.dll
    不可行(DNF 只加载一个); 覆盖旧代理会丢字体。**正确做法 = 在 SimSunFontHook
@@ -284,7 +284,7 @@ DLL 之前发的 `VEV_ATTACK(0)`(stub6 命中) / `VEV_DAMAGE(1)`(stub1 受击) /
   VibLoadThread 符号在链
 - 部署: <GAME_DIR> 6:38:27) 替换旧代理
   (旧代理备份 release_backup\version.dll_simsun_old_20260901.bak);
-  E:\LX\version.dll 也换合并版(子代理纯转发版无字体功能, 留 release 备用)
+  <GAME_DIR> 也换合并版(子代理纯转发版无字体功能, 留 release 备用)
 
 **【部署现状 · v3 终版(宿主自动注入, 用户定案 6:55)】**
 用户要求: 不要 version.dll 名字, 坚持 DfoVibration_OLD.dll 本名生效。
@@ -301,7 +301,7 @@ DLL 之前发的 `VEV_ATTACK(0)`(stub6 命中) / `VEV_DAMAGE(1)`(stub1 受击) /
 - **目录终态(清洁)**: <GAME_DIR> = DfoVibration_OLD.dll
   v13.5(72704B 6:30) + version.dll **原始 SimSunFontHook 字体代理**(92160B,
   恢复自备份, 只做字体不拉震动) + DNF.exe(未动) + Loader(兜底);
-  已删除 dinput8.dll 残留(被否决方案); E:\LX\ 仅 DfoVibration_OLD.dll
+  已删除 dinput8.dll 残留(被否决方案); <GAME_DIR> 仅 DfoVibration_OLD.dll
 - 启动链: 开宿主 SorahkDFO.exe → 开 DNF.exe → 1.5s 内宿主注入
   DfoVibration_OLD.dll → 建共享内存+装 10 hook → 事件流直达宿主
 - 回退: 把 SorahkDFO.exe.bak_20260901 覆盖回原名; 旧 Loader 路线仍可用
@@ -320,9 +320,9 @@ DLL 之前发的 `VEV_ATTACK(0)`(stub6 命中) / `VEV_DAMAGE(1)`(stub1 受击) /
 震动双职责）。回退 = 恢复备份的旧代理（保留字体、失去震动）；删 version.dll
 则既无字体又无震动（不可取）。代理属 DLL 劫持手法，个别杀软可能告警。
 
-**部署产物（<GAME_DIR> v13.5（72704B
+**部署产物（<GAME_DIR>**：DfoVibration_OLD.dll v13.5（72704B
 6:30:07）+ version.dll 合并代理（68096B 6:38:27）+ DNF.exe（未动）+
-DfoVibration_OLD_Loader.exe（旧, 兜底）。E:\LX\version.dll 也换合并版。
+DfoVibration_OLD_Loader.exe（旧, 兜底）。<GAME_DIR> 也换合并版。
 
 **宿主适配零改动**（sa_host_adapt_verify_v13.md 代码证据）：共享内存同名同协议、
 60 槽参数每轮实时生效、预设应用=整体换肤、宿主认老版全部事件类型。重要开关：
