@@ -1,7 +1,7 @@
 # 40JP-打击感研究 —— 资料包总索引
 
 > 对 2006 日服 DNF 客户端 `ARAD.exe`（i386, ImageBase 0x400000,
-> 路径 `<GAME_DIR> 系统的完整逆向研究资料包。
+> 路径 `<GAME_DIR>`）打击感/hit-stop 系统的完整逆向研究资料包。
 > **40 轮 IDA 批处理逆向 + 双子代理考古，42 组带反编译证据的定量公式（P1-P42），
 > 全部【已证实】或如实标注【推断】【待验证】。**
 
@@ -27,7 +27,7 @@
 **建议阅读路径**：`21 号速查` 的 §0 TL;DR → 感兴趣的 P 小节 →
 按`复现脚本索引`找 `02_复现脚本/` 对应脚本 → 对照 `03_证据日志/` 原始输出。
 
-**复现方法**：`"G:/Program Files/IDA Professional 9.4/idat.exe" -A
+**复现方法**：`"<GAME_DIR> Files/IDA Professional 9.4/idat.exe" -A
 -S"02_复现脚本/ida_hitstop_NN.py" -L"输出.log" <ARAD数据库.i64>`
 （脚本均自带 `idc.qexit(0)`，UTF-8 编码；日志文件名与脚本号对应。）
 
