@@ -105,7 +105,7 @@ copy /Y ..\release\ijl15.dll <GAME_DIR>
 回退（30 秒）：先 `tasklist` 确认 DNF.exe 未运行，然后
 
 ```bat
-copy /Y "E:\DOF LX\DfoVibration_90CN\release_backup\ijl15_proxy_current\ijl15.dll" <GAME_DIR>
+copy /Y "<GAME_DIR> LX\DfoVibration_90CN\release_backup\ijl15_proxy_current\ijl15.dll" <GAME_DIR>
 ```
 
 原版代理（`e9365dd7`）行为 = 只挂 90CN.dll，振动 DLL 需宿主 auto_inject（同样可用）。
@@ -154,5 +154,5 @@ copy /Y "E:\DOF LX\DfoVibration_90CN\release_backup\ijl15_proxy_current\ijl15.dl
 | 真 IJL md5 | `4fc074c3c6cf290bb2c11e5c31c97b27` |
 | DNF.exe 对 ijl15 的导入 | 序号 2/3/5（静态导入表） |
 | 真 IJL 6 导出 RVA | GetLibVersion 0x2B110 / Init 0x28A60 / Free 0x291F0 / Read 0x29BE0 / Write 0x2A700 / ErrorStr 0x2B120 |
-| 服务端源码仓库 | `<GAME_DIR> ijl15 代理源码**，只有 90CN.cpp 等 MSVC 工程） |
+| 服务端源码仓库 | `<GAME_DIR>`（**不含 ijl15 代理源码**，只有 90CN.cpp 等 MSVC 工程） |
 | 发行包 | `发布包\ijl15_proxy_vib-pluginhost-1_20260917.zip` |
