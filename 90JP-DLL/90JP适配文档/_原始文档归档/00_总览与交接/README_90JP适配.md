@@ -1,8 +1,8 @@
 # 90JP（终末之光：前 / ARAD.exe）手柄震动适配 — 工作区
 
 > 建立日期：2026-10-05
-> 目标客户端：`<GAME_DIR>
-> 参考体系：`E:\DOF LX\90US终末之光-DLL`（90US，同代构建）+ `DOF手柄适配研究资料`（13 份）
+> 目标客户端：`<GAME_DIR>`
+> 参考体系：`<GAME_DIR> LX\90US终末之光-DLL`（90US，同代构建）+ `DOF手柄适配研究资料`（13 份）
 
 ---
 
@@ -31,7 +31,7 @@
 
 | 项 | 值 | 来源 |
 |---|---|---|
-| 文件 | `<GAME_DIR> | 磁盘 |
+| 文件 | `<GAME_DIR>` | 磁盘 |
 | 大小（磁盘/带壳） | 91,209,728 B | `ls` |
 | 大小（原始镜像） | 89,706,496 B | 桥日志 `original_image_size=89706496` |
 | **md5** | `00d3c4aaa46c9d9430e5a9b4864f3094` | 本次计算 |
@@ -124,9 +124,9 @@ extern "C" std::uint32_t __cdecl AradPluginShutdownV1(std::uint32_t timeout_ms);
 
 ## 六、来源
 
-- `E:\DOF LX\90JP 终末之光：前 -DLL\DOF手柄适配研究资料\`（README + 01~13 + 调研记录）
-- `E:\DOF LX\90US终末之光-DLL\DLL源码\`（骨架源，与 90JP 目录副本逐字节相同）
-- `<GAME_DIR> ABI 教程）
-- `<GAME_DIR>
-- `<GAME_DIR> / `client-1-bridge.log`（启动链与桥行为）
-- `<GAME_DIR>
+- `<GAME_DIR> LX\90JP 终末之光：前 -DLL\DOF手柄适配研究资料\`（README + 01~13 + 调研记录）
+- `<GAME_DIR> LX\90US终末之光-DLL\DLL源码\`（骨架源，与 90JP 目录副本逐字节相同）
+- `<GAME_DIR>`（官方 ABI 教程）
+- `<GAME_DIR>`（参数格式）
+- `<GAME_DIR>*.log` / `client-1-bridge.log`（启动链与桥行为）
+- `<GAME_DIR>`（现役插件范例）
