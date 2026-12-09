@@ -9,13 +9,13 @@
 
 | 项 | 值 |
 |---|---|
-| 目标客户端 | `<GAME_DIR>,666,624 B，md5 `bee05eaa…`，2009-06-26 构建，Themida 壳，ImageBase 0x400000 |
+| 目标客户端 | `<GAME_DIR>`，16,666,624 B，md5 `bee05eaa…`，2009-06-26 构建，Themida 壳，ImageBase 0x400000 |
 | 分析样本 | `exe备份\DNF.exe`（与现网客户端逐字节相同） |
 | 交付物 | **`DfoVibration_Citris60.dll` v0.1**（md5 `24cefed7…`，剖面 `VIB_TARGET=6`），部署名 `DfoVibration_OLD.dll` |
 | 已装锚点 | **4/13**：伤害咽喉 sub_4A5770 / 播报层 sub_54BDA0 / 通知38 0x42C9DE / 镜头震动 sub_548E20 |
 | 未装锚点 | 发送器（本版无汇聚点）+ 8 个空转位；玩家全局/坐标 UNRESOLVED（实机标定） |
-| 宿主 | `E:\网页小工具\DfoVibration V3版本\SorahkDFO-新UI版.exe`，**零改动** |
-| 部署 | **已部署**（2026-10-15）：`<GAME_DIR> 与构建产物一致）；宿主 `Config.toml` 白名单已加 `<GAME_DIR> |
+| 宿主 | `<GAME_DIR> V3版本\SorahkDFO-新UI版.exe`，**零改动** |
+| 部署 | **已部署**（2026-10-15）：`<GAME_DIR>`（md5 与构建产物一致）；宿主 `Config.toml` 白名单已加 `<GAME_DIR>` |
 | 已排除风险 | 游戏目录已有第三方 `dinput8.dll`（输入转储工具）与本项目**无冲突**，不碰它 |
 
 **预期能力（v0.1）**：命中 / 受击 / 暴击 / DOT / 回复（咽喉标志位）+ 评分点（STYLE/TECHNIC）+ 怪物死亡（通知38）+ 技能震屏（镜头震动）。**暂缺**：结算类（通关/评级）、走位移动（等玩家全局标定）。
@@ -51,7 +51,7 @@ copy /y "<GAME_DIR>" "<GAME_DIR>"
 ```
 
 部署前 `tasklist | findstr /i "DNF Sorahk"` 查进程；**绝不覆盖运行中的文件**。
-启动确认（`<GAME_DIR>
+启动确认（`<GAME_DIR>`）：
 
 ```
 [hook] target=Citris60 anchors=13
@@ -69,7 +69,7 @@ tick hooks=1 shm_ok=1 push=N mv=0 hm=K hev=X hgrp=Y font a=.. h=.. sp=.. dot=..
 
 ## 3. 下一步（实机阶段）
 
-1. **v0.1 实机验收**：DLL 已就位；确保宿主白名单含 Citris60 路径（⚠ `Config.toml` 由宿主 GUI 自动管理——若 2026-10-15 的手改条目被宿主退出时回写覆盖，需在宿主 GUI 里重新添加 `<GAME_DIR> 起服务端（启动器【开始游戏】）→ 进副本打怪 → 核对启动日志 + 手柄实震（分职业分场景：近战/远程、群怪/单体、城镇/副本）。
+1. **v0.1 实机验收**：DLL 已就位；确保宿主白名单含 Citris60 路径（⚠ `Config.toml` 由宿主 GUI 自动管理——若 2026-10-15 的手改条目被宿主退出时回写覆盖，需在宿主 GUI 里重新添加 `<GAME_DIR>`）→ 起服务端（启动器【开始游戏】）→ 进副本打怪 → 核对启动日志 + 手柄实震（分职业分场景：近战/远程、群怪/单体、城镇/副本）。
 2. **玩家全局标定（v0.2，启用走位震动）**：
    - CE：城镇/副本走路时扫变化的 float 对 → 对象基址 → 找指向它的全局（副本源+城镇源应为相邻成对，参考 ACT5 0x10B2FDC/0x10B2FE0）；
    - 或在剖面填候选全局后开 `VIB_POS_PROBE=1`（dfovib_old.c），跑 [pos] 探针对比字段变化 → 回填 `TGT_PLAYER_OBJ / TGT_PLAYER_XOFF / TGT_PLAYER_YOFF`；

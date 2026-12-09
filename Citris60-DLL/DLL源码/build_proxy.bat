@@ -2,7 +2,7 @@
 rem ============================================================
 rem  DFO old version vibration - version.dll proxy build script
 rem  Mount way matches the accepted SimSunFontHook precedent
-rem  (E:\LX\A1模拟源码\tools\SimSunFontHook\): ADD a NEW
+rem  (<GAME_DIR>): ADD a NEW
 rem  version.dll next to DNF.exe - never touch any original DLL
 rem  or System32. DNF.exe imports version.dll so it loads this
 rem  proxy at startup; the proxy auto-loads the collector DLL

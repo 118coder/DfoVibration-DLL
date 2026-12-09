@@ -1,7 +1,7 @@
 # 17 Citris60 适配 · 调研日志（时序记录，边做边写）
 
-> 目标客户端：`<GAME_DIR>
-> 分析样本：`E:\DOF LX\DfoVibration_OLD_Citris60\exe备份\DNF.exe`（与游戏目录当前 exe 逐字节相同，见 §0.2）
+> 目标客户端：`<GAME_DIR>`
+> 分析样本：`<GAME_DIR> LX\DfoVibration_OLD_Citris60\exe备份\DNF.exe`（与游戏目录当前 exe 逐字节相同，见 §0.2）
 > 方法论：复用 ACT5 适配三步法（P0 加密四件套 → P1 玩家对象 → P2 hook 锚点），见 `16` 号文档 §0.5
 > 本文是时序流水账；地址定案证据汇总在 `18` 号，总纲/构建/部署在 `19` 号。
 
@@ -13,7 +13,7 @@
 
 | 项 | 值 |
 |---|---|
-| 文件 | `<GAME_DIR> |
+| 文件 | `<GAME_DIR>` |
 | 大小 | 16,666,624 B |
 | md5 | `bee05eaa381efba7f9d314f8aac63a82` |
 | PE 时间戳 | **2009-06-26 05:12:56 UTC**（介于 ACT1 2008-06-17 与 ACT5 2010-01-08 之间 → 引擎世代更接近 ACT5 侧） |
@@ -36,7 +36,7 @@
 
 - 现成库：`ida研究资料\DNF_Citris60.i64`（256,745,924 B，2026-10-06 建）。原库只读，分析在副本 `work\ida_citris\Citris60_copy.i64` 上进行（沿用 ACT5 纪律）。
 - 库 ↔ exe 对应性：待用 `retrieve_input_file_md5()` 核对（probe C60-1）。
-- IDA：`G:\Program Files\IDA Professional 9.4\idat.exe`（批处理模式 `-A -S脚本 -L日志`）。
+- IDA：`<GAME_DIR> Files\IDA Professional 9.4\idat.exe`（批处理模式 `-A -S脚本 -L日志`）。
 
 ### §0.4 游戏目录已有第三方文件盘点（避免冲突）
 
@@ -48,7 +48,7 @@
 
 ### §0.5 部署路径确认
 
-宿主：`E:\网页小工具\DfoVibration V3版本\SorahkDFO-新UI版.exe`（存在，含 `Config.toml`/`Vibration-ACT.toml` 等）。
+宿主：`<GAME_DIR> V3版本\SorahkDFO-新UI版.exe`（存在，含 `Config.toml`/`Vibration-ACT.toml` 等）。
 ACT5 先例：DLL 以 `DfoVibration_OLD.dll` 之名放客户端目录，宿主 auto_inject 匹配进程名 `DNF.exe` 注入 → Citris60 同路径，**宿主零改动**（协议不变）。
 
 ### §0.6 客户端启动方式备注
@@ -83,14 +83,14 @@ ACT5 先例：DLL 以 `DfoVibration_OLD.dll` 之名放客户端目录，宿主 a
 - 剖面：`DLL源码\vib_target_old.h` 增 `VIB_TARGET_CITRIS60=6` 段；引擎 5 处条件改 `>= VIB_TARGET_ACT5`。
 - 构建：`build_citris60.bat` → `release\DfoVibration_Citris60.dll`（md5 `24cefed7…`）；字节级验证通过；ACT1 重建零回归；入库 `release_backup\DfoVibration_Citris60_v0.1_静态四锚_20261015.dll`。
 - **部署（同日完成，游戏进程未运行时执行）**：
-  - DLL → `<GAME_DIR> 复核一致）；
-  - 宿主 `E:\网页小工具\DfoVibration V3版本\Config.toml` 白名单追加 `'<GAME_DIR>'`；
+  - DLL → `<GAME_DIR>`（md5 复核一致）；
+  - 宿主 `<GAME_DIR> V3版本\Config.toml` 白名单追加 `'<GAME_DIR>'`；
   - ⚠ 注意：该 Config.toml 由宿主 GUI 自动管理（手改内容可能在宿主下次保存时被覆盖）——若发现白名单条目消失，在宿主 GUI 里重新添加；游戏目录已有第三方 `dinput8.dll` 未触碰。
 - 预期启动日志：`[hook] target=Citris60 anchors=13` + `idx=1/8/9/12 OK` + `idx=0 UNRESOLVED -> skip` + `hooks installed: 4/13 (Citris60)`。
 
 ### §1.4 下一步（实机阶段，需用户配合）
 
-1. 部署 v0.1 → 宿主（`E:\网页小工具\DfoVibration V3版本\SorahkDFO-新UI版.exe`）开 auto_inject → 启动 Citris60 进副本。
+1. 部署 v0.1 → 宿主（`<GAME_DIR> V3版本\SorahkDFO-新UI版.exe`）开 auto_inject → 启动 Citris60 进副本。
 2. 核对日志：无 `sig mismatch -> REFUSE`；打怪看 `[f] a5=XX`（标志位标定）、`[shake]`、`[die]`、`[sd] broadcast a2=6/7`；宿主侧看手柄是否震（命中/技能/评分/死亡）。
 3. 玩家全局标定：CE 扫走路 float 坐标对 → 对象基址 → 回推全局；或填候选全局后开 `VIB_POS_PROBE=1` 跑 [pos] 探针 → 回填 `TGT_PLAYER_OBJ/XOFF/YOFF` → 启用走位震动（v0.2）。
 4. 若结算类（通关/评级）需要震动：钩 0xA9F499 附近（VICTORY 串 push 点），需自写 stub。
