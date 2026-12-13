@@ -194,6 +194,37 @@ int s4_validate_client(void)
 }
 
 /* ============================================================
+ * 解壳完成判定(2026-12-13 冷启动首次崩溃修复)
+ * ------------------------------------------------------------
+ * 加壳的 DNF.exe 代码段在运行时才解码。冷启动首次注入时, 大多数锚点先
+ * 解码, 但"镜头震动 + 评分/槽"这几处高地址区域最后才解码 —— 实测日志
+ * 里那次签名全是 00, 而 7/10 投票已经够了, 于是过早装钩, 5 秒后游戏
+ * 写 0xED 崩溃。后续启动页缓存热、解壳快, 一次通过故无此问题。
+ *
+ * 本函数检查这几处"最后解码"区域的签名是否都已出现, 作为解壳完成的
+ * 强信号; wait_client_ready() 要求它与验签同时连续稳定, 才放行装钩。
+ * 这几处都是只读签名比对, 不改任何内存。
+ * ============================================================ */
+int s4_client_unpacked_ready(void)
+{
+    static const BYTE sig_shake[] = S4_SHAKE_CAM_SIG;
+    static const BYTE sig_rdmg[]  = S4_SCORE_RANK_DMG_SIG;
+    static const BYTE sig_rlvl[]  = S4_SCORE_RANK_LEVEL_SIG;
+    static const BYTE sig_slot[]  = S4_SCORE_SLOT_SIG;
+    const BYTE *p;
+
+    p = (const BYTE *)s4_client_addr(S4_SHAKE_CAM);
+    if (!mem_readable(p, sizeof sig_shake) || memcmp(p, sig_shake, sizeof sig_shake)) return 0;
+    p = (const BYTE *)s4_client_addr(S4_SCORE_RANK_DMG);
+    if (!mem_readable(p, sizeof sig_rdmg) || memcmp(p, sig_rdmg, sizeof sig_rdmg)) return 0;
+    p = (const BYTE *)s4_client_addr(S4_SCORE_RANK_LEVEL);
+    if (!mem_readable(p, sizeof sig_rlvl) || memcmp(p, sig_rlvl, sizeof sig_rlvl)) return 0;
+    p = (const BYTE *)s4_client_addr(S4_SCORE_SLOT);
+    if (!mem_readable(p, sizeof sig_slot) || memcmp(p, sig_slot, sizeof sig_slot)) return 0;
+    return 1;
+}
+
+/* ============================================================
  * 探针表(唯一真源)
  * ------------------------------------------------------------
  * reloc: 被复制进 trampoline 的那几个字节里, 如果有 call/jmp rel32,

@@ -304,6 +304,7 @@ enum {
 /* 对外 */
 DWORD s4_client_addr(DWORD preferredVa);
 int   s4_validate_client(void);
+int   s4_client_unpacked_ready(void);   /* 解壳完成判定: 关键晚解码区域签名是否已出现 */
 int   probe_install(void);
 void  probe_uninstall(void);
 
