@@ -21,7 +21,7 @@
 #include "common/vib_protocol.h"
 
 #define VIB_NAME  "DfoVibrationS4A21"
-#define VIB_VER   "v2.0-r2"
+#define VIB_VER   "v2.1-r2-coldfix"
 
 /* ---------------- 配置(默认全静音标定) ---------------- */
 int   g_cfg_emit        = 0;    /* [Main] EmitEvents   0=只写日志 */
@@ -268,21 +268,38 @@ static void log_identity(void)
 /* 解壳/登录/进图都可能晚于注入; 锚点区域在壳里, 先等签名出现再装钩 */
 static int wait_client_ready(void)
 {
-    int i;
+    int i, stable = 0;
     DWORD t0 = GetTickCount();
 
+    /* 2026-12-13 冷启动首崩修复: 验签(7/10 投票)在解壳半途就可能凑够通过,
+     * 过早装钩会崩。现要求"验签通过 + 解壳完成判定"连续 2 次(隔 250ms)
+     * 同时成立才放行 —— 瞬时假象撑不过第 2 次, 真解壳完成则稳定通过。 */
     for (i = 0; i < 240 && g_running; i++) {          /* 240 * 250ms = 60s */
-        if (s4_validate_client()) {
-            vib_log(LOG_INFO, "[INIT] 客户端签名校验通过 (%lu ms)", GetTickCount() - t0);
-            return 1;
+        if (s4_validate_client() && s4_client_unpacked_ready()) {
+            if (++stable >= 2) {
+                vib_log(LOG_INFO, "[INIT] 客户端签名校验通过+解壳稳定 (%lu ms)",
+                        GetTickCount() - t0);
+                return 1;
+            }
+        } else {
+            stable = 0;
         }
         if (i % 20 == 19)
-            vib_log(LOG_INFO, "[INIT] 等待客户端解壳/映射... %lu ms", GetTickCount() - t0);
+            vib_log(LOG_INFO, "[INIT] 等待客户端解壳/映射... %lu ms (稳定 %d/2)",
+                    GetTickCount() - t0, stable);
         Sleep(250);
     }
     if (!g_running) {
         vib_log(LOG_INFO, "[INIT] 采集在验签前被卸载请求中止 (属正常卸载)");
         return 0;
+    }
+    /* 超时降级: 若验签本身过了、只是"解壳完成判定"没满足(例如某区域被别的
+     * 插件接力钩成 E9), 不能就此永不装钩 —— 降级放行, 让装钩阶段按签名逐条
+     * REFUSE（不安全的目标本来就会被跳过), 避免退回"永不装钩"老问题。 */
+    if (s4_validate_client()) {
+        vib_log(LOG_ERR, "[INIT] ★解壳稳定等待超时(60s), 验签已过 -> 降级装钩"
+                         "(未就绪的通道会被逐条 REFUSE, 不会崩)");
+        return 1;
     }
     vib_log(LOG_ERR, "[INIT] ★签名始终不匹配 —— 拒绝装钩(防客户端更新后崩溃)");
     vib_log(LOG_ERR, "[INIT] 请用 dnf.unpacked.crtfix.exe 重新标定后更新 s4a21_addrs.h");
