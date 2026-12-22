@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <math.h>
 #include "hooks.h"
-#include "../common/vib_protocol.h"
+#include "common/vib_protocol.h"
 
 /* 汇编 stub 符号(C 侧无下划线, 汇编侧带) */
 extern void vib_stub_0(void);

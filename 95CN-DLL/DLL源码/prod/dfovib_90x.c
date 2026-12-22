@@ -75,6 +75,8 @@ static void load_config(void)
     char diagFile[MAX_PATH];
     g_vxDiag = GetPrivateProfileIntA("Vib90JP", "Diag", 0, g_iniPath);
     g_vxLegacyShake = GetPrivateProfileIntA("Vib90JP", "LegacyShake", 0, g_iniPath);
+    g_cameraEvent = GetPrivateProfileIntA("Camera", "Event", g_vxLegacyShake ? 25 : 22, g_iniPath);
+    if (g_cameraEvent != 21 && g_cameraEvent != 22 && g_cameraEvent != 25) g_cameraEvent = 0;
     g_vxFinalKill = GetPrivateProfileIntA("Vib90JP", "FinalKill", 0, g_iniPath);
     g_vxAerial = GetPrivateProfileIntA("Vib90JP", "Aerial", 0, g_iniPath);
     g_vxSelfStateFilt = GetPrivateProfileIntA("Vib90JP", "SelfStateFilter", 0, g_iniPath);
@@ -88,33 +90,43 @@ static void load_config(void)
 }
 
 /* ---------------- 共享内存环形缓冲 (与 90CN 同款 CAS 环) ---------------- */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wsync-alignment"
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wsync-alignment"
+#endif
 static void ring_push(VibEvent *ev)
 {
     VibRing *r;
     DWORD head, tail, pos, sz = sizeof(VibEvent), first;
     if (!g_shm) return;
     r = &g_shm->ring;
-    for (;;) {
-        head = r->head;
-        tail = r->tail;
-        if ((DWORD)(head - tail) >= r->capacity) return;
-        pos = head % r->capacity;
-        if (pos + sz <= r->capacity) {
-            memcpy(r->data + pos, ev, sz);
-        } else {
-            first = r->capacity - pos;
-            memcpy(r->data + pos, ev, first);
-            memcpy(r->data, (BYTE *)ev + first, sz - first);
-        }
-        if (InterlockedCompareExchange((volatile LONG *)&r->head,
-                                       (LONG)(head + sz), (LONG)head) == (LONG)head) break;
+    /* 多生产者争用时最多尝试 64 次。先写完整事件，再公布 head，防止宿主读到半条。 */
+    static volatile LONG writing;
+    unsigned retries = 64;
+    if (r->capacity != sizeof r->data) return;
+    while (InterlockedCompareExchange(&writing, 1, 0)) {
+        if (!--retries) return;
+        YieldProcessor();
     }
+    head = r->head;
+    tail = r->tail;
+    if ((DWORD)(head - tail) > sizeof r->data - sz) {
+        InterlockedExchange(&writing, 0);
+        return;
+    }
+    pos = head % sizeof r->data;
+    first = (DWORD)sizeof r->data - pos;
+    if (first > sz) first = sz;
+    memcpy(r->data + pos, ev, first);
+    if (first < sz) memcpy(r->data, (const BYTE *)ev + first, sz - first);
+    InterlockedExchange((volatile LONG *)&r->head, (LONG)(head + sz));
     InterlockedIncrement((volatile LONG *)&g_shm->seq);
     g_shm->lastTick = ev->tick;
+    InterlockedExchange(&writing, 0);
 }
-#pragma GCC diagnostic pop
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
 
 void vib_collect(int type, DWORD strength, DWORD tick, DWORD count)
 {
@@ -226,6 +238,7 @@ static DWORD WINAPI worker_thread(LPVOID param)
     dll_log2("CFG diag=%d legacyShake=%d finalKill=%d aerial=%d selfState=%d ret=%08X",
              g_vxDiag, g_vxLegacyShake, g_vxFinalKill, g_vxAerial,
              g_vxSelfStateFilt, g_vxSelfStateRet);
+    dll_log2("CFG cameraEvent=%d", g_cameraEvent);
     if (g_vxFinalKill)
         dll_log2("CFG NOTE: FinalKill=1 需用户明确授权；当前未安装 BOSS hook(只登记通道)");
     workerStart = GetTickCount();
@@ -269,14 +282,16 @@ static DWORD WINAPI worker_thread(LPVOID param)
             int n = 0, ok = 0;
 
             /* 90JP 发布版必装: FONT(0) / DIE(2) / SEASON(4)。
-             * SHAKE(1)/SHAKE_SCREEN(5) 在 90JP 发布版零发射且热, 仅 diag 装;
+             * SHAKE(1) 按 Camera.Event 安装，SCREEN(5) 仅诊断。
              * USER_POS(3) 只计数保留。CAM(6) 仅诊断时装。 */
             if (sig_match(VX_DAMAGE_FONT, sigFont, 10)) targets[0] = VX_DAMAGE_FONT, n++;
             else dll_log2("SELFCHK font @0x%08X 签名不符, 跳过", VX_DAMAGE_FONT);
 
-            if (g_vxDiag && sig_match(VX_SHAKE_CONVERGE, sigShake, 11))
+            if ((g_cameraEvent || g_vxDiag) && sig_match(VX_DAMAGE_FONT, sigFont, 10) &&
+                sig_match(VX_SHAKE_CONVERGE, sigShake, 11) &&
+                sig_match(VX_SHAKE_CONVERGE + 11, (const BYTE[]){0x75,0x16,0x38,0x86,VX_SHAKE_FIELD_OFF & 255,VX_SHAKE_FIELD_OFF >> 8,0,0}, 8))
                 targets[1] = VX_SHAKE_CONVERGE, n++;
-            else if (g_vxDiag)
+            else if (g_cameraEvent || g_vxDiag)
                 dll_log2("SELFCHK shake_core @0x%08X 签名不符, 跳过", VX_SHAKE_CONVERGE);
 
             if (sig_match(VX_DIE_MONSTER, sigDie, 10)) targets[2] = VX_DIE_MONSTER, n++;

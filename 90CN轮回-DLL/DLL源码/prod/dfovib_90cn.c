@@ -22,11 +22,7 @@
 #include "../common/vib_90cn_addrs.h"
 #include "../common/ini_util.h"
 
-/* ---------------- 镜头震动接口开关 ----------------
- * 1 = 进图门控通过后随 FONT hook 一起安装 4 个震动 hook (探针 v1.4 实测定位后启用)
- * 0 = 不安装 (震动路径未实证时的安全默认)
- * 2026-09-14 v1.1: CONVERGE 实测活跃 -> 启用; 分发对齐 US (只发 CRIT_SHAKE) */
-#define CN_SHAKE_ENABLE  1
+int g_cameraEvent = 22; /* 0=关，21=旧宿主，22=独立镜头 */
 
 /* ---------------- 全局状态 ---------------- */
 static HANDLE  g_hMap = NULL;
@@ -77,8 +73,10 @@ static void log_rotate_check(void)
  * VibShm 为 pack(1) 协议结构, 编译器无法证明 CAS 目标 4 字节对齐而告警;
  * 实际 MapViewOfFile 返回页对齐基址, head@52/tail@56/capacity@60 偏移均为
  * 4 的倍数, 对齐成立 (US 同款结构实机运行数月), 抑制该诊断 */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wsync-alignment"
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wsync-alignment"
+#endif
 static void ring_push(VibEvent *ev)
 {
     VibRing *r;
@@ -86,28 +84,34 @@ static void ring_push(VibEvent *ev)
 
     if (!g_shm) return;
     r = &g_shm->ring;
-    for (;;) {
-        head = r->head;
-        tail = r->tail;
-        if ((DWORD)(head - tail) >= r->capacity)
-            return;                       /* 满: 丢弃 (不影响游戏) */
-        pos = head % r->capacity;
-        if (pos + sz <= r->capacity) {
-            memcpy(r->data + pos, ev, sz);
-        } else {
-            first = r->capacity - pos;
-            memcpy(r->data + pos, ev, first);
-            memcpy(r->data, (BYTE *)ev + first, sz - first);
-        }
-        if (InterlockedCompareExchange((volatile LONG *)&r->head,
-                                       (LONG)(head + sz), (LONG)head) == (LONG)head) {
-            break;
-        }
+    /* 多生产者争用时最多尝试 64 次。先写完整事件，再公布 head，防止宿主读到半条。 */
+    static volatile LONG writing;
+    unsigned retries = 64;
+    if (r->capacity != sizeof r->data) return;
+    while (InterlockedCompareExchange(&writing, 1, 0)) {
+        if (!--retries) return;
+        YieldProcessor();
     }
+    head = r->head;
+    tail = r->tail;
+    if ((DWORD)(head - tail) > sizeof r->data - sz) {
+        InterlockedExchange(&writing, 0);
+        return;
+    }
+    pos = head % sizeof r->data;
+    first = (DWORD)sizeof r->data - pos;
+    if (first > sz) first = sz;
+    memcpy(r->data + pos, ev, first);
+    if (first < sz) memcpy(r->data, (const BYTE *)ev + first, sz - first);
+    InterlockedExchange((volatile LONG *)&r->head, (LONG)(head + sz));
     InterlockedIncrement((volatile LONG *)&g_shm->seq);
     g_shm->lastTick = ev->tick;
+    InterlockedExchange(&writing, 0);
 }
 
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
 void vib_collect(int type, DWORD strength, DWORD tick, DWORD count)
 {
     VibEvent ev;
@@ -194,9 +198,7 @@ static DWORD WINAPI collector_thread(LPVOID p)
             vib_flush_counts();
             rank_poll();
             vib_flush_rank_extra();
-            /* v1.5: 震屏改由 stub_6 (0x03349740 [shake screen] 词条执行器) 精确触发;
-             * 0x790 上升沿机制代码保留, 防双源重复震动 (恢复 = 放开下行) */
-            // vib_poll_shake_ctl();
+            if (g_cameraEvent) vib_poll_shake_ctl();
         }
         Sleep(6);
     }
@@ -235,6 +237,8 @@ static DWORD WINAPI worker_thread(LPVOID param)
     /* 延迟 1s: 避开 DllMain loader lock 窗口 */
     Sleep(1000);
     build_paths();
+    g_cameraEvent = GetPrivateProfileIntA("Camera", "Event", 22, g_iniPath);
+    if (g_cameraEvent != 21 && g_cameraEvent != 22) g_cameraEvent = 0;
     log_rotate_check();
     dll_log2("========== 90CN 生产版 v7.0 (手感对齐US: FONT聚合/MOVE速度映射/轮询6ms) pid=%lu ini=%s ==========",
              (unsigned long)GetCurrentProcessId(), g_iniPath);
@@ -284,38 +288,24 @@ static DWORD WINAPI worker_thread(LPVOID param)
             if (gp && mem_valid(gp, 0x100) && now - workerStart >= 30000) {
                 /* FONT hook: 签名校验先行 (探针四轮验证的签名) */
                 static const BYTE fontSig[6] = { 0x55, 0x8B, 0xEC, 0x6A, 0xFF, 0x68 };
-                DWORD targets[8];
+                static const BYTE camSig[] = {0x55,0x8B,0xEC,0x8A,0x45,0x24,0x56,0x8B,0xF1,0x84,0xC0,0x75,0x16,0x38,0x86,0xB8,0x07,0,0};
+                DWORD targets[2] = {0};
                 int n = 0, ok = 0;
 
                 if (sig_match(CN_DAMAGE_FONT, fontSig, 6)) {
-                    targets[n++] = CN_DAMAGE_FONT;
+                    targets[0] = CN_DAMAGE_FONT; n++;
                 } else {
                     dll_log2("SELFCHK damage_font @0x%08X 签名不符, 拒绝 hook (版本变了?)",
                              CN_DAMAGE_FONT);
                 }
-                /* ---------------- v4.0 稳定基线 ----------------
-                 * 背景: 死亡信号的多轮探索(同源定位 / 计数探针 / ACT 通知分发器路线)都未落地,
-                 *   且 v3.1 因 stub 收尾破坏 eax 导致崩溃。v4.0 把**探针 hook 全部移除**,
-                 *   只保留已验证成熟的采集通道, 保证可正常游玩:
-                 *     - FONT hook (damage_font 0x013ECEC0): 命中/受击/特效/状态/特殊/DOT 六通道
-                 *     - converge (0x026382C0): 相机震动汇聚点 (技能级震屏分类用)
-                 *     - 轮询: 释放技能(pl+0x5DA0)/评分点/评分等级/破甲/凌空/移动
-                 * 引擎侧保留本轮的两个真实修复(与是否启用无关):
-                 *   ① insn_len 补 SIB(rm==0x04) 分支
-                 *   ② stub 收尾改 `jmp dword ptr [tramp]`(不破坏 eax)
-                 * 【怪物死亡】通道 (VEV_TARGET_DIE) 仍无信号源 —— 见交接文档 §四 现状与选项。 */
-                targets[n++] = CN_SHAKE_CONVERGE;
-                if (n > 0) ok = hooks_install(targets, n);
-                dll_log2("门控通过 (uptime=%lums, pl=0x%08X), hooks=%d/%d%s",
-                         (unsigned long)(now - workerStart), gp, ok, n,
-#if CN_SHAKE_ENABLE
-                         " (含震动接口)"
-#else
-                         " (震动接口预留未启用)"
-#endif
-                        );
+                /* 保留槽位，FONT 失败时相机仍用槽 1。 */
+                if (g_cameraEvent && sig_match(CN_SHAKE_CONVERGE, camSig, sizeof camSig)) {
+                    targets[1] = CN_SHAKE_CONVERGE; n++;
+                } else if (g_cameraEvent) dll_log2("SELFCHK camera mismatch, skipped");
+                if (n) ok = hooks_install(targets, 2);
+                dll_log2("cameraEvent=%d hooks=%d/%d", g_cameraEvent, ok, n);
+                g_ringReady = 1;
                 g_collectEnabled = 1;
-                g_ringReady = hooks_active() ? 1 : 1;   /* 轮询事件不依赖 hook 成功 */
                 g_shm->flags |= 2;
             }
         }

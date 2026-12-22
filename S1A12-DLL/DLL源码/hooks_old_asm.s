@@ -233,13 +233,13 @@ _vib_stub_8:
     jmp eax
 
 # ---- stub 9: 通知38 MonsterDie 死亡直钩 (★v12, 宿主规则死亡通道)
-#      目标 0x004217CE, hookLen=7: C6 85 8A E4 FF FF 00 (mov byte [ebp-1B76h],0)
+#      目标 0x0043691A, hookLen=6: 8D 95 90 FD FF FF (lea edx,[ebp-270h])
 #      语义: 服务端逐只怪死亡确认(模拟端每怪发一次) → VEV_TARGET_DIE(宿主死亡通道)
-#      注意: 0x4217CE 是通知分发器 sub_419420 switch-case 38 跳转目标,
-#      (jmp ds:jpt_419474[eax*4] 进入, 非 call) —— [esp+0] 不是返回地址,
+#      注意: 0x43691A 是通知分发器巨型 switch 的 case 38 跳转目标,
+#      (jmp ds:jpt_42ADC9[eax*4] 进入, 非 call) —— [esp+0] 不是返回地址,
 #      [esp+4..] 是分发器栈帧的无关数据, 参数不可用也不使用(分派全忽略)。
-#      现场靠 pushfd+pushad 完整保存, trampoline 重放原 7B 后回 0x4217CE+7
-#      继续执行该 handler, 无损。
+#      现场靠 pushfd+pushad 完整保存, trampoline 重放原 6B 后回 0x43691A+6
+#      继续执行该 case, 无损。
 #      pushfd(4)+pushad(32)+push type(4)=40: 参数位置仅供占位(不读真实参数)
 .globl _vib_stub_9
 _vib_stub_9:

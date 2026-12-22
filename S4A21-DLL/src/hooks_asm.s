@@ -160,7 +160,9 @@ _vib_pstub_shake:
     mov edx, [esp+36]           # 调用者返回地址(用于按 90JP 的办法归类震屏来源)
     movzx esi, byte ptr [esp+68]  # a8 = 使能(低字节)
     mov edi, [esp+76]           # a10 = 幅度系数(float 位模式)
-    push dword ptr [esp+28]     # cam = 原 ECX(相机对象)
+    movzx ebp, byte ptr [esp+64] # a7 layer
+    push ebp
+    push dword ptr [esp+32]     # cam = 原 ECX(相机对象)
     push edx                    # retaddr
     push edi                    # fscale (a10)
     push esi                    # enable (a8)
@@ -168,7 +170,7 @@ _vib_pstub_shake:
     push ebx                    # dur_ms (a2)
     push ecx                    # strength (a1)
     call _vib_dispatch_shake
-    add esp, 28
+    add esp, 32
     popfd
     popad
     jmp dword ptr [_g_tramp + 28]

@@ -60,7 +60,7 @@ _vib_stub_0:
     popfd
     jmp dword ptr [_vib_tramp_0]
 
-/* ---- stub 1: 相机震动汇聚 (90JP idx5: 发布版零发射, 仅日志) ---- */
+/* ---- stub 1: 相机震动汇聚 (Camera.Event 控制输出) ---- */
 .globl _vib_stub_1
 _vib_stub_1:
     pushfd
@@ -68,13 +68,18 @@ _vib_stub_1:
     mov ebx, [esp + 36]          /* 返回地址 */
     mov esi, [esp + 40]          /* arg1 = 强度(float bits) */
     mov edi, [esp + 44]          /* arg2 = 时长 ms */
-    push 1
+    movzx eax, byte ptr [esp + 68] /* a8 */
+    movzx edx, byte ptr [esp + 64] /* a7 */
+    movzx ebp, byte ptr [esp + 76] /* a10 low byte */
+    push ebp
+    push edx
+    push eax
     push ebx
     push edi
     push esi
     push ecx                     /* this */
     call _vib_dispatch_shake
-    add esp, 20
+    add esp, 28
     popad
     popfd
     jmp dword ptr [_vib_tramp_1]

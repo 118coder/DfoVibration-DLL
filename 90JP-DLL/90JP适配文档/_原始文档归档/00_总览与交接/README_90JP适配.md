@@ -2,7 +2,7 @@
 
 > 建立日期：2026-10-05
 > 目标客户端：`<GAME_DIR>`
-> 参考体系：`<GAME_DIR> LX\90US终末之光-DLL`（90US，同代构建）+ `DOF手柄适配研究资料`（13 份）
+> 参考体系：`<WORKSPACE>\90US终末之光-DLL`（90US，同代构建）+ `DOF手柄适配研究资料`（13 份）
 
 ---
 
@@ -124,8 +124,8 @@ extern "C" std::uint32_t __cdecl AradPluginShutdownV1(std::uint32_t timeout_ms);
 
 ## 六、来源
 
-- `<GAME_DIR> LX\90JP 终末之光：前 -DLL\DOF手柄适配研究资料\`（README + 01~13 + 调研记录）
-- `<GAME_DIR> LX\90US终末之光-DLL\DLL源码\`（骨架源，与 90JP 目录副本逐字节相同）
+- `<WORKSPACE>\90JP 终末之光：前 -DLL\DOF手柄适配研究资料\`（README + 01~13 + 调研记录）
+- `<WORKSPACE>\90US终末之光-DLL\DLL源码\`（骨架源，与 90JP 目录副本逐字节相同）
 - `<GAME_DIR>`（官方 ABI 教程）
 - `<GAME_DIR>`（参数格式）
 - `<GAME_DIR>*.log` / `client-1-bridge.log`（启动链与桥行为）

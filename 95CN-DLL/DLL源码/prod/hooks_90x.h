@@ -3,7 +3,7 @@
 /* ============================================================
  * 90 系新版 hook 引擎接口 —— 90JP 对标修补版
  *   stub 顺序固定:
- *     0=FONT  1=SHAKE_CONVERGE(仅日志)  2=DIE_MONSTER  3=USER_POSITION
+ *     0=FONT  1=SHAKE_CONVERGE(Camera.Event)  2=DIE_MONSTER  3=USER_POSITION
  *     4=SEASON_SHAKE(VEV_KILL)  5=SHAKE_SCREEN(仅日志)  6=CAM_SETTER(仅诊断)
  *   装钩前逐字节签名门禁；hookLen 由 capstone 离线审计(work/audit_hooklen.py)
  *   + 运行时指令边界校验双重保证；含 rel32 的序言拒绝安装。
@@ -25,9 +25,9 @@ void vib_flush_font(void);
 /* stub 0 在 hook 内捕获 retaddr（写全局，不打日志） */
 extern volatile DWORD g_vibFontRet;
 
-/* ---- stub 1: 相机震动汇聚（90JP idx5，发布版零发射，仅日志）---- */
+/* ---- stub 1: 相机震动汇聚（Camera.Event）---- */
 void __cdecl vib_dispatch_shake(void *obj, DWORD strength_bits, DWORD time_ms,
-                                DWORD retaddr, int type);
+                                DWORD retaddr, DWORD enable, DWORD layer, DWORD overrideFlag);
 /* ---- stub 2: 怪物死亡（通知 0x26 handler, 90JP idx9 同族）---- */
 void __cdecl vib_dispatch_die(void *obj, int type);
 /* ---- stub 3: 用户位置包（通知 0x16 handler）---- */
@@ -54,6 +54,7 @@ void vib_poll_fields(void);
 /* ---- 90JP 对标配置开关（dfovib_90x.c 从同目录 DfoVibration.ini 读取）----
  * 默认全部关闭 = 90JP 发布版行为；需要校准时打开。 */
 extern int g_vxDiag;          /* 诊断日志，等价于 90JP g_jp_diag 哨兵 */
+extern int g_cameraEvent;
 extern int g_vxLegacyShake;   /* 1 = 恢复 shakeCore -> VEV_CRIT_SHAKE(25) */
 extern int g_vxFinalKill;     /* 1 = BOSS 信号 -> VEV_FINAL_KILL(17)（用户默认不接）*/
 extern int g_vxAerial;        /* 1 = 槽10+14 -> VEV_AERIAL(18)（90JP 停发）*/

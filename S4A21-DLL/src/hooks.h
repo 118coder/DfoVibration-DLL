@@ -20,6 +20,7 @@
 void  vib_log(int level, const char *fmt, ...);
 void  vib_emit(int type, DWORD strength, DWORD count);   /* 写共享内存环 */
 
+extern int g_cameraEvent;
 extern int   g_cfg_emit;        /* 1 = 上报事件, 0 = 只写日志 */
 extern int   g_cfg_loglevel;    /* 0..3 */
 extern DWORD g_cfg_local_actor; /* 本机 actorId, 0 = 未知(此时不发位置/掉血事件) */
@@ -45,7 +46,7 @@ void  __cdecl vib_dispatch_move(void);
 void  __cdecl vib_dispatch_startmap(void);
 void  __cdecl vib_dispatch_shake(DWORD str_bits, DWORD dur_ms, DWORD prio,
                                  DWORD enable, DWORD fscale_bits,
-                                 DWORD retaddr, DWORD cam);
+                                 DWORD retaddr, DWORD cam, DWORD layer);
 void *__cdecl vib_dispatch_dstr(const char *enc, int charset);
 void  __cdecl vib_dispatch_font(DWORD bits, DWORD retaddr);
 

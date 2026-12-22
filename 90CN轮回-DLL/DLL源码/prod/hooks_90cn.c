@@ -1,9 +1,9 @@
 /* ============================================================
  * 90CN 生产版 - hook 引擎 + 事件分发 + 轮询采集
  * 架构依据: 开发文档/四轮实测定稿_探针v1.3.md
- *   - FONT hook (damage_font) = 唯一采集 hook (a6 位分类, 四轮实证)
+ *   - FONT hook (damage_font) = 飘字采集 hook (a6 位分类, 四轮实证)
  *   - 行为事件/TextOutW = 死路线, 不实现
- *   - 镜头震动 4 hook = 预留接口 (CN_SHAKE_ENABLE=0 默认不装)
+ *   - 镜头震动: 已验证 +0x790 控制字段上升沿，轮询发送 VEV_SHAKE_SCREEN; 4 个旁路 hook 仍仅诊断
  *   - KILL/SCOREPT/RANK/SLOT/MOVE = 零 hook 只读轮询 (四轮实证)
  * 安全: insn_len 完整版 + 未知 opcode 拒绝 + VirtualProtect 写还原
  * ============================================================ */
@@ -47,6 +47,8 @@ static int mem_readable(DWORD addr, DWORD size)
         return 0;   /* 跨到未提交区 */
     return 1;
 }
+
+static float float_from_bits(DWORD bits) { float value; memcpy(&value, &bits, 4); return value; }
 
 static DWORD try_read_dword(DWORD addr)
 {
@@ -178,6 +180,9 @@ typedef struct {
 } HookCtx;
 
 static HookCtx g_hooks[VIB_MAX_HOOKS];
+static volatile LONG g_shakeCtlObj;
+extern int g_cameraEvent;
+void __cdecl vib_camera_seen(void *obj) { InterlockedExchange(&g_shakeCtlObj, (LONG)obj); }
 static int g_hookCount = 0;
 static int g_installed = 0;
 static BYTE *g_trampPage = NULL;
@@ -209,6 +214,7 @@ int hooks_install(const DWORD *targets, int count)
 
         h->target = 0;
         h->installed = 0;
+        if (!target) continue;
         if (!in_text(target)) {
             dll_log2("HOOK [%d] 0x%08X 不在代码段, 拒绝", base + i, target);
             continue;
@@ -291,6 +297,8 @@ void hooks_uninstall(void)
             h->installed = 0;
         }
     }
+    g_hookCount = 0;
+    vib_camera_seen(NULL);
     g_installed = 0;
 }
 
@@ -365,7 +373,7 @@ static DWORD g_dk_lastTick = 0;
 static DWORD g_dk_pollTick = 0;
 static volatile LONG g_dk_events = 0;
 
-static void poll_death_block(void)
+static void __attribute__((unused)) poll_death_block(void)
 {
     DWORD now = GetTickCount();
     DWORD score;
@@ -606,11 +614,11 @@ static const struct { DWORD lo, hi; } s_critShakeWins[] = {
  *   converge 的 this 对象 +0x790 = 震屏标志 (0x100=震屏中 / 0=停止, 实测持续 ~500ms)
  *   轮B(震屏技能) 11 次 0<->0x100 交替; 轮A(不震屏技能) 该字段零变化
  *   上升沿伴随 +0x168(0->1) / +0x184+0x3D8+0x5FC(写演出对象指针) / +0x52C 计数
- * 实现: collector 线程 6ms 轮询 [this+0x790] 上升沿 -> 发 VEV_CRIT_SHAKE(强度100/时长500ms) */
+ * 实现: collector 线程轮询 [this+0x790] 上升沿 -> VEV_SHAKE_SCREEN(强度100/时长500ms)。
+ * VEV_KILL 专用于 +0x5DA0 释放技能脉冲，避免把镜头震动和技能事件混为一条通道。 */
 #define CN_SHAKE_CTL_FLAG_OFF   0x790
-static volatile DWORD g_shakeCtlObj = 0;   /* converge 的 this (动态捕获) */
 static DWORD g_shakeCtlLast = 0;           /* 上次标志值 (上升沿检测) */
-
+static DWORD g_shakeCtlLastObj = 0;        /* 对象切换时重置边沿基线 */
 void __cdecl vib_dispatch_skillhit(void *obj, DWORD strength_bits,
                                    DWORD time_ms, DWORD retaddr, int type)
 {
@@ -618,7 +626,7 @@ void __cdecl vib_dispatch_skillhit(void *obj, DWORD strength_bits,
     int isCrit = 0;
 
     /* this = 震屏控制器对象 (探针 v1.5 实证 +0x790 震屏标志) */
-    if (obj) g_shakeCtlObj = (DWORD)(ULONG_PTR)obj;
+    if (obj) vib_camera_seen(obj);
 
     /* 相机系统内部调用 -> 忽略去重 (探针 v1.4 静态比对定位, US 同款语义):
      *   0x02639600~0x026396E6 帧更新重放 / 0x026396F0~0x0263972B screen 转发
@@ -636,12 +644,12 @@ void __cdecl vib_dispatch_skillhit(void *obj, DWORD strength_bits,
      *   0x024A3A20 击杀特写 (US sub_1CB80A0 同源, 实测零触发, 启用前先验证频率)
      *   0x252D550 通用演出 (US 同源但 CN 行为漂移, 单独启用 = 全技能乱震, 勿用) */
     // if (isCrit)
-    //     vib_collect(VEV_CRIT_SHAKE, shake_amplify(*(float *)&strength_bits), now, time_ms);
+    //     vib_collect(VEV_CRIT_SHAKE, shake_amplify(float_from_bits(strength_bits)), now, time_ms);
     /* 【技能震动】搁置 (对齐 US/ACT4/ACT5 现状): 震屏技能专属路径未定位, 不发。
      * 将来恢复: 放开下方 collect (VEV_SKILL_HIT) */
-    // vib_collect(VEV_SKILL_HIT, shake_amplify(*(float *)&strength_bits), now, time_ms);
+    // vib_collect(VEV_SKILL_HIT, shake_amplify(float_from_bits(strength_bits)), now, time_ms);
     dll_log2("SHAKE skillhit type=%d str=%.3f amp=%lu time=%lu ret=0x%08X crit=%d",
-             type, *(float *)&strength_bits, shake_amplify(*(float *)&strength_bits),
+             type, float_from_bits(strength_bits), shake_amplify(float_from_bits(strength_bits)),
              time_ms, retaddr, isCrit);
 }
 
@@ -653,8 +661,8 @@ void __cdecl vib_dispatch_shake(void *obj, DWORD strength_bits, DWORD time_ms, i
     if (now - g_shakeRecent < 100) return;
     g_shakeRecent = now;
     /* 【镜头震动】搁置 (对齐 US): screen 转发实测零调用, 不发送 */
-    // vib_collect(VEV_SHAKE_SCREEN, shake_amplify(*(float *)&strength_bits), now, time_ms);
-    dll_log2("SHAKE screen str=%.3f time=%lu", *(float *)&strength_bits, time_ms);
+    // vib_collect(VEV_SHAKE_SCREEN, shake_amplify(float_from_bits(strength_bits)), now, time_ms);
+    dll_log2("SHAKE screen str=%.3f time=%lu", float_from_bits(strength_bits), time_ms);
 }
 
 void __cdecl vib_dispatch_readshake(void *obj, DWORD flag_bits,
@@ -667,8 +675,8 @@ void __cdecl vib_dispatch_readshake(void *obj, DWORD flag_bits,
     if (now - g_shakeRecent < 100) return;
     g_shakeRecent = now;
     /* 【镜头震动】搁置 (对齐 US): readbar 实测仅"停止"标志, 不发送 */
-    // vib_collect(VEV_SHAKE_SCREEN, shake_amplify(*(float *)&strength_bits), now, 200);
-    dll_log2("SHAKE readbar str=%.3f", *(float *)&strength_bits);
+    // vib_collect(VEV_SHAKE_SCREEN, shake_amplify(float_from_bits(strength_bits)), now, 200);
+    dll_log2("SHAKE readbar str=%.3f", float_from_bits(strength_bits));
 }
 
 void __cdecl vib_dispatch_directshake(void *obj, DWORD strength_bits, int type)
@@ -679,29 +687,40 @@ void __cdecl vib_dispatch_directshake(void *obj, DWORD strength_bits, int type)
     if (now - g_shakeRecent < 100) return;
     g_shakeRecent = now;
     /* 【镜头震动】搁置 (对齐 US): direct 实测零调用, 不发送 */
-    // vib_collect(VEV_SHAKE_SCREEN, shake_amplify(*(float *)&strength_bits), now, 200);
-    dll_log2("SHAKE direct str=%.3f", *(float *)&strength_bits);
+    // vib_collect(VEV_SHAKE_SCREEN, shake_amplify(float_from_bits(strength_bits)), now, 200);
+    dll_log2("SHAKE direct str=%.3f", float_from_bits(strength_bits));
 }
 
-/* ---------------- 震屏字段轮询 (v1.3: collector 6ms 调用) ----------------
- * [g_shakeCtlObj + 0x790] 上升沿 (0 -> 非0) = 震屏开始
- * v1.4 对齐老版 (ACT4/ACT5): 发 VEV_KILL "释放技能"rank 通道 (老版 sub_4E49E0 同款语义,
- *   该滑块承载"击杀+镜头震动"双源, 老版用户拍板) + 100ms 去重 (老版同款) */
+/* ---------------- 震屏字段轮询 (collector 线程调用) ----------------
+ * [g_shakeCtlObj + 0x790] 上升沿 (0 -> 非0) = 震屏开始，探针 v1.5 两轮实测。
+ * 发 VEV_SHAKE_SCREEN 专用镜头震动通道；+0x5DA0 释放技能事件继续单独走 VEV_KILL。
+ * 100ms 去重，持续时间按两轮实测约 500ms。 */
 void vib_poll_shake_ctl(void)
 {
-    DWORD obj = g_shakeCtlObj;
+    DWORD obj = (DWORD)InterlockedCompareExchange(&g_shakeCtlObj, 0, 0);
     DWORD v;
     static DWORD s_last = 0;
     DWORD tick;
 
-    if (!obj) return;
-    v = try_read_dword(obj + CN_SHAKE_CTL_FLAG_OFF);
+    if (!obj) {
+        g_shakeCtlLastObj = 0;
+        g_shakeCtlLast = 0;
+        return;
+    }
+    if (obj != g_shakeCtlLastObj) {
+        g_shakeCtlLastObj = obj;
+        g_shakeCtlLast = 0;
+    }
+    if (!g_cameraEvent || obj > 0xffffffffu - CN_SHAKE_CTL_FLAG_OFF ||
+        !ReadProcessMemory(GetCurrentProcess(), (void *)(obj + CN_SHAKE_CTL_FLAG_OFF), &v, sizeof v, NULL)) return;
+    v &= 0x100u; /* 只取对照实验观察到的位 */
     if (v && !g_shakeCtlLast) {
         tick = GetTickCount();
         if (tick - s_last >= 100) {
             s_last = tick;
-            vib_collect(VEV_KILL, 100, tick, 1);   /* v1.7: 与词条执行器同走【释放技能】通道 */
-            dll_log2("SHAKE ctl.0x790 上升沿 -> VEV_KILL (obj=0x%08X v=0x%X)", obj, v);
+            if (g_cameraEvent == 21) vib_collect(VEV_KILL, 1, tick, 1);
+            else vib_collect(VEV_SHAKE_SCREEN, 100, tick, 500);
+            dll_log2("SHAKE ctl rising event=%d", g_cameraEvent);
         }
     }
     g_shakeCtlLast = v;
@@ -715,7 +734,7 @@ void vib_poll_shake_ctl(void)
  * 通道(v1.7 定案, 用户指正 + 宿主源码核对): **VEV_KILL = 宿主【释放技能】滑块**
  *   (宿主 vibration.rs:60 "VEV_KILL=21 = 释放技能"; 滑块 idx 9 per config.rs:89)。
  *   技能震屏就对应【释放技能】这一个滑块, 没有其他 (用户 2026-09-14)。
- *   v1.6 曾误改 VEV_SHAKE_SCREEN(镜头震动滑块 idx10, 增益默认为 0), 已回退。
+ *   onShakeInput 词条入口继续只上报 VEV_KILL；独立相机状态边沿由 +0x790 轮询上报 VEV_SHAKE_SCREEN。
  * 参数: 强度 100 满幅, count=1 (与宿主 rank 通道语义一致, 老版同款)。 */
 void __cdecl vib_dispatch_shake_entry(void *obj, DWORD arg, int type)
 {
@@ -977,7 +996,7 @@ static void poll_move(DWORD now)
 
     if (!player) { g_moveInit = 0; g_moving = 0; return; }
     px = try_read_dword(player + CN_PL_XPOS_OFF);
-    x = *(float *)&px;
+    x = float_from_bits(px);
     if (!g_moveInit || player != g_movePlayer) {
         /* 首帧或对象切换 (城镇<->副本): 只记基准 */
         g_moveX = x;

@@ -1,3 +1,6 @@
+> **历史研究归档（2026-12-23 审计）：** 本文为 2026-09-09/10 资料整理；涉及 90US 现行源码的事实已按 2026-12-15 源码与共享环修订在文内加注。
+> **90US 现行结论见 `技术文档_90US_全量_20261223.md`。**
+
 # 05 DLL 构成与源码剖析
 
 > 覆盖三处源码仓：`DfoVibration_OLD\DLL源码\`（老版 ACT1）、`【90US】…1.5版\DLL源码\`（新版 90US）、`DfoVibration V3版本\DLL源码\`（新版，与 1.5 逐字节相同）。
@@ -9,7 +12,7 @@
 
 | 仓 | 定位 | 关键文件 |
 |---|---|---|
-| `1.5版\DLL源码\` | **源**（新版 90US 采集 DLL） | dfovib.c(667) / hooks.c(1114) / hooks.h(80) / hooks_asm.s(280) / common/vib_protocol.h(223) / common/ini_util.* / build.bat / install.bat / memtest*.c / tests/ |
+| `1.5版\DLL源码\` | **源**（新版 90US 采集 DLL） | dfovib.c(667) / hooks.c(1114) / hooks.h(80) / hooks_asm.s(280) / common/vib_protocol.h(219) / common/ini_util.* / build.bat / install.bat / memtest*.c / tests/ |
 | `V3\DLL源码\` | **与 1.5 版完全相同**（V3 的改动全在宿主） | 同上（md5 逐一相同） |
 | `DfoVibration_OLD\DLL源码\` | **派生**（老版 ACT1 采集 DLL + 注入体系） | dfovib_old.c(483) / hooks_old.c(1111) / hooks_old.h(34) / hooks_old_asm.s(355) / vib_protocol_old.h(188) / common/（复用） / loader_main.c(105) / inject_x86.c(115) / version_proxy.c(224) / dinput8_proxy.c(146) / build_old.bat / install_old.bat / tests/ |
 
@@ -26,6 +29,8 @@
 结论：**V3 的 DLL 没有变化**（仍为 1.5 的 DfoVibration.dll），V3 的全部演进在宿主；老版 DLL 是从 1.5 骨架派生的重写系（worker 1s 延迟 + collector 6ms 结构同构，`dfovib_old.c:6` 注释自证「参考 1.5 版 dfovib.c 骨架」）。
 
 **编译产物也相同**：两处的 `DfoVibration.dll`（89,088 B）md5 均为 `4aaf7ae49b03ff833c8d289d3bc3b51f`——不仅源码一致，交付的二进制也是同一个。因此「V3 与 1.5 的 DLL 行为完全一致」是可直接验证的事实，不是推测。
+
+> **2026-12-23 注：** 上表 md5 与“逐字节相同”描述针对 2026-08-16 交付的 1.5/V3 快照。2026-12-15 对 90US 源码做了 `ring_push` 改写与头文件路径修正（`dfovib.c`、`hooks.c`），当前文件 sha256 见 `技术文档_90US_全量_20261223.md` 同步清单。
 
 ---
 
@@ -52,15 +57,17 @@ DllMain(ATTACH): DisableThreadLibraryCalls → CAS → CreateThread(worker) + Cr
 DllMain(DETACH): g_running=0 → 等 ≤1500ms → hooks_uninstall + textout_hook_uninstall + shm_close
 ```
 worker 主循环（`dfovib.c:461-622`）：`Sleep(1000)` 避 loader lock → 解析自身模块路径（`GetModuleFileNameA(g_hDllMod)`，NULL 会拿 EXE 路径；手动映射注入兜底 psapi 枚举）→ 日志/ini 名由 DLL 文件名派生 → 每 500ms 读 ini、`enabled` 变化时装/卸 hook、把 hook 地址写 `g_shm->apiVersion[7]` → 每 60s hook 首字节自检 → `autostart_exe()` 拉起面板。
+
+> **2026-12-23 注：** 现行源码在派生路径时把 `g_iniPath` 最终改写为 `DfoVibration_dll.log`（`dfovib.c:503-520`），随后 `ini_load_config(g_iniPath)` 读的是日志文件 → `Enabled=0`/`AutoStartExe=0` 实际不生效，回退默认 `autostart=1`。另 `hooks_uninstall()` 不清 `g_hookCount`，若真能禁用再启用会因槽位耗尽而装不全。均列为本版待修 bug。
 collector（`dfovib.c:181-257`）：6ms 轮询 + `vib_flush_counts()`（把 hook 计数器增量批量发事件）。
 
 ### 2.3 hook 引擎（《04 报告》§2）
 - **Patch**：`p[0]=0xE9`、`*(DWORD*)(p+1)=stub-target-5`、`p[5..hookLen-1]=0x90`（`hooks.c:334-401`）。
 - **变长 hookLen**：`insn_len()`（手写精简反汇编器，`hooks.c:226-296`，覆盖 90/C3/CC/F4…、push/pop、mov、jcc、modrm 展开等）+ `calc_hook_len()`（从 5 字节累加到完整指令边界，`hooks.c:299-308`）。
-- **安全**：`first_insn_safe()` 拒绝 `E9/E8/EB/C3/C2` 开头（`hooks.c:311-317`）；`target_writable()` 要求页已提交且可执行（`hooks.c:320-332`）。
+- **安全**：`first_insn_safe()` 拒绝 `E9/E8/EB/C3/C2` 开头（`hooks.c:311-317`）；`target_writable()` 要求页已提交且**可写**（拒绝 `PAGE_NOACCESS|PAGE_EXECUTE_READ|PAGE_EXECUTE|PAGE_READONLY`，`hooks.c:320-332`）。
 - **Trampoline**：一次 `VirtualAlloc(VIB_MAX_HOOKS*32, PAGE_EXECUTE_READWRITE)`，每槽 memcpy 原指令 + `E9` 回跳（`hooks.c:364-384`）。
 - **HookCtx**：`{target, patchRel, original[16], hookLen, stub, trampVar, installed}`；追加式安装（7 行为 hook + 6 功能 hook 两批）。
-- **stub 栈偏移**（`hooks_asm.s`）：pushfd(4)+pushad(32)=36 → 返回地址 `[esp+36]`、a2 `[esp+44]`、a3 `[esp+48]`、a6 `[esp+60]`。各 stub 参数个数不同、`add esp` 不同（stub0-6 用 16；stub7 用 20；stub8 用返回地址分类；stub11 用 8；stub12 用 12）。事件类型是硬编码立即数，**与 stub 索引无关**（stub5 是 TargetDie 却 push 2）。
+- **stub 栈偏移**（`hooks_asm.s`）：pushfd(4)+pushad(32)=36 → 返回地址 `[esp+36]`、a2 `[esp+44]`、a3 `[esp+48]`、a6 `[esp+60]`。各 stub 参数个数不同、`add esp` 不同（stub0-6 用 16；stub7 用 20；stub8 用返回地址分类；stub11 用 8；stub12 用 12）。事件类型是硬编码立即数，**与 stub 索引无关且存在错配**（2026-12-23 审计：stub2 OnStartBattle 与 stub5 OnTargetDie 都 push 2=VEV_TARGET_DIE；stub4 OnActionEnd push 4=VEV_START_BATTLE，应为 5=VEV_ACTION_END）。
 
 ### 2.4 事件分发族（`vib_dispatch_*`）
 `vib_dispatch_common(this,a2,a3,type)`：VEV_DAMAGE 经伤害对象 `vtable+808` → `+68` 取伤害值（>100000 截断），VEV_RESET_COMBO 用剩余伤害百分比，其余默认。
@@ -68,11 +75,11 @@ collector（`dfovib.c:181-257`）：6ms 轮询 + `vib_flush_counts()`（把 hook
 `vib_dispatch_skillhit(this,strength,time,retaddr,type)`：**用返回地址区分调用者**（击杀特写区 0x1CB8xxx/0x1D302xx → VEV_CRIT_SHAKE；相机内部 0x1E268xx/0x1E24Exx/0x2C56xxx → 忽略去重）。
 其余：`shake` / `readshake` / `targetdie` / `directshake`。
 
-### 2.5 性能核心：计数聚合 + 12ms 批量冲刷
+### 2.5 性能核心：计数聚合 + 6ms 批量冲刷
 ```c
 // hooks.c:150-155 回调只计数
 if (a6 & 0x20) InterlockedIncrement(&g_cnt_hp); else if (a6 & 0x10) ...
-// hooks.c:174-189 collector 每 12ms
+// hooks.c:174-189 collector 每 6ms（collector Sleep(6)）
 v = InterlockedExchange(&g_cnt_hp, 0);
 if (v > 0) vib_collect(VEV_FONT, 0x20, GetTickCount(), (DWORD)v);
 ```
@@ -98,16 +105,25 @@ v = ((t&0xFFFF)<<16)|(t&0xFFFF);
 return v ^ *(adr + offset);   // 表查 XOR 还原
 ```
 
-### 2.8 共享内存写入（CAS 环）
+### 2.8 共享内存写入（2026-12-15 起：自旋锁 + 先写后发布）
 ```c
-// dfovib.c:82-111
-for(;;){ head=r->head; tail=r->tail;
-  if ((DWORD)(head-tail) >= r->capacity) return;      // 满则丢弃（回绕安全）
-  pos = head % r->capacity;                            // 跨边界拆两段 memcpy
-  if (CAS(&r->head, head+sz, head) == head) break; }
+// dfovib.c:82-111（现行源码）
+static volatile LONG writing;
+unsigned retries = 64;
+if (r->capacity != sizeof r->data) return;
+while (InterlockedCompareExchange(&writing, 1, 0)) { if (!--retries) return; YieldProcessor(); }
+head = r->head; tail = r->tail;
+if ((DWORD)(head - tail) > sizeof r->data - sz) { InterlockedExchange(&writing, 0); return; }
+pos = head % sizeof r->data;
+first = sizeof r->data - pos; if (first > sz) first = sz;
+memcpy(r->data + pos, ev, first);
+if (first < sz) memcpy(r->data, (const BYTE *)ev + first, sz - first);
+InterlockedExchange((volatile LONG *)&r->head, (LONG)(head + sz));
 InterlockedIncrement(&g_shm->seq); g_shm->lastTick = ev->tick;
+InterlockedExchange(&writing, 0);
 ```
-**DLL 是纯生产者**：只推进 head，tail 由宿主消费者推进。
+> 旧版为 CAS 循环（先 memcpy 后 CAS head，多写者可能覆盖同一段）；2026-12-15 改为写锁+完整写入后发布 head，最多自旋 64 次后丢弃。
+**DLL 是纯生产者**：只推进 head，tail 由宿主消费者推进。`capacity` 必须等于 `sizeof(data)`（262144），否则静默丢弃。
 
 ### 2.9 TextOutW IAT hook（遗留）
 IAT 槽 `0x0571C474`；`MyTextOutW` 复制文本 ≤95 wchar → `classify_font_text()`（SSS/EXCELLENT→100、SS/GREAT→80、S/GOOD→60、CRITICAL→80、破招/BREAK→80、背击/BACK→40、GUARD→50、AIR→20、FINAL→40、COMBO→10、PERFECT→70、ARMOR→30、DODGE→30）→ 命中发事件 → 转发原函数；卸载校验 `*slot==MyTextOutW` 才还原。
@@ -177,7 +193,7 @@ typedef struct { DWORD magic, version, gamePid, flags;
                  volatile DWORD seq, lastTick; DWORD apiVersion[7]; VibRing ring; } VibShm;
 ```
 
-**VEV_* 事件枚举（0-25，注释照抄）**：ATTACK=0、DAMAGE=1、TARGET_DIE=2、RESET_COMBO=3、START_BATTLE=4、ACTION_END=5、SHAKE_INPUT=6、HP_LOST=7、RATING=8（评分特效）、COMBO=9、**FONT=10（strength=a6 标志位）**、RANKING=11（等级 2~8）、KILLPOINT=12、DODGE=13、CRIT=14、BREAK=15、BACK=16、FINAL_KILL=17、AERIAL=18、ARMOR_BREAK=19、BUFF_STACK=20、KILL=21（释放技能）、SHAKE_SCREEN=22、MOVE=23、SKILL_HIT=24、CRIT_SHAKE=25。
+**VEV_* 事件枚举（0-25，注释照抄）**：ATTACK=0、DAMAGE=1、TARGET_DIE=2、RESET_COMBO=3、START_BATTLE=4、ACTION_END=5、SHAKE_INPUT=6、HP_LOST=7、RATING=8（评分特效）、COMBO=9、**FONT=10（strength=a6 标志位）**、RANKING=11（等级 0~8，0=SSS…8=F）、KILLPOINT=12、DODGE=13、CRIT=14、BREAK=15、BACK=16、FINAL_KILL=17、AERIAL=18、ARMOR_BREAK=19、BUFF_STACK=20、KILL=21（释放技能）、SHAKE_SCREEN=22、MOVE=23、SKILL_HIT=24、CRIT_SHAKE=25。
 
 **FONT_FLAG a6 位**（含 v13.29 老版语义改道注释）：0x01 玩家攻击 / 0x02 玩家受击 / 0x04 怪物 DOT 跳字（历史名"装备特效"）/ 0x08 状态类（v13.20 起回复也走此位）/ 0x10 特殊 / 0x20 HP 数值飘字（v13.29 起仅玩家侧 DOT）/ 0x40 其他。
 

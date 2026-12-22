@@ -199,7 +199,7 @@ int preset_list(const char *dir, char names[][MAX_PATH], int max)
     if (h == INVALID_HANDLE_VALUE) return 0;
     do {
         if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && n < max) {
-            strncpy(names[n], fd.cFileName, MAX_PATH - 1);
+            memcpy(names[n], fd.cFileName, strlen(fd.cFileName) + 1);
             names[n][MAX_PATH - 1] = 0;
             n++;
         }

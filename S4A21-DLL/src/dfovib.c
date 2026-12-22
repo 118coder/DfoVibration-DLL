@@ -17,6 +17,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <stdlib.h>
+#include <string.h>
 #include "hooks.h"
 #include "common/vib_protocol.h"
 
@@ -24,6 +25,7 @@
 #define VIB_VER   "v2.1-r2-coldfix"
 
 /* ---------------- 配置(默认全静音标定) ---------------- */
+int g_cameraEvent = 22;
 int   g_cfg_emit        = 0;    /* [Main] EmitEvents   0=只写日志 */
 int   g_cfg_loglevel    = 2;    /* [Main] LogLevel     0..3 */
 DWORD g_cfg_local_actor = 0;    /* [Main] LocalActorId 0=未知 */
@@ -38,9 +40,13 @@ static char    g_iniPathA[MAX_PATH];
 static char    g_dirA[MAX_PATH];
 
 /* ---------------- 日志 ---------------- */
+#define LOG_QUEUE_CAP 128u
+#define LOG_LINE_CAP  832u
+typedef struct { volatile LONG state; char line[LOG_LINE_CAP]; } LogSlot;
+static LogSlot          g_logQueue[LOG_QUEUE_CAP];
+static volatile LONG    g_logCursor = 0;
+static volatile LONG    g_logDropped = 0;
 static HANDLE           g_logH = INVALID_HANDLE_VALUE;
-static CRITICAL_SECTION g_logCs;
-static LONG             g_logCsInit = 0;
 
 /* 给崩溃取证模块用: 它要自己开一个独立句柄(不能共用这里的日志锁) */
 const wchar_t *vib_log_path_w(void)
@@ -60,10 +66,10 @@ static void log_open(void)
 
 void vib_log(int level, const char *fmt, ...)
 {
-    char body[768], line[832];
+    char body[768], line[LOG_LINE_CAP];
     va_list ap;
-    int n;
-    DWORD wr = 0;
+    int n, k;
+    LONG start;
 
     if (level > g_cfg_loglevel) return;
     va_start(ap, fmt);
@@ -77,10 +83,37 @@ void vib_log(int level, const char *fmt, ...)
     if (n <= 0) return;
     line[sizeof(line) - 1] = 0;
 
-    if (g_logCsInit) EnterCriticalSection(&g_logCs);
-    if (g_logH != INVALID_HANDLE_VALUE)
-        WriteFile(g_logH, line, (DWORD)strlen(line), &wr, NULL);
-    if (g_logCsInit) LeaveCriticalSection(&g_logCs);
+    /* bounded MPSC enqueue: no file I/O, sleep, or critical section here */
+    start = InterlockedIncrement(&g_logCursor);
+    for (k = 0; k < (int)LOG_QUEUE_CAP; k++) {
+        unsigned idx = ((unsigned)start + (unsigned)k) & (LOG_QUEUE_CAP - 1u);
+        if (InterlockedCompareExchange(&g_logQueue[idx].state, 1, 0) == 0) {
+            memcpy(g_logQueue[idx].line, line, (size_t)n);
+            g_logQueue[idx].line[n] = 0;
+            InterlockedExchange(&g_logQueue[idx].state, 2);
+            return;
+        }
+    }
+    InterlockedIncrement(&g_logDropped); /* full queue: drop rather than stall gameplay */
+}
+
+/* Collector-thread only: blocking writes stay outside game callbacks. */
+static void log_flush_queue(void)
+{
+    unsigned i;
+    DWORD wr;
+    for (i = 0; i < LOG_QUEUE_CAP; i++) {
+        LogSlot *slot = &g_logQueue[i];
+        if (InterlockedCompareExchange(&slot->state, 3, 2) != 2) continue;
+        if (g_logH != INVALID_HANDLE_VALUE)
+            WriteFile(g_logH, slot->line, (DWORD)strlen(slot->line), &wr, NULL);
+        InterlockedExchange(&slot->state, 0);
+    }
+    {
+        LONG dropped = InterlockedExchange(&g_logDropped, 0);
+        if (dropped > 0)
+            vib_log(LOG_ERR, "[LOG] 非阻塞日志队列满, 丢弃 %ld 条", (long)dropped);
+    }
 }
 
 /* ---------------- 共享内存环 ---------------- */
@@ -110,24 +143,29 @@ void vib_emit(int type, DWORD strength, DWORD count)
     ev.tick = tick;
     ev.reserved = count;
 
-    for (;;) {
-        head = r->head;
-        tail = r->tail;
-        if ((DWORD)(head - tail) + sz > r->capacity) return;   /* 满则丢, 不阻塞游戏 */
-        if (InterlockedCompareExchange((LONG volatile *)&r->head,
-                                       (LONG)(head + sz), (LONG)head) == (LONG)head)
-            break;
+    /* 多生产者争用时最多尝试 64 次。先写完整事件，再公布 head，防止宿主读到半条。 */
+    static volatile LONG writing;
+    unsigned retries = 64;
+    if (r->capacity != sizeof r->data) return;
+    while (InterlockedCompareExchange(&writing, 1, 0)) {
+        if (!--retries) return;
+        YieldProcessor();
     }
-    pos = head % r->capacity;
-    if (pos + sz <= r->capacity) {
-        memcpy(r->data + pos, &ev, sz);
-    } else {
-        first = r->capacity - pos;
-        memcpy(r->data + pos, &ev, first);
-        memcpy(r->data, ((const BYTE *)&ev) + first, sz - first);
+    head = r->head;
+    tail = r->tail;
+    if ((DWORD)(head - tail) > sizeof r->data - sz) {
+        InterlockedExchange(&writing, 0);
+        return;
     }
+    pos = head % sizeof r->data;
+    first = (DWORD)sizeof r->data - pos;
+    if (first > sz) first = sz;
+    memcpy(r->data + pos, &ev, first);
+    if (first < sz) memcpy(r->data, (const BYTE *)&ev + first, sz - first);
+    InterlockedExchange((volatile LONG *)&r->head, (LONG)(head + sz));
     InterlockedIncrement((LONG volatile *)&g_shm->seq);
     g_shm->lastTick = tick;
+    InterlockedExchange(&writing, 0);
 }
 
 static int shm_open(void)
@@ -188,10 +226,11 @@ static void init_paths(HMODULE mod)
 {
     wchar_t wpath[MAX_PATH], baseW[MAX_PATH];
     wchar_t *dir, *name, *dot;
-    int i;
+    DWORD pathLen;
 
     g_module = mod;
-    if (!GetModuleFileNameW(mod, wpath, MAX_PATH)) return;
+    pathLen = GetModuleFileNameW(mod, wpath, MAX_PATH);
+    if (!pathLen || pathLen >= MAX_PATH) return;
     dir = wpath + lstrlenW(wpath);
     while (dir > wpath && *dir != L'\\') dir--;
     name = (dir > wpath) ? dir + 1 : wpath;
@@ -203,7 +242,7 @@ static void init_paths(HMODULE mod)
     if (dot > baseW) *dot = 0;                     /* 去掉 .dll */
 
     WideCharToMultiByte(CP_ACP, 0, wpath, -1, g_dirA, MAX_PATH, NULL, NULL);
-    for (i = 0; g_dirA[i] && i < MAX_PATH - 40; i++) ;
+    if (lstrlenW(wpath) + lstrlenW(baseW) + 6 > MAX_PATH) return;
 
     lstrcpynW(g_logPathW, wpath, MAX_PATH - 1);
     lstrcatW(g_logPathW, L"\\");
@@ -222,6 +261,9 @@ static void init_paths(HMODULE mod)
 static void load_config(void)
 {
     if (!g_iniPathA[0]) return;
+    g_cameraEvent = GetPrivateProfileIntA("Camera", "Event", 22, g_iniPathA);
+    if (g_cameraEvent != 21 && g_cameraEvent != 22) g_cameraEvent = 0;
+    vib_log(LOG_INFO, "[CFG] cameraEvent=%d", g_cameraEvent);
     g_cfg_emit = (int)GetPrivateProfileIntA("Main", "EmitEvents", 0, g_iniPathA);
     g_cfg_loglevel = (int)GetPrivateProfileIntA("Main", "LogLevel", 2, g_iniPathA);
     g_cfg_local_actor = (DWORD)GetPrivateProfileIntA("Main", "LocalActorId", 0, g_iniPathA);
@@ -279,6 +321,7 @@ static int wait_client_ready(void)
             if (++stable >= 2) {
                 vib_log(LOG_INFO, "[INIT] 客户端签名校验通过+解壳稳定 (%lu ms)",
                         GetTickCount() - t0);
+                log_flush_queue();
                 return 1;
             }
         } else {
@@ -287,22 +330,16 @@ static int wait_client_ready(void)
         if (i % 20 == 19)
             vib_log(LOG_INFO, "[INIT] 等待客户端解壳/映射... %lu ms (稳定 %d/2)",
                     GetTickCount() - t0, stable);
+        log_flush_queue();
         Sleep(250);
     }
     if (!g_running) {
         vib_log(LOG_INFO, "[INIT] 采集在验签前被卸载请求中止 (属正常卸载)");
+        log_flush_queue();
         return 0;
     }
-    /* 超时降级: 若验签本身过了、只是"解壳完成判定"没满足(例如某区域被别的
-     * 插件接力钩成 E9), 不能就此永不装钩 —— 降级放行, 让装钩阶段按签名逐条
-     * REFUSE（不安全的目标本来就会被跳过), 避免退回"永不装钩"老问题。 */
-    if (s4_validate_client()) {
-        vib_log(LOG_ERR, "[INIT] ★解壳稳定等待超时(60s), 验签已过 -> 降级装钩"
-                         "(未就绪的通道会被逐条 REFUSE, 不会崩)");
-        return 1;
-    }
-    vib_log(LOG_ERR, "[INIT] ★签名始终不匹配 —— 拒绝装钩(防客户端更新后崩溃)");
-    vib_log(LOG_ERR, "[INIT] 请用 dnf.unpacked.crtfix.exe 重新标定后更新 s4a21_addrs.h");
+    vib_log(LOG_ERR, "[INIT] 60s timeout: signatures not stable, collection disabled");
+    log_flush_queue();
     return 0;
 }
 
@@ -313,8 +350,8 @@ static DWORD WINAPI collector_thread(LPVOID param)
 
     vib_crash_install();                  /* 先把取证挂上, 后面出什么事都有记录 */
 
-    if (!wait_client_ready()) return 0;
-    if (!shm_open()) return 0;
+    if (!wait_client_ready()) { log_flush_queue(); return 0; }
+    if (!shm_open()) { log_flush_queue(); return 0; }
 
     if (!g_cfg_hooks) {
         vib_log(LOG_ERR, "[INIT] HooksEnable=0: 跳过全部装钩, 只跑保活(隔离测试)");
@@ -324,6 +361,7 @@ static DWORD WINAPI collector_thread(LPVOID param)
         vib_log(LOG_INFO, "[INIT] 探针安装完成 %d/%d", n, (int)PB_COUNT);
         if (n == 0) {
             vib_log(LOG_ERR, "[INIT] 一个探针都没装上, 采集线程空转");
+            log_flush_queue();
             return 0;
         }
         g_shm->flags |= VIB_FLAG_RINGREADY;   /* 装钩后再放行, 宿主不会读到半初始化 */
@@ -333,11 +371,13 @@ static DWORD WINAPI collector_thread(LPVOID param)
         DWORD now = GetTickCount();
         hooks_tick(now);
         if (g_shm) g_shm->gamePid = GetCurrentProcessId();
+        log_flush_queue();
         Sleep(50);
     }
 
     hooks_uninstall();
     vib_log(LOG_INFO, "[THREAD] 采集线程退出");
+    log_flush_queue();
     return 0;
 }
 
@@ -352,9 +392,6 @@ static BOOL do_init_once(void)
                 (int)g_init_result);
         return g_init_result;
     }
-
-    InitializeCriticalSection(&g_logCs);
-    InterlockedExchange(&g_logCsInit, 1);
     log_open();
     vib_log(LOG_INFO, "==========================================================");
     /* 身份自证串: 宿主按 "target=<版本>" 认客户端(与其它版本构建同约定) */
@@ -371,6 +408,7 @@ static BOOL do_init_once(void)
         InterlockedExchange(&g_running, 0);
         g_init_result = FALSE;
         InterlockedExchange(&g_init_done, 1);
+        log_flush_queue();
         return FALSE;
     }
 
@@ -409,6 +447,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)
         g_hBoot = CreateThread(NULL, 0, bootstrap_thread, NULL, 0, NULL);
     } else if (reason == DLL_PROCESS_DETACH) {
         InterlockedExchange(&g_running, 0);
+        if (reserved) return TRUE; /* 进程已退出，不在加载器锁里等待 */
         if (g_hBoot) {
             WaitForSingleObject(g_hBoot, 3000);
             CloseHandle(g_hBoot);

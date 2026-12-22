@@ -465,9 +465,10 @@ void __cdecl vib_dispatch_damage_font(void *obj, DWORD a2, DWORD a4, DWORD a5, D
 }
 
 /* ★v12 死亡直钩(宿主规则, 子代理定案 sa_hostrule_anchor_result):
- * 0x004217CE = 通知38(MonsterDie) handler —— 服务端逐只怪死亡确认,
- *   模拟端每只怪死亡发一次, 单目标低频(非批量), 语义≈1.5 sub_F20BF0。
- * hookLen=7 (C6 85 8A E4 FF FF 00 = mov byte [ebp-1B76h],0, E9+2×NOP)。
+ * 0x0043691A = S1A12/ACT12 通知38(MonsterDie) case 块入口 —— 服务端逐只怪死亡确认。
+ * 该地址来自服务端 case 38 注释、客户端通知跳表 [0x26]、以及 IDA 的入口字节
+ * 三重交叉证据；它不是函数头，而是巨型通知 switch 的跳转目标。
+ * hookLen=6 (8D 95 90 FD FF FF = lea edx,[ebp-270h],完整指令边界)。
  * 进入即"该怪已死亡确认" → VEV_TARGET_DIE(宿主死亡通道, 事件到达即震)。
  * 强度=100 满幅, count=1 (宿主 inject_rank: s=rank_gain[14]×1.0 → 满幅)。 */
 void __cdecl vib_dispatch_target_die(void *obj, DWORD a2, DWORD a3, int type)
@@ -931,7 +932,7 @@ void poll_score_old(void)
 }
 
 /* ★v13.19 已停用(sa_die_poll_anomaly_result 定案 + 用户确认死亡震动已由
- * stub9(0x4217CE 通知38 MonsterDie)实现):
+ * stub9(0x43691A 通知38 MonsterDie)实现):
  *   B6F608 并非「剩余怪物计数」——全库 10 处 xref 无任何死亡递减点, 它是
  *   sub_467190 房间脚本重建时 type-3 生成条目的清零重数计数, 实机恒 0,
  *   即 12 会话 [die]=0 的完整解释。

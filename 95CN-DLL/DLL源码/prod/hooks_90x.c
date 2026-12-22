@@ -3,8 +3,8 @@
  *                     —— 90JP 对标修补版 (v1.0-jpalign)
  * 通道（以 90JP 最终实现为黄金标准）:
  *   0 FONT        飘字 initializer -> 6 位单一主分类 -> 6ms 冲刷 -> VEV_FONT(10)
- *   1 SHAKE_CONV  相机震动汇聚     -> 90JP 零发射, 仅日志(g_vxLegacyShake 可恢复)
- *   2 DIE_MONSTER 通知 0x26        -> VEV_TARGET_DIE(2) + 首次上报门禁
+ *   1 SHAKE_CONV  相机震动汇聚     -> Camera.Event 选择镜头输出
+ *   2 DIE_MONSTER 通知 0x26        -> VEV_TARGET_DIE(2) 每次通知一次
  *   3 USER_POS    通知 0x16        -> VEV_MOVE(23)
  *   4 SEASON      赛季额外震屏     -> VEV_KILL(21) (振幅*25 截断 100)
  *   5 SHAKE_SCREEN [shake screen]  -> 90JP 零发射, 仅日志
@@ -30,6 +30,7 @@ extern volatile int g_ringReady;
 extern void dll_log2(const char *fmt, ...);
 
 /* ---- 90JP 对标配置开关（默认 = 90JP 发布版行为）---- */
+int g_cameraEvent = 22;
 int  g_vxDiag = 0;
 int  g_vxLegacyShake = 0;
 int  g_vxFinalKill = 0;      /* BOSS 信号默认不接（用户决策） */
@@ -397,36 +398,41 @@ void __cdecl vib_dispatch_font_hit(void *obj, DWORD a2, DWORD a3, DWORD a4,
 }
 
 void __cdecl vib_dispatch_shake(void *obj, DWORD strength_bits, DWORD time_ms,
-                                DWORD retaddr, int type)
+                                DWORD retaddr, DWORD enable, DWORD layer, DWORD overrideFlag)
 {
+    DWORD mode, now, strength;
+    static volatile LONG last;
+    LONG previous;
     float f;
-    int s;
-    (void)obj; (void)retaddr; (void)type;
+    (void)retaddr;
     InterlockedIncrement(&s_cntShake);
-    if (!g_ringReady) return;
-    /* 90JP idx5/6 发布版零发射；保留原通道但默认关, 需要时 ini 打开 */
-    if (!g_vxLegacyShake) return;
+    if (!g_ringReady || !g_cameraEvent || !obj || !(BYTE)enable) return;
+    /* 仲裁中已有模式时只更新优先级/计时器，不重新提交振幅。 */
+    if ((BYTE)layer && !(BYTE)overrideFlag) {
+        DWORD addr = (DWORD)obj + VX_SHAKE_FIELD_OFF + 4;
+        if (addr < (DWORD)obj || !mem_readable(addr, 4)) return;
+        memcpy(&mode, (void *)addr, 4);
+        if (mode) return;
+    }
     memcpy(&f, &strength_bits, 4);
-    if (!(f > 0.0f)) return;
-    if (f > 100.0f) f = 100.0f;
-    s = (int)(f * 100.0f + 0.5f);
-    if (s > 100) s = 100;
-    if (s < 10) s = 10;
-    if (time_ms == 0 || time_ms > 2000) time_ms = 150;
-    vib_collect(VEV_CRIT_SHAKE, (DWORD)s, GetTickCount(), time_ms);
+    if (!(f > 0 && f <= 16) || !time_ms || time_ms > 3000) return;
+    strength = f >= 1 ? 100 : (DWORD)(f * 100 + 0.5f);
+    if (strength < 5) strength = 5;
+    now = GetTickCount();
+    previous = InterlockedCompareExchange(&last, 0, 0);
+    if ((previous && now - (DWORD)previous < 60) ||
+        InterlockedCompareExchange(&last, (LONG)now, previous) != previous) return;
+    if (g_cameraEvent == 21) vib_collect(VEV_KILL, 1, now, 1);
+    else vib_collect(g_cameraEvent, strength, now, time_ms);
 }
 
 void __cdecl vib_dispatch_die(void *obj, int type)
 {
-    DWORD pl;
-    (void)type;
+    (void)obj; (void)type;
     InterlockedIncrement(&s_cntDie);
     if (!g_ringReady) return;
-    /* 90JP idx9 门禁: 排除玩家自身 + [this+0x258]==0(首次上报) */
-    pl = try_read_dword(VX_PLAYER_ACC);
-    if (pl && (DWORD)obj == pl) return;
-    if (mem_readable((DWORD)obj + 0x258, 1) &&
-        *(volatile BYTE *)((DWORD)obj + 0x258) != 0) return;
+    /* 通知 38 的接收器不是怪物对象，玩家访问器也是函数而非指针变量。
+     * 按通知计数，避免拿接收器的无关字段过滤真实事件。 */
     vib_collect(VEV_TARGET_DIE, 100, GetTickCount(), 1);
 }
 

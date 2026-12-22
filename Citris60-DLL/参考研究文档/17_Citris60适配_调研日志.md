@@ -1,7 +1,7 @@
 # 17 Citris60 适配 · 调研日志（时序记录，边做边写）
 
 > 目标客户端：`<GAME_DIR>`
-> 分析样本：`<GAME_DIR> LX\DfoVibration_OLD_Citris60\exe备份\DNF.exe`（与游戏目录当前 exe 逐字节相同，见 §0.2）
+> 分析样本：`<WORKSPACE>\DfoVibration_OLD_Citris60\exe备份\DNF.exe`（与游戏目录当前 exe 逐字节相同，见 §0.2）
 > 方法论：复用 ACT5 适配三步法（P0 加密四件套 → P1 玩家对象 → P2 hook 锚点），见 `16` 号文档 §0.5
 > 本文是时序流水账；地址定案证据汇总在 `18` 号，总纲/构建/部署在 `19` 号。
 

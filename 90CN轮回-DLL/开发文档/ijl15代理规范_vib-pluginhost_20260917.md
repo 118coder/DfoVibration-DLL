@@ -105,7 +105,7 @@ copy /Y ..\release\ijl15.dll <GAME_DIR>
 回退（30 秒）：先 `tasklist` 确认 DNF.exe 未运行，然后
 
 ```bat
-copy /Y "<GAME_DIR> LX\DfoVibration_90CN\release_backup\ijl15_proxy_current\ijl15.dll" <GAME_DIR>
+copy /Y "<WORKSPACE>\DfoVibration_90CN\release_backup\ijl15_proxy_current\ijl15.dll" <GAME_DIR>
 ```
 
 原版代理（`e9365dd7`）行为 = 只挂 90CN.dll，振动 DLL 需宿主 auto_inject（同样可用）。

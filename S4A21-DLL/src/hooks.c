@@ -11,6 +11,7 @@
  *   4. 命中点必须落在完整指令边界; 每条锚点在表里显式写明钩长与需重定位的相对位移。
  * ============================================================ */
 #include <windows.h>
+#include <string.h>
 #include "hooks.h"
 #include "common/vib_protocol.h"
 
@@ -141,14 +142,22 @@ static int anchor_score(void)
     for (i = 0; i < n; i++) {
         const AnchorDef *a = &kAnchor[i];
         DWORD va = s4_client_addr(a->va);
-        int ok = mem_readable((const void *)va, a->len) &&
-                 memcmp((const void *)va, a->sig, a->len) == 0;
+        int readable = mem_readable((const void *)va, a->len);
+        int ok = readable && memcmp((const void *)va, a->sig, a->len) == 0;
         if (ok) hit++;
         if (!ok && g_cfg_loglevel >= LOG_DIAG) {
-            const BYTE *b = (const BYTE *)va;
-            vib_log(LOG_DIAG, "[IDENT] 锚点 %-9s DIFF @%08X 实际=%02X %02X %02X %02X %02X%s",
-                    a->name, va, b[0], b[1], b[2], b[3], b[4],
-                    (b[0] == 0xE9) ? " (E9: 已被别的插件接力钩住)" : "");
+            if (!readable) {
+                /* 避免验签失败时为打印差异而解引用不可读地址。 */
+                vib_log(LOG_DIAG, "[IDENT] 锚点 %-9s UNREADABLE @%08X len=%u",
+                        a->name, va, (unsigned)a->len);
+            } else {
+                BYTE b[5] = {0,0,0,0,0};
+                DWORD show = (a->len < sizeof b) ? a->len : (DWORD)sizeof b;
+                memcpy(b, (const void *)va, show);
+                vib_log(LOG_DIAG, "[IDENT] 锚点 %-9s DIFF @%08X 实际=%02X %02X %02X %02X %02X%s",
+                        a->name, va, b[0], b[1], b[2], b[3], b[4],
+                        (b[0] == 0xE9) ? " (E9: 已被别的插件接力钩住)" : "");
+            }
         }
     }
     return hit;
@@ -351,7 +360,8 @@ static int install_one(int i)
         return 0;
     }
     if (p->sig && (p->sig_len > p->hook_len || memcmp((const void *)t, p->sig, p->sig_len) != 0)) {
-        const BYTE *b = (const BYTE *)t;
+        BYTE b[6] = {0};
+        memcpy(b, (const void *)t, p->hook_len < sizeof b ? p->hook_len : sizeof b);
         vib_log(LOG_ERR, "[HOOK] %-8s REFUSE: 签名不符 @%08X 实际=%02X %02X %02X %02X %02X %02X",
                 p->name, t, b[0], b[1], b[2], b[3], b[4], b[5]);
         return 0;
@@ -871,12 +881,10 @@ void hooks_poll_rank(void)
  * ============================================================ */
 void __cdecl vib_dispatch_shake(DWORD str_bits, DWORD dur_ms, DWORD prio,
                                 DWORD enable, DWORD fscale_bits,
-                                DWORD retaddr, DWORD cam)
+                                DWORD retaddr, DWORD cam, DWORD layer)
 {
-    static DWORD last_tick = 0;
-    static DWORD last_str = 0;
-    static DWORD srcSeen[16];
-    static int   srcN = 0;
+    static volatile LONG last_tick;
+    static volatile LONG srcSeen[16];
     float f, amp = 1.0f, scale = 1.0f;
     DWORD now, dur;
     int s, i;
@@ -896,43 +904,55 @@ void __cdecl vib_dispatch_shake(DWORD str_bits, DWORD dur_ms, DWORD prio,
     }
 
     /* 第一次见到某个调用者 -> 记一条, 用于还原"震屏来源表" */
-    for (i = 0; i < srcN; i++) if (srcSeen[i] == retaddr) break;
-    if (i == srcN && srcN < (int)(sizeof(srcSeen) / sizeof(srcSeen[0]))) {
-        srcSeen[srcN++] = retaddr;
-        vib_log(LOG_INFO, "[SHKSRC] 新震屏来源 ret=%08X cam=%08X str=%.3f dur=%lu prio=%lu amp=%.3f scale=%.3f",
-                retaddr, cam, f, dur_ms, prio, amp, scale);
+    for (i=0; retaddr && i<16; ++i) {
+        DWORD seen = (DWORD)InterlockedCompareExchange(&srcSeen[i], (LONG)retaddr, 0);
+        if (seen == retaddr) break;
+        if (!seen) {
+            vib_log(LOG_INFO, "[SHKSRC] ret=%08X cam=%08X str=%.3f dur=%lu prio=%lu amp=%.3f scale=%.3f",
+                    retaddr, cam, f, dur_ms, prio, amp, scale);
+            break;
+        }
     }
 
     if (g_cfg_loglevel >= LOG_DIAG) {
         static DWORD last_log = 0;
         if (now - last_log >= 200) {
             last_log = now;
-            vib_log(LOG_DIAG, "[SHK] str=%.3f dur=%lu prio=%lu en=%lu(栈残, 不作准) amp=%.3f scale=%.3f ret=%08X",
+            vib_log(LOG_DIAG, "[SHK] str=%.3f dur=%lu prio=%lu en=%lu(真实 a8, 0 路径不直接发) amp=%.3f scale=%.3f ret=%08X",
                     f, dur_ms, prio, enable, amp, scale, retaddr);
         }
     }
 
-    /* ★ 2026-12-09 实机第二轮: 连 cam+0x7B0 也不能当判据 —— 0x0198F580
-     * 主路径会把 [cam+0x7B0] 写成 a8, 而技能调用点根本没传 a8(栈残 0),
-     * 于是它自己把使能位清成 0, 我们随后读到 0 又把 106 次技能震屏全丢了。
-     * 结论: 这个版本的客户端没有可用的"震屏开关"参数, 不做使能过滤,
-     * 只在强度无效(NaN/0/负/离谱)时丢弃。 */
+    /* a8 是真实的开关/路径参数，不是栈残：
+     *   a8=0 且 cam+0x7B0 非 0 -> 原函数直接早退，本次没有新震屏；
+     *   a8=0 且 cam+0x7B0 为 0 -> 原函数转入默认 helper(0x0198EE20)，
+     *       helper 会递归调用本入口并传 a8=1；真正生效的默认参数在内层；
+     *   a8=1 -> 正常震屏/优先级仲裁路径。
+     * stub 在 trampoline 前采集，因此外层 a8=0 不是已生效事件；只接 a8=1。
+     * 默认震屏内层调用仍会命中并保留用户设置的强度/时长。 */
+    if (!g_cameraEvent || !cam || !(BYTE)enable) return;
+    if ((BYTE)layer && !(BYTE)fscale_bits) {
+        DWORD mode, addr = cam + S4_SHAKE_CAM_MODE_OFF;
+        if (addr < cam || !mem_readable((const void *)addr, 4)) return;
+        memcpy(&mode, (const void *)addr, 4);
+        if (mode) return; /* 本次只仲裁，不写新的强度和时长 */
+    }
     if (!(f > 0.0f)) return;
     if (f > 16.0f) return;   /* 明显不是强度(指针/整数被误当 float) */
 
     dur = dur_ms;
-    if (dur < 30 || dur > 3000) dur = 100;   /* 实测 a2=100; 异常值兜底 */
+    if (!dur || dur > 3000) return;   /* 实测 a2=100; 异常值兜底 */
 
     s = (int)(f * scale * (100.0f / S4_SHAKE_STRENGTH_REF) + 0.5f);
     if (s < 5)   s = 5;
     if (s > 100) s = 100;
 
-    if (now - last_tick < 60 && (DWORD)s == last_str) return;
-    last_tick = now;
-    last_str  = (DWORD)s;
+    LONG previous = InterlockedCompareExchange(&last_tick, 0, 0);
+    if ((previous && now - (DWORD)previous < 60) ||
+        InterlockedCompareExchange(&last_tick, (LONG)now, previous) != previous) return;
 
-    emit_event(kProbe[PB_SHAKE].level, kProbe[PB_SHAKE].emit_type, (DWORD)s,
-               dur, "shake", NULL);
+    if (g_cameraEvent == 21) emit_event(kProbe[PB_SHAKE].level, VEV_KILL, 1, 1, "shake", NULL);
+    else emit_event(kProbe[PB_SHAKE].level, VEV_SHAKE_SCREEN, (DWORD)s, dur, "shake", NULL);
 }
 
 /* ============================================================

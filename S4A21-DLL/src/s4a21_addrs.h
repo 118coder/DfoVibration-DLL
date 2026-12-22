@@ -175,6 +175,7 @@
 #define S4_SHAKE_STR_SET         0x0198F770u
 #define S4_SHAKE_STR_SET_SIG     {0x55,0x8B,0xEC,0x51,0x8A,0x45,0x08,0x56,0x8B,0xF1}
 /* 相机对象内字段(实机由上面两个函数写) */
+#define S4_SHAKE_CAM_MODE_OFF    0x07B4u
 #define S4_SHAKE_CAM_EN_OFF      0x07B0u   /* byte  震屏使能 */
 #define S4_SHAKE_CAM_STR_OFF     0x07E0u   /* float 震屏强度倍率 / 1.0=默认 */
 #define S4_SHAKE_CAM_DUR_OFF     0x079Cu   /* int   本次震动时长 ms */

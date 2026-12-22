@@ -15,8 +15,8 @@
 #include <string.h>
 #include <tlhelp32.h>
 #include "hooks.h"
-#include "../common/vib_protocol.h"
-#include "../common/ini_util.h"
+#include "common/vib_protocol.h"
+#include "common/ini_util.h"
 
 /* ---------------- 共享内存 ---------------- */
 static HANDLE  g_hMap = NULL;
@@ -83,31 +83,31 @@ static void ring_push(VibEvent *ev)
 {
     VibRing *r;
     DWORD head, tail, pos, sz = sizeof(VibEvent), first;
-
     if (!g_shm) return;
     r = &g_shm->ring;
-    for (;;) {
-        head = r->head;
-        tail = r->tail;
-        /* 满: head 领先 tail 超过 capacity (无符号减, DWORD 回绕自动正确) */
-        if ((DWORD)(head - tail) >= r->capacity)
-            return;                       /* 满: 丢弃(不影响游戏) */
-        pos = head % r->capacity;
-        if (pos + sz <= r->capacity) {
-            memcpy(r->data + pos, ev, sz);
-        } else {
-            first = r->capacity - pos;
-            memcpy(r->data + pos, ev, first);
-            memcpy(r->data, (BYTE *)ev + first, sz - first);
-        }
-        if (InterlockedCompareExchange((volatile LONG *)&r->head,
-                                       (LONG)(head + sz), (LONG)head) == (LONG)head) {
-            break;
-        }
-        /* 被并发写者抢先, 重试 */
+    /* 多生产者争用时最多尝试 64 次。先写完整事件，再公布 head，防止宿主读到半条。 */
+    static volatile LONG writing;
+    unsigned retries = 64;
+    if (r->capacity != sizeof r->data) return;
+    while (InterlockedCompareExchange(&writing, 1, 0)) {
+        if (!--retries) return;
+        YieldProcessor();
     }
+    head = r->head;
+    tail = r->tail;
+    if ((DWORD)(head - tail) > sizeof r->data - sz) {
+        InterlockedExchange(&writing, 0);
+        return;
+    }
+    pos = head % sizeof r->data;
+    first = (DWORD)sizeof r->data - pos;
+    if (first > sz) first = sz;
+    memcpy(r->data + pos, ev, first);
+    if (first < sz) memcpy(r->data, (const BYTE *)ev + first, sz - first);
+    InterlockedExchange((volatile LONG *)&r->head, (LONG)(head + sz));
     InterlockedIncrement((volatile LONG *)&g_shm->seq);
     g_shm->lastTick = ev->tick;
+    InterlockedExchange(&writing, 0);
 }
 
 /* 游戏线程回调(由 hooks.c 调用) */

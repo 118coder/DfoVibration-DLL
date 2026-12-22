@@ -31,24 +31,31 @@ static HANDLE g_hCollector = NULL;
 static char g_logPath[MAX_PATH] = "";
 static HMODULE g_hDllMod = NULL;
 
-/* 环形缓冲写入(CAS head, 与 1.5 版一致) */
+/* 环形缓冲写入（保留老版环形下标，复制完再发布） */
 static int ring_push(const VibEvent *ev)
 {
-    VibRing *r;
+    static volatile LONG writing;
+    unsigned retries = 64;
     DWORD head, next;
+    VibRing *r;
     if (!g_shm || !g_ringReady) return 0;
-    r = &g_shm->ring;
-    for (;;) {
-        head = r->head;
-        next = (head + sizeof(VibEvent)) & (VIB_RING_SIZE - 1);
-        if (next == r->tail) return 0; /* 满 */
-        if (InterlockedCompareExchange((volatile LONG *)&r->head, next, head) == (LONG)head) {
-            memcpy(r->data + head, ev, sizeof(VibEvent));
-            InterlockedIncrement((volatile LONG *)&g_shm->seq);
-            g_shm->lastTick = ev->tick;
-            return 1;
-        }
+    while (InterlockedCompareExchange(&writing, 1, 0)) {
+        if (!--retries) return 0;
+        YieldProcessor();
     }
+    r = &g_shm->ring;
+    head = r->head;
+    next = (head + sizeof(VibEvent)) & (VIB_RING_SIZE - 1);
+    if (head > VIB_RING_SIZE - sizeof(VibEvent) || head % sizeof(VibEvent) || next == r->tail) {
+        InterlockedExchange(&writing, 0);
+        return 0;
+    }
+    memcpy(r->data + head, ev, sizeof(VibEvent));
+    InterlockedExchange((volatile LONG *)&r->head, (LONG)next);
+    InterlockedIncrement((volatile LONG *)&g_shm->seq);
+    g_shm->lastTick = ev->tick;
+    InterlockedExchange(&writing, 0);
+    return 1;
 }
 
 /* ---- 采集去抖(2026-08-31 实机修复, 2026-09 分级细化) ----

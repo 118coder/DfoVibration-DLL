@@ -29,7 +29,7 @@ int  hooks_active(void);
 void __cdecl vib_dispatch_font_hit(void *obj, DWORD a2, DWORD a3, DWORD a4, DWORD a5,
                                    DWORD a6, int type);
 
-/* ---------------- 镜头震动预留接口 (stub_1..4, 默认不安装) ----------------
+/* ---------------- 镜头震动预留接口 (stub_1 采集相机，2..4 不安装) ----------------
  * CN 对应函数已静态定位 (vib_90cn_addrs.h CN_SHAKE_*) 但未实测,
  * 定位确认后: 填地址 -> CN_SHAKE_ENABLE 改 1 -> 重编译即生效。
  * 参数布局按 US 同源函数签名预留, 必要时只调 asm stub 取参偏移。 */
@@ -65,7 +65,7 @@ void __cdecl vib_dispatch_probe(void *obj, int type);
 void __cdecl vib_dispatch_notify(DWORD idx, int type);
 
 /* v5.0: 击杀记录区变化检测 (collector 调用) */
-void poll_death_block(void);
+/* 已停用的死亡记录实验仅保留在实现文件。 */
 
 /* v2.8: 飘字分发器 0x013EEFF0 参数诊断 (stub 7) —— ecx + 6 个栈参 */
 void __cdecl vib_dispatch_diag7(DWORD ecx_v, DWORD a1, DWORD a2, DWORD a3,
@@ -75,7 +75,7 @@ void __cdecl vib_dispatch_diag7(DWORD ecx_v, DWORD a1, DWORD a2, DWORD a3,
 int vib_die_hook_recent(void);
 
 /* 震屏字段轮询 (v1.3 新增, collector 6ms 调用): [converge this + 0x790]
- * 上升沿 (0->非0) = 震屏开始 -> VEV_CRIT_SHAKE(强度100/时长500ms)
+ * 上升沿 (0->非0) = 震屏开始 -> Camera.Event (22=强度100/时长500ms，21=技能脉冲)
  * 探针 v1.5 两轮对照实证: 轮B(震屏技能) 11 次交替 / 轮A(不震屏) 零变化 */
 void vib_poll_shake_ctl(void);
 

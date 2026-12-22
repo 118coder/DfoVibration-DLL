@@ -79,7 +79,14 @@ _vib_stub_0:
 
 .globl _vib_stub_1
 _vib_stub_1:
-    NOTIFY_STUB 1
+    # Camera slot: capture only this. No notification counter or disk I/O.
+    pushfd
+    pushad
+    push ecx
+    call _vib_camera_seen
+    add esp, 4
+    popad
+    popfd
     jmp dword ptr [_vib_tramp_1]   # ★ 内存间接跳转: 不碰任何寄存器(eax 必须保留给重放的 switch 跳转)
 
 .globl _vib_stub_2
