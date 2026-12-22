@@ -16,7 +16,7 @@
 
 | 版本目录 | 路线/定位 | 本次状态 | 权威技术文档 |
 |---|---|---|---|
-| `90JP-DLL/` | 90JP（终末之光：前，ARAD.exe）；当前主线为 **v2.0.1-poll 纯轮询**（零 hook、只读、仅 KERNEL32）；上一代 v1.9.8 为 4 inline hook | 纯轮询源码/编译/模拟事件/性能已验证；**未实机**。已停止发送 KILL/FINAL_KILL/ARMOR_BREAK/AERIAL 等无只读数据源的通道 | [技术文档_90JP_全量_20261223.md](90JP-DLL/技术文档_90JP_全量_20261223.md)、[05_纯轮询版_v2.0.1_20261222.md](90JP-DLL/90JP适配文档/05_纯轮询版_v2.0.1_20261222.md) |
+| `90JP-DLL/` | 90JP（终末之光：前，ARAD.exe）；当前主线为 **v3.0.2-hook-stable**（3 个签名校验 inline hook + 轮询）；纯轮询 v2.0.1 保留作只读降级参考 | 实机已验证 `fontCreate/monsterDeath/seasonShakeBody` 安装及 KILL/TGTDIE 事件，无崩溃；`bossKillShake` 锚点保留默认关闭（BOSS 死亡走 `monsterDeath`） | [技术文档_90JP_全量_20261223.md](90JP-DLL/技术文档_90JP_全量_20261223.md)、[06_hook稳定版_v3.0.2_20261223.md](90JP-DLL/90JP适配文档/06_hook稳定版_v3.0.2_20261223.md) |
 | `90CN轮回-DLL/` | 90CN 轮回；挂载式 DLL + inline hook/轮询 | 已同步 2026-12-15 最新 5 个源码文件；相机 Event=22 模拟测试、环压测、smoke 通过；**未实机** | [技术文档_90CN_全量_20261223.md](90CN轮回-DLL/技术文档_90CN_全量_20261223.md) |
 | `90US-DLL/` | 90US；挂载式 DLL + inline hook/轮询 | 已同步 12-15 `dfovib.c`/`hooks.c`（ring_push 修复）；仅共享环单测；**未实机**；存在 ini 路径等源码缺陷待修 | [技术文档_90US_全量_20261223.md](90US-DLL/技术文档_90US_全量_20261223.md) |
 | `90CNX-DLL/` | 90CNX；90 系新版挂载式，7-stub v1.0-jpalign | 12-15 相机 Event=22（strength=50/duration=120ms）、环压测、smoke 通过；**未实机**；`hooklen` 7/7 静态通过 | [技术文档_90CNX_全量_20261223.md](90CNX-DLL/技术文档_90CNX_全量_20261223.md) |
@@ -30,7 +30,7 @@
 
 ## 本次源码同步摘要
 
-- **90JP**：新增 `90JP-DLL/DLL源码_90JP_纯轮询/`（`dfovibjp_poll.c`、头文件、`build_poll.bat`、`tests/test_poll.c`）；纯轮询源码重编译产物与已部署 v2.0.1 的 SHA256 一致。
+- **90JP**：新增 `90JP-DLL/DLL源码_90JP_hook_stable/`（稳定 hook 架构：延迟安装、线程安全改写、RX 跳板页、签名校验；当前主线 v3.0.2）；纯轮询源码 `DLL源码_90JP_纯轮询/` 保留作参考。
 - **90CN**：同步 5 个 12-15 源码文件（相机 `[Camera] Event`、槽 1 捕获、ring 自旋锁、`ini_util.c` 修复）；未覆盖上游较新的脱敏构建脚本。
 - **90US**：同步 12-15 `dfovib.c`、`hooks.c`（ring_push 修复与头文件路径修正）。
 - **90CNX / 95CN**：同步 12-15 的 `dfovib_90x.c`、`hooks_90x.c`、`hooks_90x.h`、`hooks_90x.S`（Camera.Event 默认 22、ring 自旋锁、DIE 去门禁等）。
@@ -42,7 +42,7 @@
 ## 明确未验证的高优先级项
 
 - **所有版本均未完成真实游戏 + 宿主 + 手柄实机验证**；当前“通过”均指源码静态核对、离线构建、模拟共享环或进程加载测试。
-- 90JP 纯轮询：受击 HP 两对偏移（`+0x10B4/+0x10B8` 与 `+0xCD8/+0xCDC`）、RANKING getter 字节模式/解码表布局、MOVE 使用 `0x042F32D0`（旧复核实为相机/场景位置对象）均待实机确认。
+- 90JP：hook 稳定版 v3.0.2 待上线确认 `stable install result=3`；纯轮询版因 `score+0xC0C` 命中近似不可靠已降级为参考实现。
 - 90US：`g_iniPath` 被改写导致 `Enabled/AutoStartExe` 失效、`hooks_uninstall()` 不清 `g_hookCount`、行为 stub 2/4/5 事件类型错配，已记入文档，未改源码。
 - 90CN：怪物死亡等通道仍停用；`+0x790` 相机状态与默认 Event=22 待实机确认。
 - 90CNX/95CN：DIE_MONSTER 已移除对象/首报门禁，可能多报；自身状态流过滤不可用；实机强度/仲裁待标定。
